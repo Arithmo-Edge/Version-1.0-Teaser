@@ -12,6 +12,7 @@ import { createFooter } from './components/footer.js';
 import { renderHomePage } from './pages/home.js';
 import { renderPortalsPage } from './pages/portals.js';
 import { renderWarmupPage } from './pages/warmup.js';
+import { renderRoadmapPage } from './pages/roadmap.js';
 import { renderPlaceholderPage } from './pages/placeholders.js';
 
 function bootstrap() {
@@ -53,6 +54,8 @@ function bootstrap() {
       currentView = renderPortalsPage();
     } else if (route === 'bdmo') {
       currentView = renderWarmupPage();
+    } else if (route === 'roadmap') {
+      currentView = renderRoadmapPage();
     } else {
       currentView = renderPlaceholderPage(route);
     }
