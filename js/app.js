@@ -13,7 +13,7 @@ import { renderHomePage } from './pages/home.js';
 import { renderPortalsPage } from './pages/portals.js';
 import { renderWarmupPage } from './pages/warmup.js';
 import { renderRoadmapPage } from './pages/roadmap.js';
-import { renderPlaceholderPage } from './pages/placeholders.js';
+import { renderGovernancePage } from './pages/governance.js';
 
 function bootstrap() {
   const appRoot = document.getElementById('app');
@@ -56,8 +56,10 @@ function bootstrap() {
       currentView = renderWarmupPage();
     } else if (route === 'roadmap') {
       currentView = renderRoadmapPage();
+    } else if (route === 'governance') {
+      currentView = renderGovernancePage();
     } else {
-      currentView = renderPlaceholderPage(route);
+      currentView = renderHomePage();
     }
     main.appendChild(currentView);
   }
