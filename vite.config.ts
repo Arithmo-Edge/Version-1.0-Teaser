@@ -26,6 +26,13 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          if (fs.existsSync(distDir)) {
+            for (const entry of fs.readdirSync(__dirname)) {
+              if (entry === 'favicon.jpg' || /^google.*\.html$/i.test(entry)) {
+                fs.copyFileSync(path.resolve(__dirname, entry), path.resolve(distDir, entry));
+              }
+            }
+          }
         },
       },
     ],

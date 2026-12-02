@@ -67,8 +67,9 @@ const HASH_TO_ROUTE = {
 };
 
 export function resolveRouteFromHash() {
-  const hash = window.location.hash || '#/';
-  return HASH_TO_ROUTE[hash] || 'home';
+  const rawHash = window.location.hash || '#/';
+  const normalized = rawHash.split('?')[0].replace(/\/+$/, '').toLowerCase();
+  return HASH_TO_ROUTE[normalized] || HASH_TO_ROUTE[rawHash] || 'home';
 }
 
 export function navigateTo(routeId, scrollTargetId = null) {
