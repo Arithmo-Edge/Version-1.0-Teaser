@@ -15,7 +15,7 @@ const NAV_ORDER = ['home', 'portals', 'bdmo', 'roadmap', 'governance'];
 export function createNavbar() {
   const header = document.createElement('header');
   header.className =
-    'sticky top-0 z-40 w-full border-b border-white/10 bg-[#03050C]/80 backdrop-blur-2xl transition-shadow duration-300';
+    'fixed top-0 left-0 right-0 z-40 w-full border-b border-white/10 bg-[#03050C]/80 backdrop-blur-2xl transition-shadow duration-300';
 
   let mobileOpen = false;
 

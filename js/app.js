@@ -28,7 +28,7 @@ function bootstrap() {
   const navbar = createNavbar();
   const main = document.createElement('main');
   main.id = 'main-content';
-  main.className = 'flex-1';
+  main.className = 'flex-1 pt-16';
   const footer = createFooter();
 
   appRoot.innerHTML = '';

@@ -149,7 +149,6 @@ export function renderWarmupPage() {
   const page = document.createElement('div');
   page.className = 'mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-16 sm:space-y-20';
 
-  const registeredContests = new Set();
   let sandboxTab = 'junior';
   let juniorConfirmUnlock = false;
   let juniorMcqUnlocked = false;
@@ -201,7 +200,7 @@ export function renderWarmupPage() {
         <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
           Four standalone national categories spanning two days on
           <span class="font-mono text-[#00F0FF]">contests.arithmoedge.com</span>.
-          Register directly for your category below, review division syllabi, and test our dual-mode and hybrid checkpoint scoring engines.
+          Inspect division syllabi and test our dual-mode and hybrid checkpoint scoring engines below—live registrations open after V1.0 launches on <strong class="text-white">December 16, 2026</strong>.
         </p>
       </section>
 
@@ -209,17 +208,16 @@ export function renderWarmupPage() {
       <section class="space-y-8">
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div class="space-y-1.5">
-            <div class="font-mono text-xs font-medium text-[#00F0FF]">01. Direct 1-Click Contest Schedule &amp; Syllabi</div>
+            <div class="font-mono text-xs font-medium text-[#00F0FF]">01. Contest Schedule &amp; Syllabi (Opens Dec 16 on arithmoedge.com)</div>
             <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">2 Days · 4 Standalone Contests</h2>
           </div>
-          <div class="font-mono text-xs text-slate-400">
-            Active Identity: <span class="text-white font-semibold">${activeHandle}</span>
+          <div class="font-mono text-xs text-[#F59E0B]">
+            Teaser Preview Only · Live Signups Closed
           </div>
         </div>
 
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           ${WARMUP_CONTESTS.map((c) => {
-            const isRegistered = registeredContests.has(c.id);
             const accentText =
               c.accent === 'amber'
                 ? 'text-[#F59E0B]'
@@ -259,21 +257,10 @@ export function renderWarmupPage() {
 
                 <div class="space-y-4 border-t border-white/10 pt-5">
                   <div class="font-mono text-xs text-slate-200">${c.format}</div>
-                  <button
-                    type="button"
-                    data-register-contest="${c.id}"
-                    class="min-h-[44px] w-full rounded-xl px-4 py-2.5 font-mono text-xs font-bold transition-all cursor-pointer ${
-                      isRegistered
-                        ? 'border border-[#00F0FF]/60 bg-cyan-400/15 text-[#00F0FF]'
-                        : 'ae-btn-primary'
-                    }"
-                  >
-                    ${
-                      isRegistered
-                        ? `✓ Registered as ${activeHandle} (Click to Cancel)`
-                        : `1-Click Register · ${c.grades}`
-                    }
-                  </button>
+                  <div class="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#03050C]/80 px-4 py-2.5 flex items-center justify-between font-mono text-xs text-slate-300">
+                    <span>Entry Status · ${c.grades}</span>
+                    <span class="text-[#F59E0B] font-semibold">Opens Dec 16 on arithmoedge.com</span>
+                  </div>
                 </div>
               </article>
             `;
@@ -451,18 +438,6 @@ export function renderWarmupPage() {
     }
 
     page.querySelector('#warmup-back-home').addEventListener('click', () => navigateTo('home'));
-
-    page.querySelectorAll('[data-register-contest]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cid = btn.getAttribute('data-register-contest');
-        if (registeredContests.has(cid)) {
-          registeredContests.delete(cid);
-        } else {
-          registeredContests.add(cid);
-        }
-        render();
-      });
-    });
 
     page.querySelectorAll('[data-sandbox-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {

@@ -24,12 +24,12 @@ export function createFooter() {
             <span>December 16, 2026 · Official V1.0 Genesis Launch on arithmoedge.com</span>
           </div>
           <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl ae-text-balance">
-            Claim One of the First 150 Founding Pioneer Slots
+            First 150 Founding Pioneer Slots Open Dec 16, 2026
           </h2>
           <p class="text-sm leading-relaxed text-slate-300">
-            Verify your <span class="font-mono text-white">@handle</span> at launch to earn
-            <span class="font-mono text-[#00F0FF]">Founding Singularity (#01–#50)</span> or
-            <span class="font-mono text-[#8B5CF6]">Founding Pro (#51–#150)</span> badges, priority Closed Beta access, and 3 months free starting Feb 2027.
+            Registrations are currently closed. First 150 verified signups on Dec 16, 2026 automatically unlock Genesis Pioneer status
+            (<span class="font-mono text-[#00F0FF]">Founding Singularity #01–#50</span> or
+            <span class="font-mono text-[#8B5CF6]">Founding Pro #51–#150</span> badges, Closed Beta access, and 3 months free starting Feb 2027).
           </p>
         </div>
         <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
@@ -38,7 +38,7 @@ export function createFooter() {
             id="cta-banner-claim"
             class="ae-btn-primary inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm font-bold cursor-pointer whitespace-nowrap"
           >
-            Reserve Founding Pioneer @handle →
+            View Early-Bird Rules →
           </button>
           <button
             type="button"

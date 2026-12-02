@@ -700,7 +700,7 @@ export function renderPortalsPage() {
           <div class="font-display text-lg font-bold text-white">Welcome back, ${handle}</div>
           <p class="text-xs text-slate-400">Your Genesis Core identity is synchronized across Contest Portal (#06) and Public Standings (#07).</p>
         </div>
-        <div class="font-mono text-xs text-[#00F0FF]">BdMO Warm-Up Registration: Open</div>
+        <div class="font-mono text-xs text-[#00F0FF]">BdMO Warm-Up Registration: Opens Dec 16 on arithmoedge.com</div>
       </div>
     `;
   }

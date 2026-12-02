@@ -94,7 +94,7 @@ export function renderHomePage() {
             id="hero-claim-cta"
             class="ae-btn-primary inline-flex min-h-[44px] items-center justify-center rounded-xl px-6 py-3.5 text-sm font-bold cursor-pointer whitespace-nowrap"
           >
-            Preview Early-Bird @handle Cohort
+            Explore V1.0 Launch Blueprint
           </button>
           <button
             type="button"
@@ -207,7 +207,7 @@ export function renderHomePage() {
   cleanupCallbacks.push(() => window.clearInterval(timerId));
 
   heroSection.querySelector('#hero-claim-cta').addEventListener('click', () => {
-    document.getElementById('genesis-cohort-section')?.scrollIntoView({ behavior: 'smooth' });
+    navigateTo('portals');
   });
   heroSection.querySelector('#hero-preview-cta').addEventListener('click', () => {
     document.getElementById('guest-math-preview')?.scrollIntoView({ behavior: 'smooth' });
@@ -222,12 +222,6 @@ export function renderHomePage() {
 
   function renderCohort() {
     const st = store.getState();
-    const singPct = Math.round((st.singularityClaimed / st.singularityCap) * 100);
-    const proPct = Math.round((st.proClaimed / st.proCap) * 100);
-    const singRemaining = st.singularityCap - st.singularityClaimed;
-    const proRemaining = st.proCap - st.proClaimed;
-    const totalClaimed = st.singularityClaimed + st.proClaimed;
-    const totalCap = st.singularityCap + st.proCap;
 
     cohortSection.innerHTML = `
       <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -244,8 +238,19 @@ export function renderHomePage() {
           </p>
         </div>
         <div class="rounded-xl border border-white/10 bg-[#03050C]/85 px-4 py-2.5 font-mono text-xs text-slate-200 tabular-nums shrink-0 self-start lg:self-auto">
-          <span class="font-bold text-[#00F0FF]">${totalClaimed} / ${totalCap} Spots</span> · Opens Dec 16, 2026 at 00:00 BST
+          <span class="font-bold text-[#00F0FF]">0 / 150 Spots</span> · Opens Dec 16, 2026 at 00:00 BST
         </div>
+      </div>
+
+      <!-- Clear Pre-Launch Registration Status Notice -->
+      <div class="rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3 text-sm text-slate-200">
+          <span class="mt-1 sm:mt-0 h-2.5 w-2.5 shrink-0 rounded-full bg-[#F59E0B]"></span>
+          <span>
+            <strong class="text-white">Registrations are currently closed.</strong> First 150 verified signups on Dec 16, 2026 automatically unlock Genesis Pioneer status on <span class="font-mono text-[#00F0FF]">arithmoedge.com</span>.
+          </span>
+        </div>
+        <span class="font-mono text-xs font-semibold text-[#F59E0B] shrink-0">Pre-Launch Teaser</span>
       </div>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
@@ -257,27 +262,27 @@ export function renderHomePage() {
                 Tier 01 · First 50 @handles (#01–#50)
               </span>
               <span class="rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#00F0FF] tabular-nums">
-                ${st.singularityClaimed === 0 ? 'Opens Dec 16' : singRemaining > 0 ? `${singRemaining} spots open` : 'Tier Filled'}
+                Opens Dec 16
               </span>
             </div>
             <h3 class="font-display text-xl font-bold text-white">
               Founding Singularity
             </h3>
             <p class="text-sm text-slate-400 leading-relaxed">
-              Awarded to the first 50 verified <span class="font-mono text-slate-200">@handle</span> signups on
+              Automatically awarded to the first 50 verified <span class="font-mono text-slate-200">@handle</span> signups on
               <span class="font-mono text-slate-200">arithmoedge.com</span>. Delivers instant Dec 16 identity prestige, early beta access across upcoming rollouts, and a deferred 90-day Singularity subscription.
             </p>
           </div>
 
           <div class="space-y-2">
             <div class="flex items-center justify-between font-mono text-xs tabular-nums">
-              <span class="text-slate-300">Pre-Launch Allocation</span>
-              <span class="text-[#00F0FF] font-semibold">${st.singularityClaimed} / ${st.singularityCap} (${singPct}%)</span>
+              <span class="text-slate-300">Live Launch Allocation</span>
+              <span class="text-[#00F0FF] font-semibold">0 / ${st.singularityCap} (0%)</span>
             </div>
             <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-950 border border-white/10">
               <div
-                class="h-full rounded-full bg-gradient-to-r from-[#00F0FF] to-[#8B5CF6] transition-all duration-500"
-                style="width: ${singPct}%"
+                class="h-full rounded-full bg-gradient-to-r from-[#00F0FF] to-[#8B5CF6]"
+                style="width: 0%"
               ></div>
             </div>
           </div>
@@ -310,7 +315,7 @@ export function renderHomePage() {
                 Tier 02 · Signups #51–#150
               </span>
               <span class="rounded-lg border border-violet-400/35 bg-violet-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#8B5CF6] tabular-nums">
-                ${singRemaining > 0 ? 'Queues After #50' : `${proRemaining} spots open`}
+                Queues After #50
               </span>
             </div>
             <h3 class="font-display text-xl font-bold text-white">
@@ -323,13 +328,13 @@ export function renderHomePage() {
 
           <div class="space-y-2">
             <div class="flex items-center justify-between font-mono text-xs tabular-nums">
-              <span class="text-slate-300">Pre-Launch Allocation</span>
-              <span class="text-[#8B5CF6] font-semibold">${st.proClaimed} / ${st.proCap} (${proPct}%)</span>
+              <span class="text-slate-300">Live Launch Allocation</span>
+              <span class="text-[#8B5CF6] font-semibold">0 / ${st.proCap} (0%)</span>
             </div>
             <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-950 border border-white/10">
               <div
-                class="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#F59E0B] transition-all duration-500"
-                style="width: ${proPct}%"
+                class="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#F59E0B]"
+                style="width: 0%"
               ></div>
             </div>
           </div>
@@ -355,92 +360,74 @@ export function renderHomePage() {
         </div>
       </div>
 
-      <!-- Interactive @handle Reservation Sandbox -->
-      <div class="ae-glass rounded-2xl p-6 sm:p-8">
-        ${
-          st.claimedHandle
-            ? `
-          <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-            <div class="space-y-1.5">
-              <div class="font-mono text-xs font-semibold text-[#00F0FF]">
-                Interactive Teaser Simulation (Local Preview Only)
-              </div>
-              <div class="font-display text-xl font-bold text-white">
-                @${st.claimedHandle} · Simulated Slot #${st.claimedRank} — ${st.claimedTier}
-              </div>
-              <p class="text-xs text-slate-400">
-                Real @handle minting opens December 16, 2026 at 00:00 BST on
-                <span class="font-mono text-slate-200">arithmoedge.com</span>.
-              </p>
+      <!-- Read-Only @handle Syntax Checker (No Live Claim/Reserve Action) -->
+      <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div class="font-display text-base font-semibold text-white">
+            @handle Format Checker
+          </div>
+          <span class="rounded-lg border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#00F0FF]">
+            Interactive Format Preview Only · Live Minting Opens Dec 16 on arithmoedge.com
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div class="space-y-1">
+            <label for="genesis-handle-input" class="text-xs text-slate-300 block">
+              Check if your preferred handle meets platform syntax (3–20 letters, numbers, or underscores). No account or reservation is created here.
+            </label>
+            <div id="handle-syntax-feedback" class="font-mono text-xs text-slate-400">
+              Type a handle to validate format...
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center shrink-0">
+            <div class="relative flex items-center">
+              <span class="pointer-events-none absolute left-3.5 font-mono text-sm text-[#00F0FF]">@</span>
+              <input
+                id="genesis-handle-input"
+                type="text"
+                maxlength="20"
+                placeholder="euler_2026"
+                aria-label="Preview Arithmo-Edge handle syntax"
+                class="min-h-[44px] w-full sm:w-56 rounded-xl border border-white/15 bg-[#03050C] py-2.5 pl-8 pr-4 font-mono text-sm text-white placeholder-slate-500 focus:border-[#00F0FF] focus:outline-none"
+              />
             </div>
             <button
               type="button"
-              id="reset-handle-btn"
-              class="ae-btn-secondary min-h-[44px] rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-200 cursor-pointer whitespace-nowrap shrink-0"
+              disabled
+              aria-disabled="true"
+              class="min-h-[44px] rounded-xl border border-white/15 bg-slate-900/70 px-4 py-2.5 font-mono text-xs font-semibold text-slate-400 cursor-not-allowed whitespace-nowrap shrink-0"
             >
-              Reset Simulation
+              Minting Closed · Opens Dec 16
             </button>
           </div>
-        `
-            : `
-          <form id="cohort-handle-form" class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div class="space-y-1">
-              <label for="genesis-handle-input" class="font-display text-base font-semibold text-white block">
-                Preview @handle Eligibility (Interactive Teaser Demo)
-              </label>
-              <p class="text-xs text-slate-400">
-                Test @handle syntax before live minting unlocks Dec 16, 2026 at 00:00 BST on
-                <span class="font-mono text-slate-200">arithmoedge.com</span>.
-              </p>
-            </div>
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div class="relative flex items-center">
-                <span class="pointer-events-none absolute left-3.5 font-mono text-sm text-[#00F0FF]">@</span>
-                <input
-                  id="genesis-handle-input"
-                  type="text"
-                  maxlength="20"
-                  placeholder="euler_2026"
-                  aria-label="Desired Arithmo-Edge handle"
-                  class="min-h-[44px] w-full sm:w-56 rounded-xl border border-white/15 bg-[#03050C] py-2.5 pl-8 pr-4 font-mono text-sm text-white placeholder-slate-500 focus:border-[#00F0FF] focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                class="ae-btn-primary min-h-[44px] rounded-xl px-5 py-2.5 text-sm font-bold cursor-pointer whitespace-nowrap shrink-0"
-              >
-                Simulate Spot #${totalClaimed + 1}
-              </button>
-            </div>
-          </form>
-          <div id="cohort-form-error" class="mt-2 hidden font-mono text-xs text-[#F59E0B]" role="alert"></div>
-        `
-        }
+        </div>
       </div>
     `;
 
-    const form = cohortSection.querySelector('#cohort-handle-form');
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = cohortSection.querySelector('#genesis-handle-input');
-        const errBox = cohortSection.querySelector('#cohort-form-error');
-        const res = store.reserveHandle(input ? input.value : '');
-        if (!res.ok && errBox) {
-          errBox.textContent = res.error;
-          errBox.classList.remove('hidden');
+    const inputEl = cohortSection.querySelector('#genesis-handle-input');
+    const feedbackEl = cohortSection.querySelector('#handle-syntax-feedback');
+    if (inputEl && feedbackEl) {
+      inputEl.addEventListener('input', () => {
+        const clean = inputEl.value.trim().replace(/^@+/, '');
+        if (!clean) {
+          feedbackEl.textContent = 'Type a handle to validate format...';
+          feedbackEl.className = 'font-mono text-xs text-slate-400';
+          return;
+        }
+        if (/^[a-zA-Z0-9_]{3,20}$/.test(clean)) {
+          feedbackEl.textContent = `✓ @${clean} is valid format (preview only — live minting opens Dec 16 at 00:00 BST on arithmoedge.com)`;
+          feedbackEl.className = 'font-mono text-xs text-[#00F0FF]';
+        } else {
+          feedbackEl.textContent = 'Invalid format: use 3–20 letters, numbers, or underscores only.';
+          feedbackEl.className = 'font-mono text-xs text-[#F59E0B]';
         }
       });
     }
-
-    cohortSection.querySelector('#reset-handle-btn')?.addEventListener('click', () => {
-      store.resetHandleSimulation();
-    });
   }
 
   renderCohort();
-  const unsubCohort = store.subscribe(() => renderCohort());
-  cleanupCallbacks.push(unsubCohort);
   page.appendChild(cohortSection);
 
   // ---------------------------------------------------------------------------
