@@ -13,18 +13,18 @@ const ROADMAP_MILESTONES = [
     date: 'December 16, 2026',
     title: 'Genesis Core Launch on arithmoedge.com',
     accent: 'cyan',
-    portalsUnlocked: ['Portal #00 Core', 'Portal #06 Contest Arena', 'Portal #07 Public Standings'],
+    portalsUnlocked: ['Portal #00 Core', 'Portal #06 Contest Portal', 'Portal #07 Public Standings'],
     summary:
-      'Launches the 3 essential foundation portals plus the Genesis Early-Bird Cohort (first 50 Founding Singularity + next 100 Founding Pro verified @handle signups).',
+      'Launches strictly the 3 foundation portals on arithmoedge.com (100% free initially) plus the Genesis Early-Bird Cohort: first 50 Founding Singularity (#01–#50) & next 100 Founding Pro (#51–#150) get Dec 16 rank badges, clean @handles, and Closed Beta Access—plus a deferred 3-month free subscription starting Feb 2027.',
     deliverables: [
-      'Portal #00 Core: Dual-stage Gmail verification + @handle & password auth, 60s Guest Duel, Profile, Changelog, Issue Report',
-      'Portal #06 Contest Arena: Toph-style live workspace, 2-min Upload Grace Window, Community Hacking & 2-Tier Appeals',
-      'Portal #07 Public Standings: 100% no-login Championship ELO leaderboard with Category, Institution, Query & Friends filters',
+      'Portal #00 Core: Initial Gmail verification to mint @handle, Password & Institution; Changelog, Profile (Championship ELO 0 / All-Rounder 100), Issue Report',
+      'Portal #06 Contest Portal: 100% login-free browsing, @handle + Password entry, hidden codes (4ক), 2-min Upload Grace, Community Hacking & 2-Tier Appeals',
+      'Portal #07 Public Standings: 100% no-login Championship ELO leaderboard (500 expectation seed) with Category, Institution, Query & Friends filters',
     ],
     engineeringGoals:
-      'Deploy federated subdomain SSO, deterministic @handle problem shuffling, and low-latency KaTeX caching ready for national contest concurrency.',
+      'Deploy cross-portal @handle + Password SSO, deterministic @handle problem shuffling, and immutable launch handle locking (later free first 7 days & Jan 1–7; $1 otherwise).',
     ecosystemImpact:
-      'Establishes immutable @handle identities on arithmoedge.com and opens zero-cost competitive Olympiad rounds ahead of BdMO Warm-Up.',
+      'Establishes verified competitor @handles on arithmoedge.com and opens zero-cost infrastructure ahead of Forge Studio (Dec 20) and BdMO Warm-Up (Dec 21–22).',
     ctaRoute: 'portals',
     ctaLabel: 'Inspect V1.0 Portals →',
   },
@@ -36,16 +36,16 @@ const ROADMAP_MILESTONES = [
     accent: 'amber',
     portalsUnlocked: ['Portal #10 Forge Studio'],
     summary:
-      'Unlocks collaborative problemsetting and custom contest creation ahead of the inaugural national championship.',
+      'Launches strictly Portal #10 Forge Studio ahead of the inaugural national championship.',
     deliverables: [
-      'Default 4-Segment & Custom Contest Builders with multi-select hybrid answer toggles (Integer, Proof Upload, MCQ)',
-      'Per-problem difficulty point calibration, max submission caps (1–5), and 12h peer hacking timer controls',
+      'Default 4-Segment & Custom Contest Builders with multi-select MCQ / Numeric / Proof toggles (auto-configuring Hybrid rounds)',
+      'Per-problem difficulty point weights, custom max submissions per problem, and post-contest hacking timer controls',
       '3-Stage Approval Pipeline: Authoring Team → Test & Audit Team → Prime Sovereign Final Ratification',
     ],
     engineeringGoals:
-      'Enforce cryptographic Conflict-of-Interest (COI) locks across author and auditor inspection logs before any contest payload publishes.',
+      'Enforce strict Conflict-of-Interest locks preventing any @handle who authored, tested, audited, or viewed problems beforehand from competing in that contest.',
     ecosystemImpact:
-      'Allows HQ teams and scoped guest setters to ship leak-free human-authored rounds in a repeatable, auditable studio.',
+      'Enables HQ teams and scoped external guest setters (earning Contribution ELO) to assemble leak-free human-authored rounds.',
     ctaRoute: 'portals',
     ctaLabel: 'Preview Forge Studio (#10) →',
   },
@@ -57,16 +57,16 @@ const ROADMAP_MILESTONES = [
     accent: 'amber',
     portalsUnlocked: ['BdMO Warm-Up Championship (4 Standalone Contests)'],
     summary:
-      'Executes 4 human-authored BdMO Warm-Up Championship rounds across Primary, Junior, Secondary, and Higher Secondary divisions.',
+      'Executes 4 standalone human-authored BdMO Warm-Up Championship rounds across 2 days (no dropdown category selection needed).',
     deliverables: [
-      'Dec 21: Primary (60m auto-graded numeric) & Junior (75m Dual-Mode 10 pts numeric vs 5 pts MCQ)',
-      'Dec 22: Secondary (100m) & Higher Secondary (120m) Hybrid Checkpoints + Handwritten Proof Upload + 2-Min Grace',
-      'Live Championship ELO settlement calibrated via 500 backend expectation seed after All Papers Passed',
+      'Dec 21: Primary (60m, 8 Qs, Numeric only) & Junior (75m, 8 Qs, Numeric 10 pts vs. Unlock MCQ 5 pts)',
+      'Dec 22: Secondary (100m, 6 Qs) & Higher Secondary (120m, 6 Qs) Hybrid Checkpoints (5/3 pts) + Handwritten @handle Proof Photo Upload + 2-Min Grace',
+      'Single-track Championship ELO displays 0 at start, calibrated via 500 backend expectation seed over first 5–6 contests, updating ONLY after All Papers Passed',
     ],
     engineeringGoals:
-      'Validate client-side proof photo compression, 120s chess-style grace synchronization, and 2-tier appeal state machines under peak traffic.',
+      'Verify handwritten @handle watermark proof uploads, 2-minute chess-style Upload Grace enforcement, and Community Hacking + 2-Tier Appeal/Re-Appeal queues.',
     ecosystemImpact:
-      'Seeds the first verified Championship ELO cohort and awards cryptographically signed national division certificates.',
+      'Seeds the inaugural Championship ELO standings on Portal #07 (standings.arithmoedge.com) with hidden problem codes (4ক) unlocked post-round.',
     ctaRoute: 'bdmo',
     ctaLabel: 'Open BdMO Warm-Up Schedule →',
   },
@@ -81,11 +81,11 @@ const ROADMAP_MILESTONES = [
       'Opens the five dedicated domain arenas, live 1v1 ranked duels, calibrated shadow bots, and the weekly championship rhythm.',
     deliverables: [
       'Subsites #01–#05: Number Theory, Algebra, Geometry, Combinatorics, and Mixed Olympiad arenas',
-      '1v1 Ranked Duels paired with 12 Calibrated Shadow Bots across Velocity & Deductive Proof ladders',
-      '7-Day Codeforces-style 4-Segment Daily & Sunday Mega Contests feeding Overall All-Rounder ELO',
+      '1v1 Ranked Duels paired with Calibrated Shadow Bots across Velocity & Deductive Proof ladders',
+      '4-Segment Official Calendar & Sunday Mega Contests feeding Overall All-Rounder ELO (starts at 100)',
     ],
     engineeringGoals:
-      'Isolate 10 domain ELO pipelines (5 General Velocity at 200 start + 5 Expert Proof at 0 start) into separate rating ledgers.',
+      'Isolate 10 domain ELO pipelines (5 Core General ELOs starting at 200 + 5 Core Expert ELOs starting at 0) into separate zero-crossover ledgers.',
     ecosystemImpact:
       'Transforms daily Olympiad practice into structured rated progression toward Top 128 World Cup qualification.',
     ctaRoute: null,
@@ -101,15 +101,15 @@ const ROADMAP_MILESTONES = [
     summary:
       'Completes the full 14-portal, 14-ELO competitive mathematics architecture across AI proof verification, school leagues, socials, HQ governance, and archives.',
     deliverables: [
-      'Subsite #08: 42-Engine Hybrid AI ProofGrader & SymPy Symbolic Verification Sandbox (Paid Tier & Deferred Cohort Timer Activation)',
+      'Subsite #08: Paid Tier & 42-Engine AI Core / Hybrid ProofGrader (officially starts the 3-month free Singularity / Pro clock for Dec 16 Founding Pioneers)',
       'Subsite #09: Academy & School League Arena for institutional team championships',
-      'Subsite #11: Socials, Blogs & Guidebooks powered by Contribution ELO',
-      'Subsite #12: HQ Governance Portal (HQ ELO) & Subsite #13: Arithmo Problem Database & Virtual Gym',
+      'Subsite #11: Socials, Blogs & Guidebooks powered by Contribution ELO (starts at 0)',
+      'Subsite #12: HQ Governance Portal (HQ ELO starts at 100) & Subsite #13: Arithmo Problem Database & Virtual Gym',
     ],
     engineeringGoals:
-      'Unify symbolic SymPy verification with 42-engine rubric auditing while preserving human Prime Sovereign oversight on official rounds.',
+      'Unify symbolic verification and 42-engine AI rubric tooling while keeping Prime Sovereign ratification & COI locks intact.',
     ecosystemImpact:
-      'Completes the self-sustaining competitive math economy—and officially triggers the 3-month free timer for V1.0 Founding Pioneers.',
+      'Completes all 14 portals and 14 ELO tracks—activating the full 90-day deferred Singularity / Pro subscription for early pioneers with zero wasted days.',
     ctaRoute: 'governance',
     ctaLabel: 'View Governance Charter →',
   },

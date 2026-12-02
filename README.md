@@ -24,7 +24,7 @@ This repository hosts the **V1.0 Pre-Launch Teaser & Ecosystem Showcase** (`http
 
 | Date | Milestone | Scope |
 | :--- | :--- | :--- |
-| **Dec 16, 2026** | **V1.0 Genesis Launch** (`arithmoedge.com`) | Launches **Portal #00** (Core & Auth), **Portal #06** (Contest Arena), and **Portal #07** (Public Standings) + Genesis Early-Bird Cohort (`50 Founding Singularity` + `100 Founding Pro` — 3 months free). |
+| **Dec 16, 2026** | **V1.0 Genesis Launch** (`arithmoedge.com`) | Launches **Portal #00** (Core & Auth), **Portal #06** (Contest Portal), and **Portal #07** (Public Standings) + Genesis Early-Bird Cohort (Dec 16 rank badges & Closed Beta + deferred 3-month free subscription starting Feb 2027). |
 | **Dec 20, 2026** | **V1.1 Forge Studio** (`forge.arithmoedge.com`) | Unlocks **Portal #10** with Default 4-Segment & Custom Contest Builders, multi-select Hybrid answer toggles, and 3-Stage Ratification. |
 | **Dec 21–22, 2026** | **V1.2 BdMO Warm-Up Championship** | Inaugural 2-day human-authored championship across **Primary** (Grades 3–5), **Junior** (Grades 6–8), **Secondary** (Grades 9–10), and **Higher Secondary** (Grades 11–12). |
 
@@ -42,7 +42,7 @@ Arithmo-Edge scales systematically from **V1.0 (Dec 16, 2026)** to the full **14
 | **#03** | Geometry Arena | `geo.arithmoedge.com` | Jan 2027 · V2.0 |
 | **#04** | Combinatorics Arena | `comb.arithmoedge.com` | Jan 2027 · V2.0 |
 | **#05** | Mixed Olympiad Arena | `mix.arithmoedge.com` | Jan 2027 · V2.0 |
-| **#06** | Contest Portal & 3-Col Arena | `contests.arithmoedge.com` | Dec 16, 2026 · V1.0 |
+| **#06** | Contest Portal & Live Arena | `contests.arithmoedge.com` | Dec 16, 2026 · V1.0 |
 | **#07** | Public Standings | `standings.arithmoedge.com` | Dec 16, 2026 · V1.0 |
 | **#08** | 42-Engine AI ProofGrader & SymPy | `grader.arithmoedge.com` | By Feb 6, 2027 · V3.0 |
 | **#09** | Academy & School League Arena | `league.arithmoedge.com` | By Feb 6, 2027 · V3.0 |

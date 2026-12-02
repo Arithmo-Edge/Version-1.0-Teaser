@@ -91,19 +91,19 @@ const PORTAL_DEEP_DIVES = {
         step: 'Step 01',
         title: 'Login-Free Discovery & Integrity Contract',
         detail:
-          'Inspect upcoming national schedules and problem formats with zero login friction. Authenticate via @handle only when signing the anti-cheat contract for a live round.',
+          'Inspect upcoming national schedules and problem formats with zero login friction. Authenticate via @handle + Password only when entering a contest.',
       },
       {
         step: 'Step 02',
         title: 'Shuffled Live Arena & 2-Minute Upload Grace',
         detail:
-          'Solve deterministically shuffled problems with masked codes (4ক). At T-00:00, main answers lock and a 120-second chess-style grace clock opens strictly for proof photo uploads.',
+          'Solve deterministically shuffled problems with hidden codes (4ক) during live & virtual play. At main cutoff, a 120-second chess-style grace clock opens strictly for proof photo uploads.',
       },
       {
         step: 'Step 03',
         title: 'Crowdsourced Hacking & 2-Tier Appeal Resolution',
         detail:
-          'After round close, peers audit public proof sheets with explicit counterexamples. Contested flags route through Tier-1 Appeal and binding Tier-2 Prime Sovereign Escalation.',
+          'After round close, Community Hacking flags flawed proofs. Owners can Appeal to any non-competing HQ member across all 5 tiers, and Re-Appeal (Escalate) to top arbiters.',
       },
     ],
     highlightsTitle: 'Key Architectural Highlights (#06 Contest Portal)',
@@ -111,12 +111,12 @@ const PORTAL_DEEP_DIVES = {
       {
         title: 'Unsolved Time Penalty & Hidden Problem Codes',
         detail:
-          'Wrong attempts never subtract raw points (0 minimum) but attach a permanent Time Penalty to break ties even if unsolved. Source codes stay hidden throughout live and virtual play.',
+          'Wrong attempts never subtract raw points (0 minimum) but attach a Time Penalty to break ties even if the problem remains unsolved. Source codes (4ক) stay hidden during live & virtual play, appearing only in Standings.',
       },
       {
         title: 'Toph-Style Contract & Multi-Pane Workspace',
         detail:
-          'Dedicated pre-round Integrity Contract gate flows cleanly into a responsive workspace combining problem switcher, KaTeX renderer, clarifications, and synchronized announcements.',
+          'Dedicated pre-round Integrity Contract gate flows cleanly into a responsive workspace combining problem switcher, KaTeX renderer, clarifications, and announcements.',
       },
     ],
   },
@@ -127,19 +127,19 @@ const PORTAL_DEEP_DIVES = {
         step: 'Step 01',
         title: 'Zero-Login Open Spectator & Rank Access',
         detail:
-          'Parents, coaches, and competitors open standings.arithmoedge.com directly with no account gate to inspect live provisional ranks or settled division tables.',
+          'Parents, coaches, and competitors open standings.arithmoedge.com directly with no account gate to inspect provisional ranks, settled tables, and revealed problem codes (4ক).',
       },
       {
         step: 'Step 02',
         title: 'Multi-Axis Category, Institution & Friends Filtering',
         detail:
-          'Slice results simultaneously by Olympiad category, institution name, @handle search query, or your personal Friends watchlist to compare peer progression.',
+          'Slice results simultaneously by Olympiad category, institution name, @handle search query, or your Friends filter.',
       },
       {
         step: 'Step 03',
         title: 'All Papers Passed Gate & ELO Settlement',
         detail:
-          'Track paper verification status in real time: provisional solvers stay queued until All Papers Passed clears, triggering deterministic Championship ELO updates.',
+          'Track paper verification status in real time: Championship ELO updates strictly only after All Papers Passed clears.',
       },
     ],
     highlightsTitle: 'Key Architectural Highlights (#07 Public Standings)',
@@ -147,12 +147,12 @@ const PORTAL_DEEP_DIVES = {
       {
         title: '500 System Expectation Seed Calibration',
         detail:
-          'Public Championship ELO starts visibly at 0 to guarantee fairness, while the backend calculates expected performance against a hidden 500 baseline seed across rounds 1–6.',
+          'Championship ELO is a single unified track (not split into General/Expert). It displays 0 at start while the backend calibrates expectation against a 500 seed over the first 5–6 contests.',
       },
       {
         title: 'Cryptographic Paper-Gate Transparency',
         detail:
-          'Every scoreboard row surfaces explicit Paper Gate status (Provisional vs. All Papers Passed) and post-contest source code reveals for complete mathematical accountability.',
+          'Every scoreboard row surfaces explicit Paper Gate status (Provisional vs. All Papers Passed) and reveals hidden problem codes only after contest completion.',
       },
     ],
   },
@@ -163,19 +163,19 @@ const PORTAL_DEEP_DIVES = {
         step: 'Step 01',
         title: 'Select Default 4-Segment or Custom Builder Mode',
         detail:
-          'Launch standard 4-Segment Official rounds in seconds or configure bespoke competitions with custom problem counts, submission caps, and post-round hacking durations.',
+          'Choose Default 4-Segment presets or configure custom contests with per-problem difficulty points, custom max submissions, and post-round hacking duration.',
       },
       {
         step: 'Step 02',
-        title: 'Toggle Multi-Select Hybrid & Calibrate Points',
+        title: 'Toggle Multi-Select Hybrid & Difficulty Points',
         detail:
-          'Enable any combination of Integer, Proof Upload, and MCQ per round—selecting 2+ answer types automatically tags and configures Hybrid scoring workflows.',
+          'Enable any combination of MCQ, Numeric, and Proof Upload per round—selecting 2+ answer modes automatically configures Hybrid contest behavior.',
       },
       {
         step: 'Step 03',
         title: 'Clear the 3-Stage Ratification & COI Pipeline',
         detail:
-          'Drafts pass Authoring Team Final Submit, independent Test & Audit verification, and Prime Sovereign ratification while COI locks bar involved @handles from competing.',
+          'Drafts pass Authoring Team → Test & Audit Team → Prime Sovereign 3-stage approval while COI locks bar any @handle who authored, tested, audited, or viewed problems beforehand.',
       },
     ],
     highlightsTitle: 'Key Architectural Highlights (#10 Forge Studio)',
@@ -183,12 +183,12 @@ const PORTAL_DEEP_DIVES = {
       {
         title: 'Automatic Hybrid Detection & Per-Problem Weights',
         detail:
-          'Builders calibrate granular difficulty point curves, maximum submission limits (1–5), and 12h peer hacking windows without writing custom contest configuration scripts.',
+          'Builders calibrate per-problem difficulty points, custom maximum submission caps, and post-contest hacking windows without manual JSON authoring.',
       },
       {
         title: 'Scoped Guest Invitations & Zero-Leak COI Locks',
         detail:
-          'Chief Arbiters can invite external guest setters scoped strictly to a single contest. Every author or auditor @handle logged in Forge is automatically barred from that round’s leaderboard.',
+          'Chief Arbiters can invite external guest setters scoped strictly to a single contest (earning Contribution ELO). Every HQ or guest @handle who viewed problems beforehand is barred from that round.',
       },
     ],
   },
@@ -196,25 +196,25 @@ const PORTAL_DEEP_DIVES = {
 
 const CONTEST_SCHEDULE = [
   {
-    id: 'bdmo-warmup-2026',
-    name: 'BdMO Warm-Up Championship 2026',
-    schedule: 'Dec 21–22, 2026 · 48h Window',
-    category: 'All 4 National Divisions',
-    format: '4-Segment Hybrid (Short Answer + Proof Upload)',
+    id: 'bdmo-primary-2026',
+    name: 'BdMO Warm-Up Contest : Primary Category',
+    schedule: 'Dec 21, 2026 · 60 Mins',
+    category: 'Grades 3–5 · 8 Problems',
+    format: '100% Auto-Graded Numeric Input',
   },
   {
-    id: 'genesis-sprint-01',
-    name: 'Genesis Rated Sprint #01',
-    schedule: 'Dec 16, 2026 · 20:00 GMT+0600',
-    category: 'Open Rated Division',
-    format: '90 Min · 5 Shuffled Problems + 2m Upload Grace',
+    id: 'bdmo-junior-2026',
+    name: 'BdMO Warm-Up Contest : Junior Category',
+    schedule: 'Dec 21, 2026 · 75 Mins',
+    category: 'Grades 6–8 · 8 Problems',
+    format: 'Dual-Mode: Direct Numeric 10 pts vs. Unlock MCQ 5 pts',
   },
   {
-    id: 'nt-blitz-02',
-    name: 'Modular Arithmetic Night Blitz',
-    schedule: 'Dec 18, 2026 · 21:30 GMT+0600',
-    category: 'Secondary & Higher Secondary',
-    format: '60 Min · Speed-Weighted ELO',
+    id: 'bdmo-secondary-2026',
+    name: 'BdMO Warm-Up Contest : Secondary & HS Categories',
+    schedule: 'Dec 22, 2026 · 100m (Sec) / 120m (HS)',
+    category: 'Grades 9–12 · 6 Problems Each',
+    format: 'Hybrid Checkpoints (5/3 pts) + Handwritten @handle Proof Upload + 2-Min Grace',
   },
 ];
 
@@ -636,21 +636,21 @@ export function renderPortalsPage() {
         <div class="space-y-4 font-mono text-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
             <div>
-              <span class="text-[#F59E0B] font-semibold">v1.1.0 · Dec 20, 2026</span>
-              <div class="mt-1 font-sans text-sm text-slate-200">Forge Studio (#10) Custom Builder &amp; Hybrid auto-detection deployed.</div>
+              <span class="text-[#F59E0B] font-semibold">V1.1 · Dec 20, 2026 (Scheduled)</span>
+              <div class="mt-1 font-sans text-sm text-slate-200">Forge Studio (#10) Default 4-Segment &amp; Custom Builder deployment.</div>
             </div>
-            <span class="text-slate-400 shrink-0">Major Decimal Milestone</span>
+            <span class="text-slate-400 shrink-0">Decimal Milestone</span>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
             <div>
-              <span class="text-[#00F0FF] font-semibold">v1.0.2 · Dec 17, 2026</span>
-              <div class="mt-1 font-sans text-sm text-slate-200">KaTeX equation caching and 2-minute proof upload queue hardening.</div>
+              <span class="text-[#00F0FF] font-semibold">Changelog Entry · Continuous Patches</span>
+              <div class="mt-1 font-sans text-sm text-slate-200">Daily fixes and UX improvements log here without bumping the decimal version.</div>
             </div>
-            <span class="text-slate-400 shrink-0">Daily Patch Log</span>
+            <span class="text-slate-400 shrink-0">Daily Changelog</span>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span class="text-[#00F0FF] font-semibold">v1.0.0 · Dec 16, 2026</span>
+              <span class="text-[#00F0FF] font-semibold">V1.0 · Dec 16, 2026 (Genesis)</span>
               <div class="mt-1 font-sans text-sm text-slate-200">Genesis Core (#00), Contest Portal (#06), and Public Standings (#07) live.</div>
             </div>
             <span class="text-slate-400 shrink-0">Genesis Release</span>
@@ -973,7 +973,7 @@ export function renderPortalsPage() {
                         </button>
                       </div>
                       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
-                        <span>Penalty: +10m per wrong attempt</span>
+                        <span>Unsolved Time Penalty applies to wrong attempts</span>
                         <span class="text-[#F59E0B]">Proof upload unlocks during final 2m grace</span>
                       </div>
                     </form>
@@ -993,12 +993,12 @@ export function renderPortalsPage() {
                   </div>
                   <div class="grid grid-cols-1 gap-4 md:grid-cols-2 text-xs text-slate-300">
                     <div class="rounded-xl border border-white/10 bg-slate-950/70 p-3.5">
-                      <div class="font-mono text-[11px] text-[#00F0FF]">14:15 GMT+0600</div>
-                      <div class="mt-1">Upload Grace window (120s) armed automatically at T-00:00 for proof sheets.</div>
+                      <div class="font-mono text-[11px] text-[#00F0FF]">Upload Grace Policy</div>
+                      <div class="mt-1">2-Minute chess-style Upload Grace window (120s) opens automatically at round cutoff for proof sheets.</div>
                     </div>
                     <div class="rounded-xl border border-white/10 bg-slate-950/70 p-3.5">
-                      <div class="font-mono text-[11px] text-slate-400">14:00 GMT+0600</div>
-                      <div class="mt-1">Problem codes masked and shuffled per @handle across all active sessions.</div>
+                      <div class="font-mono text-[11px] text-slate-400">Anti-Cheat Masking</div>
+                      <div class="mt-1">Problem codes (4ক) stay hidden during live &amp; virtual play, unlocking only in Standings.</div>
                     </div>
                   </div>
                 </div>
@@ -1010,7 +1010,7 @@ export function renderPortalsPage() {
                 <div class="rounded-2xl border border-white/10 bg-[#03050C] p-6 space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                     <span class="text-[#8B5CF6] font-semibold">Post-Contest Peer Hacking Room</span>
-                    <span class="text-slate-400">#SUB-892 · @sample_solver</span>
+                    <span class="text-slate-400">Sample Proof · @sample_solver</span>
                   </div>
                   <div class="rounded-xl border border-white/10 bg-slate-950/80 p-4 text-xs leading-relaxed text-slate-300 space-y-2">
                     <div class="font-mono text-slate-400">Submitted Proof Excerpt (Problem P2):</div>
@@ -1029,14 +1029,14 @@ export function renderPortalsPage() {
                       data-hack-action="appealed"
                       class="min-h-[40px] rounded-xl border border-[#8B5CF6]/50 bg-[#8B5CF6]/10 px-4 py-2 font-mono text-xs font-semibold text-[#8B5CF6] cursor-pointer"
                     >
-                      2. File Tier-1 Appeal
+                      2. Appeal (5-Tier HQ)
                     </button>
                     <button
                       type="button"
                       data-hack-action="escalated"
                       class="min-h-[40px] rounded-xl border border-[#00F0FF]/50 bg-[#00F0FF]/10 px-4 py-2 font-mono text-xs font-semibold text-[#00F0FF] cursor-pointer"
                     >
-                      3. Escalate (Re-Appeal)
+                      3. Re-Appeal (Escalate)
                     </button>
                   </div>
                 </div>
@@ -1051,10 +1051,10 @@ export function renderPortalsPage() {
                       hackStatus === 'open'
                         ? 'Select "Flag Flawed Proof" to test community peer-hacking and watch the 2-tier appeal state machine advance.'
                         : hackStatus === 'flagged'
-                        ? 'Proof flagged with counterexample. Solver has 12 hours to submit a Tier-1 Appeal defending their lemma.'
+                        ? 'Proof flagged by Community Hacking. Owner can submit an Appeal to any non-competing HQ member across all 5 tiers.'
                         : hackStatus === 'appealed'
-                        ? 'Tier-1 Appeal queued for Test & Audit Team review. If contested, solver may trigger a final Escalation.'
-                        : 'Escalated (Re-Appeal) routed to Prime Sovereign panel for binding final Championship ELO verdict.'
+                        ? 'Appeal reviewed by non-competing HQ judge. If contested, owner may Re-Appeal (Escalate) to top arbiters.'
+                        : 'Re-Appeal (Escalated) routed to top arbiters for binding final ruling before All Papers Passed settlement.'
                     }
                   </p>
                 </div>
@@ -1383,7 +1383,7 @@ export function renderPortalsPage() {
                       forgeHackingEnabled ? 'bg-[#8B5CF6]/20 text-[#8B5CF6] border border-[#8B5CF6]/50' : 'bg-slate-900 text-slate-400 border border-white/10'
                     }"
                   >
-                    ${forgeHackingEnabled ? 'Enabled (12h Window)' : 'Disabled'}
+                    ${forgeHackingEnabled ? 'Enabled (Custom Hacking Window)' : 'Disabled'}
                   </button>
                 </div>
               </div>

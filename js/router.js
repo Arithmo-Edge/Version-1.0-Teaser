@@ -28,7 +28,7 @@ export const ROUTES = {
     label: 'BdMO Warm-Up',
     title: 'BdMO Warm-Up Championship (Dec 21–22, 2026) — Arithmo-Edge',
     description:
-      'Details and registration overview for the inaugural 48-hour BdMO Warm-Up Championship hosted on Arithmo-Edge.',
+      'Details and registration overview for the inaugural 2-day, 4-contest BdMO Warm-Up Championship hosted on Arithmo-Edge.',
   },
   roadmap: {
     id: 'roadmap',

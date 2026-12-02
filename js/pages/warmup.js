@@ -13,7 +13,7 @@ const WARMUP_CONTESTS = [
     id: 'bdmo-primary',
     code: 'Contest 01',
     date: 'Dec 21, 2026',
-    time: '15:00 – 16:00 GMT+0600',
+    time: 'Day 1 · Standalone Contest',
     title: 'BdMO Warm-Up Contest : Primary Category',
     grades: 'Grades 3–5',
     duration: '60 Mins',
@@ -23,13 +23,13 @@ const WARMUP_CONTESTS = [
     detail:
       'Pure integer-answer speed & arithmetic precision round. Instant automated grading with zero manual paper wait.',
     syllabus: 'Parity, integer division tricks, perimeter & area counting, magic grids, pigeonhole basics.',
-    rubric: '10 pts per problem (80 max) · Up to 3 attempts/problem · Unsolved Time Penalty tie-break.',
+    rubric: '100% Auto-Graded Numeric Input only · Unsolved Time Penalty applies on wrong submissions.',
   },
   {
     id: 'bdmo-junior',
     code: 'Contest 02',
     date: 'Dec 21, 2026',
-    time: '19:30 – 20:45 GMT+0600',
+    time: 'Day 1 · Standalone Contest',
     title: 'BdMO Warm-Up Contest : Junior Category',
     grades: 'Grades 6–8',
     duration: '75 Mins',
@@ -45,7 +45,7 @@ const WARMUP_CONTESTS = [
     id: 'bdmo-secondary',
     code: 'Contest 03',
     date: 'Dec 22, 2026',
-    time: '15:00 – 16:40 GMT+0600',
+    time: 'Day 2 · Standalone Contest',
     title: 'BdMO Warm-Up Contest : Secondary Category',
     grades: 'Grades 9–10',
     duration: '100 Mins',
@@ -53,15 +53,15 @@ const WARMUP_CONTESTS = [
     format: 'Hybrid Checkpoints + Handwritten Proof Photo Upload + 2-Min Grace Window',
     accent: 'amber',
     detail:
-      'Multi-checkpoint computational anchors paired with handwritten proof sheets bearing your @handle watermark and 2-minute post-round upload grace.',
+      'Hybrid Checkpoints (5 pts numeric / 3 pts MCQ) paired with handwritten proof sheets bearing your @handle written on paper and a chess-style 2-Minute Upload Grace window.',
     syllabus: 'Fermat/Euler congruences, Vieta jumping intro, cyclic quadrilaterals, recurrences & invariants.',
-    rubric: '2× Checkpoints (5 pts numeric / 3 pts MCQ) + Graded Written Proof + 120s Upload Grace.',
+    rubric: 'Hybrid Checkpoints (5 pts numeric / 3 pts MCQ) + Handwritten @handle Proof Upload + 2-Min Grace.',
   },
   {
     id: 'bdmo-hs',
     code: 'Contest 04',
     date: 'Dec 22, 2026',
-    time: '19:30 – 21:30 GMT+0600',
+    time: 'Day 2 · Standalone Contest',
     title: 'BdMO Warm-Up Contest : Higher Secondary Category',
     grades: 'Grades 11–12',
     duration: '120 Mins',
@@ -69,19 +69,19 @@ const WARMUP_CONTESTS = [
     format: 'Hybrid Checkpoints + Handwritten Proof Photo Upload + 2-Min Grace Window',
     accent: 'cyan',
     detail:
-      'National-caliber proof & checkpoint marathon with Community Hacking, 2-Tier Appeals, and Championship ELO seeding after All Papers Passed.',
+      'National-caliber Hybrid Checkpoints (5 pts numeric / 3 pts MCQ) + handwritten proof photo upload with Community Hacking, 2-Tier Appeals, and Championship ELO seeding after All Papers Passed.',
     syllabus: 'Lifting the Exponent (LTE), functional equations, radical axis & inversion, generating functions.',
-    rubric: 'Multi-stage Hybrid + Peer Hacking window + Mandatory All Papers Passed ELO release.',
+    rubric: 'Hybrid Checkpoints (5/3 pts) + Handwritten Proof Upload + 2-Min Grace + All Papers Passed gate.',
   },
 ];
 
 const ELO_PROGRESSION_STEPS = [
-  { round: 'Pre-Round', visible: '0', seed: '500', note: 'New handle displays 0 while backend anchors expectation at 500.' },
-  { round: 'Contest #1', visible: '118', seed: '500', note: 'Top-25% finish settles after All Papers Passed (strong gain vs 500 seed).' },
-  { round: 'Contest #2', visible: '245', seed: '500', note: 'Second consecutive clear round accelerates calibration curve.' },
-  { round: 'Contest #3', visible: '362', seed: '500', note: 'System expectation smoothly adapts upward based on opponent strength.' },
-  { round: 'Contest #4', visible: '448', seed: '500', note: 'Provisional dampening reduces as confidence converges.' },
-  { round: 'Contest #6', visible: '564', seed: 'Calibrated', note: 'Full stabilization achieved; displayed rating reflects true division tier.' },
+  { round: 'Pre-Round', visible: '0', seed: '500', note: 'Displays 0 visibly while backend anchors System Expectation at 500.' },
+  { round: 'Contest #1 (Example)', visible: '118', seed: '500', note: 'Illustrative settlement after All Papers Passed against the 500 backend seed.' },
+  { round: 'Contest #2 (Example)', visible: '245', seed: '500', note: 'Illustrative calibration step after second verified round.' },
+  { round: 'Contest #3 (Example)', visible: '362', seed: '500', note: 'Backend expectation dynamically refines as match history builds.' },
+  { round: 'Contest #4 (Example)', visible: '448', seed: '500', note: 'Rating converges smoothly toward true competitive performance.' },
+  { round: 'Contest #6 (Example)', visible: '564', seed: 'Calibrated', note: '5–6 contest calibration window completes; rating stabilizes.' },
 ];
 
 const JUNIOR_SAMPLE = {
@@ -352,10 +352,10 @@ export function renderWarmupPage() {
         <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
             <div>
-              <div class="font-mono text-xs text-[#8B5CF6]">Numerical Walkthrough · 500 Expectation Calibration</div>
-              <h3 class="font-display text-xl font-bold text-white">How Championship ELO Scales Across Contests #1–#6</h3>
+              <div class="font-mono text-xs text-[#8B5CF6]">Illustrative Trajectory · 500 Expectation Calibration</div>
+              <h3 class="font-display text-xl font-bold text-white">How Championship ELO Calibrates Across Contests #1–#6</h3>
             </div>
-            <span class="font-mono text-xs text-slate-400">Sample Top-25% Trajectory</span>
+            <span class="font-mono text-xs text-slate-400">Single Track (Not Split General/Expert)</span>
           </div>
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
             ${ELO_PROGRESSION_STEPS.map(
@@ -366,7 +366,7 @@ export function renderWarmupPage() {
                   <p class="text-xs leading-relaxed text-slate-400">${step.note}</p>
                 </div>
                 <div class="text-right shrink-0">
-                  <div class="font-mono text-[10px] text-slate-500">Public ELO</div>
+                  <div class="font-mono text-[10px] text-slate-500">Displayed ELO</div>
                   <div class="font-mono text-2xl font-bold text-white tabular-nums">${step.visible}</div>
                 </div>
               </div>
@@ -398,7 +398,7 @@ export function renderWarmupPage() {
       <!-- 4. COMPETITOR PRE-CONTEST CHECKLIST & INTEGRITY CONTRACT -->
       <section class="space-y-8">
         <div class="space-y-1.5">
-          <div class="font-mono text-xs font-medium text-[#F59E0B]">04. Matchday Readiness &amp; Verified Credentials</div>
+          <div class="font-mono text-xs font-medium text-[#F59E0B]">04. Matchday Readiness &amp; Verified Standings</div>
           <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Competitor Pre-Contest Checklist &amp; Contract</h2>
         </div>
 
@@ -409,34 +409,34 @@ export function renderWarmupPage() {
             <ul class="space-y-3 text-sm text-slate-300">
               <li class="flex items-start gap-2.5">
                 <span class="font-mono text-[#00F0FF] font-bold">1.</span>
-                <span>Verify your <span class="font-mono text-white">@handle</span> on <span class="font-mono text-[#00F0FF]">arithmoedge.com</span> between Dec 16–20 so your school and division are locked.</span>
+                <span>Mint your permanent <span class="font-mono text-white">@handle</span> via Gmail verification on <span class="font-mono text-[#00F0FF]">arithmoedge.com</span> starting Dec 16, 2026, then log in to Portal #06 with <span class="font-mono text-white">@handle + Password</span>.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono text-[#00F0FF] font-bold">2.</span>
-                <span>Prepare blank A4 sheets for Secondary/HS divisions with your <span class="font-mono text-white">@handle</span> written clearly in dark ink at the top corner.</span>
+                <span>Prepare blank A4 sheets for Secondary/HS divisions with your <span class="font-mono text-white">@handle</span> written clearly in ink at the top of every sheet.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono text-[#00F0FF] font-bold">3.</span>
-                <span>Test mobile camera lighting in advance—client-side compression optimizes proof photos automatically during the 120s Upload Grace.</span>
+                <span>Keep your camera ready for the chess-style <strong class="text-white">2-Minute Upload Grace Window</strong> immediately following the main round timer.</span>
               </li>
             </ul>
           </div>
 
           <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-4">
-            <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Tab-Switch Rules &amp; Verified Certificates</div>
-            <h3 class="font-display text-xl font-bold text-white">Fair-Play Enforcement &amp; Recognition</h3>
+            <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Integrity Telemetry &amp; Standings Settlement</div>
+            <h3 class="font-display text-xl font-bold text-white">Fair-Play Enforcement &amp; Official Ranks</h3>
             <ul class="space-y-3 text-sm text-slate-300">
               <li class="flex items-start gap-2.5">
                 <span class="font-mono text-[#8B5CF6] font-bold">•</span>
-                <span><strong class="text-white">3-Strike Focus Policy:</strong> Leaving the arena tab or attempting clipboard pastes records telemetry strikes; 3+ strikes flag submissions for mandatory audit.</span>
+                <span><strong class="text-white">Tab-Switch &amp; Copy-Paste Warnings:</strong> Leaving the arena tab or attempting clipboard pastes triggers real-time in-arena integrity warnings and telemetry logging.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono text-[#8B5CF6] font-bold">•</span>
-                <span><strong class="text-white">All Papers Passed Gate:</strong> Standings remain provisional until non-competing HQ Arbiters verify uploaded proof sheets.</span>
+                <span><strong class="text-white">Community Hacking &amp; 2-Tier Appeals:</strong> Flawed proofs flagged post-contest can be Appealed to any non-competing HQ member across all 5 tiers, and Re-Appealed (Escalated) to top arbiters.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono text-[#8B5CF6] font-bold">•</span>
-                <span><strong class="text-white">Verified Certificates:</strong> Top division performers receive digitally signed Arithmo-Edge merit certificates tied to their public <span class="font-mono text-white">@handle</span>.</span>
+                <span><strong class="text-white">All Papers Passed Gate:</strong> Official Championship ELO updates on Portal #07 Standings (<span class="font-mono text-white">standings.arithmoedge.com</span>) ONLY after <span class="font-mono text-[#00F0FF]">All Papers Passed</span>, where hidden codes (<span class="font-mono text-white">4ক</span>) are finally revealed.</span>
               </li>
             </ul>
           </div>

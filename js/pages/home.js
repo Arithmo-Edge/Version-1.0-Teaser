@@ -19,7 +19,7 @@ const HOME_FAQS = [
   {
     id: 'faq-three-portals',
     q: 'Why launch V1.0 with 3 core portals first?',
-    a: 'Shipping Portal #00 (Genesis Core), Portal #06 (Contest Portal), and Portal #07 (Public Standings) on December 16 guarantees zero-downtime authentication, deterministic @handle minting, and battle-tested contest infrastructure before Forge Studio (#10) unlocks on December 20 and the 48-hour BdMO Warm-Up begins on December 21–22.',
+    a: 'Shipping Portal #00 (Genesis Core), Portal #06 (Contest Portal), and Portal #07 (Public Standings) on December 16 guarantees zero-downtime authentication, deterministic @handle minting, and battle-tested contest infrastructure before Forge Studio (#10) unlocks on December 20 and the 4-contest BdMO Warm-Up begins on December 21–22.',
   },
   {
     id: 'faq-domain-transition',
@@ -29,12 +29,12 @@ const HOME_FAQS = [
   {
     id: 'faq-bdmo-warmup',
     q: 'What happens during the Dec 21–22 BdMO Warm-Up?',
-    a: 'Four standalone, human-authored contests run across Primary (Grades 3–5), Junior (Grades 6–8), Secondary (Grades 9–10), and Higher Secondary (Grades 11–12). Primary uses pure auto-graded numeric answers, Junior introduces Dual-Mode (10 pt Numeric vs 5 pt MCQ), and Secondary/HS run Hybrid Checkpoints with handwritten @handle proof uploads and a 2-minute Upload Grace window.',
+    a: 'Four standalone, human-authored contests run across two days (no dropdown selection needed): Dec 21 features Primary (60m, 8 Qs, Numeric only) and Junior (75m, 8 Qs, Dual-Mode 10 pt Numeric vs 5 pt MCQ); Dec 22 features Secondary (100m, 6 Qs) and Higher Secondary (120m, 6 Qs) using Hybrid Checkpoints (5/3 pts), handwritten @handle proof uploads, and a chess-style 2-Minute Upload Grace window.',
   },
   {
     id: 'faq-deferred-perks',
     q: 'When does the 3-month Founding Singularity / Pro timer actually start?',
-    a: 'All V1.0 launch portals are 100% free initially. Your 3-month free Singularity or Pro clock does NOT start ticking on December 16—it activates only when the Paid Tier and 42-Engine AI Core (#08) officially launch in February 2027, so early pioneers never lose a single day.',
+    a: 'Early pioneers receive instant perks on Dec 16, 2026 (clean @handle, permanent Founding Singularity #01–#50 or Founding Pro #51–#150 badge, and priority Closed Beta Access). Because V1.0 launch portals are 100% free initially, the full 3-month (90-day) free Singularity / Pro clock starts ONLY on the day the Paid Tier & 42-Engine AI Core officially launch (Feb 2027)—ensuring zero wasted days.',
   },
 ];
 
@@ -81,10 +81,9 @@ export function renderHomePage() {
         </h1>
 
         <p class="max-w-2xl text-base leading-relaxed text-slate-300">
-          Engineered for serious problem solvers. Compete in live rated Olympiad rounds,
-          track isolated General &amp; Proof ELO telemetry, and author formal challenges in Forge Studio when
-          <span class="font-mono font-semibold text-[#00F0FF]">arithmoedge.com</span> goes live
-          on <strong class="font-semibold text-white">December 16, 2026</strong>.
+          Engineered for serious problem solvers. On <strong class="font-semibold text-white">December 16, 2026</strong>,
+          <span class="font-mono font-semibold text-[#00F0FF]">arithmoedge.com</span> launches V1.0 with
+          Portal #00 Core, Portal #06 Contests, and Portal #07 Public Standings—followed by Forge Studio (#10) on Dec 20 and the BdMO Warm-Up on Dec 21–22.
         </p>
       </div>
 
@@ -234,18 +233,18 @@ export function renderHomePage() {
       <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div class="space-y-2">
           <div class="font-mono text-xs font-medium text-[#00F0FF]">
-            01. Genesis Early-Bird Cohort · Deferred Activation Model
+            01. Genesis Early-Bird Cohort · Two-Stage Reward Structure
           </div>
           <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Verified @handle Allocation Schedule
           </h2>
           <p class="max-w-2xl text-sm leading-relaxed text-slate-300">
-            All V1.0 launch portals are <strong class="text-white font-semibold">100% free initially</strong>.
-            Your 3-month free Singularity or Pro timer activates <strong class="text-white font-semibold">only when the Paid Tier &amp; 42-Engine AI Core launch (Feb 2027)</strong> — so early pioneers never waste a single day.
+            <strong class="text-white">Stage 1 (Instant Dec 16 Perks):</strong> Secure a clean <span class="font-mono text-white">@handle</span>, permanent rank badge, and priority Closed Beta Access.
+            <strong class="text-white">Stage 2 (Deferred 90-Day Subscription):</strong> Because V1.0 portals are 100% free initially, the full 3-month (90-day) free Singularity / Pro clock starts <strong class="text-white">ONLY when the Paid Tier &amp; 42-Engine AI Core launch (Feb 2027)</strong>—ensuring zero wasted days.
           </p>
         </div>
         <div class="rounded-xl border border-white/10 bg-[#03050C]/85 px-4 py-2.5 font-mono text-xs text-slate-200 tabular-nums shrink-0 self-start lg:self-auto">
-          <span class="font-bold text-[#00F0FF]">${totalClaimed} / ${totalCap} Spots</span> · Unlocks Dec 16, 2026 at 00:00 BST
+          <span class="font-bold text-[#00F0FF]">${totalClaimed} / ${totalCap} Spots</span> · Opens Dec 16, 2026 at 00:00 BST
         </div>
       </div>
 
@@ -265,8 +264,8 @@ export function renderHomePage() {
               Founding Singularity
             </h3>
             <p class="text-sm text-slate-400 leading-relaxed">
-              Reserved for the first 50 verified <span class="font-mono text-slate-200">@handle</span> registrations on
-              <span class="font-mono text-slate-200">arithmoedge.com</span>. Combines permanent profile prestige, priority Forge Studio privileges, zero-fee rename flexibility, and deferred full-tier access.
+              Awarded to the first 50 verified <span class="font-mono text-slate-200">@handle</span> signups on
+              <span class="font-mono text-slate-200">arithmoedge.com</span>. Delivers instant Dec 16 identity prestige, early beta access across upcoming rollouts, and a deferred 90-day Singularity subscription.
             </p>
           </div>
 
@@ -285,20 +284,20 @@ export function renderHomePage() {
 
           <ul class="space-y-3 border-t border-white/10 pt-5 text-xs text-slate-300">
             <li class="flex items-center justify-between gap-3">
-              <span>Permanent #01–#50 Genesis Pioneer Profile Badge</span>
+              <span>Preferred Clean @handle Verification</span>
               <span class="font-mono text-[#00F0FF] shrink-0">Dec 16</span>
             </li>
             <li class="flex items-center justify-between gap-3">
-              <span>Closed Beta Access to Arenas #01–#05 &amp; AI Core #08</span>
-              <span class="font-mono text-[#00F0FF] shrink-0">Beta Key</span>
+              <span>Permanent Profile Rank Badge: Founding Singularity #01–#50</span>
+              <span class="font-mono text-[#00F0FF] shrink-0">Dec 16</span>
             </li>
             <li class="flex items-center justify-between gap-3">
-              <span>Priority Forge Studio Privileges &amp; 1 Free @handle Rename Voucher</span>
-              <span class="font-mono text-[#00F0FF] shrink-0">Zero-Fee</span>
+              <span>Priority Closed Beta Access as New Portals Roll Out</span>
+              <span class="font-mono text-[#00F0FF] shrink-0">Beta Wave</span>
             </li>
             <li class="flex items-center justify-between gap-3">
-              <span>3 Months Free Singularity (Timer Starts Paid Launch Day, Feb 2027)</span>
-              <span class="font-mono text-[#F59E0B] shrink-0">Deferred</span>
+              <span>Full 3-Month (90-Day) Free Singularity Subscription</span>
+              <span class="font-mono text-[#F59E0B] shrink-0">Starts Feb 2027</span>
             </li>
           </ul>
         </div>
@@ -318,7 +317,7 @@ export function renderHomePage() {
               Founding Pro
             </h3>
             <p class="text-sm text-slate-400 leading-relaxed">
-              Automatically assigned to verified signups #51 through #150 once Tier 01 fills. Grants lasting pioneer recognition, priority wave entry into upcoming ecosystem modules, and deferred Pro billing relief.
+              Automatically assigned to verified signups #51 through #150 once Tier 01 fills. Combines permanent Dec 16 profile recognition, priority Closed Beta access, and a deferred 90-day Pro subscription.
             </p>
           </div>
 
@@ -337,20 +336,20 @@ export function renderHomePage() {
 
           <ul class="space-y-3 border-t border-white/10 pt-5 text-xs text-slate-300">
             <li class="flex items-center justify-between gap-3">
-              <span>Permanent Founding Pro Profile Crest</span>
+              <span>Preferred Clean @handle Verification</span>
               <span class="font-mono text-[#8B5CF6] shrink-0">Dec 16</span>
             </li>
             <li class="flex items-center justify-between gap-3">
-              <span>Priority Beta Testing Wave Across New Portals</span>
-              <span class="font-mono text-[#8B5CF6] shrink-0">Wave 1</span>
+              <span>Permanent Profile Rank Badge: Founding Pro #51–#150</span>
+              <span class="font-mono text-[#8B5CF6] shrink-0">Dec 16</span>
             </li>
             <li class="flex items-center justify-between gap-3">
-              <span>Direct Founder Feedback &amp; Feature Roadmap Channel</span>
-              <span class="font-mono text-[#8B5CF6] shrink-0">Included</span>
+              <span>Priority Closed Beta Access as New Portals Roll Out</span>
+              <span class="font-mono text-[#8B5CF6] shrink-0">Beta Wave</span>
             </li>
             <li class="flex items-center justify-between gap-3">
-              <span>3 Months Free Pro (Timer Starts Paid Launch Day, Feb 2027)</span>
-              <span class="font-mono text-[#F59E0B] shrink-0">Deferred</span>
+              <span>Full 3-Month (90-Day) Free Pro Subscription</span>
+              <span class="font-mono text-[#F59E0B] shrink-0">Starts Feb 2027</span>
             </li>
           </ul>
         </div>
@@ -502,7 +501,7 @@ export function renderHomePage() {
         <ul class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
           <li class="border-b border-white/10 pb-3">
             <strong class="text-[#00F0FF] block mb-0.5">14 Isolated ELO Tracks (No-Mixed Policy)</strong>
-            General Velocity (<span class="font-mono text-white">200</span>), Expert Proof (<span class="font-mono text-white">0</span>), All-Rounder (<span class="font-mono text-white">100</span>), Championship (<span class="font-mono text-white">0</span> + <span class="font-mono text-white">500</span> seed), Contribution, and HQ ELOs never contaminate one another.
+            V1.0 Dec 16 launches Championship ELO (<span class="font-mono text-white">0</span> + <span class="font-mono text-white">500</span> seed) alongside Core (<span class="font-mono text-white">100</span> All-Rounder). By V3.0, General Velocity (<span class="font-mono text-white">200</span>), Expert Proof (<span class="font-mono text-white">0</span>), Contribution (<span class="font-mono text-white">0</span>), and HQ (<span class="font-mono text-white">100</span>) ELOs remain strictly isolated.
           </li>
           <li class="border-b border-white/10 pb-3">
             <strong class="text-[#00F0FF] block mb-0.5">QPRT-4 Anti-Cheat &amp; 2-Min Upload Grace</strong>
@@ -510,11 +509,11 @@ export function renderHomePage() {
           </li>
           <li class="border-b border-white/10 pb-3">
             <strong class="text-[#00F0FF] block mb-0.5">Dual-Mode &amp; Multi-Checkpoint Hybrids</strong>
-            Attempt exact numeric values for full points or trade down to MCQ, paired with multi-checkpoint proofs for Secondary &amp; Higher Secondary.
+            Junior Dual-Mode (<span class="font-mono text-white">10 pts</span> numeric vs <span class="font-mono text-white">5 pts</span> MCQ) and Secondary/HS Hybrid Checkpoints (<span class="font-mono text-white">5/3 pts</span> + handwritten proof).
           </li>
           <li>
             <strong class="text-[#00F0FF] block mb-0.5">Community Hacking &amp; 2-Tier Appeals</strong>
-            Post-contest peer hacking, Tier-1 Appeals, Tier-2 Escalations, and final <span class="font-mono text-white">All Papers Passed</span> Championship settlement.
+            Post-contest peer hacking, Appeal to any non-competing HQ member across all 5 tiers, Re-Appeal (Escalate) to top arbiters, and final <span class="font-mono text-white">All Papers Passed</span> settlement.
           </li>
         </ul>
       </div>

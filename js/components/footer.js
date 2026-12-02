@@ -27,9 +27,9 @@ export function createFooter() {
             Claim One of the First 150 Founding Pioneer Slots
           </h2>
           <p class="text-sm leading-relaxed text-slate-300">
-            Verify your <span class="font-mono text-white">@handle</span> at launch to secure
-            <span class="font-mono text-[#00F0FF]">50 Founding Singularity</span> or
-            <span class="font-mono text-[#8B5CF6]">100 Founding Pro</span> early-bird cohorts (3 months free starts Feb 2027).
+            Verify your <span class="font-mono text-white">@handle</span> at launch to earn
+            <span class="font-mono text-[#00F0FF]">Founding Singularity (#01–#50)</span> or
+            <span class="font-mono text-[#8B5CF6]">Founding Pro (#51–#150)</span> badges, priority Closed Beta access, and 3 months free starting Feb 2027.
           </p>
         </div>
         <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
