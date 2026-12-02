@@ -3,7 +3,6 @@
  * Dynamically mounts global layout shell, background canvas, navbar, active page view, and footer.
  */
 
-import '../src/index.css';
 import { initMathCanvas } from './mathCanvas.js';
 import { initRouter } from './router.js';
 import { store } from './store.js';
