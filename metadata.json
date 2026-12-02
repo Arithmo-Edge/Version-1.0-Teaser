@@ -1,0 +1,6 @@
+{
+  "name": "Arithmo-Edge · V1.0 Teaser",
+  "description": "Official V1.0 pre-launch showcase for Arithmo-Edge, the real-time ELO-rated competitive mathematics and Olympiad ecosystem launching December 16, 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

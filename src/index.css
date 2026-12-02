@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ae-bg: #060913;
+    --ae-surface: rgba(13, 19, 36, 0.72);
+    --ae-surface-elevated: rgba(18, 27, 50, 0.85);
+    --ae-border: rgba(148, 163, 184, 0.14);
+    --ae-cyan: #00F0FF;
+    --ae-violet: #8B5CF6;
+    --ae-amber: #F59E0B;
+    --ae-text: #F1F5F9;
+    --ae-muted: #94A3B8;
+  }
+
+  html {
+    background-color: #060913;
+    color: #F1F5F9;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #060913;
+    color: #F1F5F9;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-mono, code, pre, .tabular-nums {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Glassmorphism & structural surface utilities */
+.ae-glass {
+  background: linear-gradient(155deg, rgba(16, 23, 44, 0.78) 0%, rgba(9, 13, 26, 0.88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.ae-glass-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ae-glass-hover:hover {
+  border-color: rgba(0, 240, 255, 0.36);
+  transform: translateY(-2px);
+}
+
+.ae-glow-cyan {
+  box-shadow: 0 0 28px -6px rgba(0, 240, 255, 0.28);
+}
+
+.ae-glow-violet {
+  box-shadow: 0 0 28px -6px rgba(139, 92, 246, 0.26);
+}
+
+.ae-glow-amber {
+  box-shadow: 0 0 24px -6px rgba(245, 158, 11, 0.25);
+}
+
+.ae-text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060913;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.38);
+}
+
+/* KaTeX dark mode contrast tuning */
+.katex {
+  color: #F8FAFC;
+  font-size: 1.06em;
+}
+
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ae-glass-hover {
+    transition: none;
+  }
+  .ae-glass-hover:hover {
+    transform: none;
+  }
+}
