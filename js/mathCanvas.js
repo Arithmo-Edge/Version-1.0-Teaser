@@ -1,10 +1,10 @@
 /**
- * Subtle Mathematical Coordinate Grid & Geometric Lattice Canvas
- * Renders behind the SPA at #060913 with low-contrast Euclidean grid lines,
- * drifting vertices, and sparse mathematical glyphs.
+ * Interactive Cyber-Mathematical Coordinate Grid & Floating Symbol Canvas
+ * Renders behind the SPA at #03050C with layered ambient radial mesh glows,
+ * geometric lattice edges, subtle pointer attraction, and floating Olympiad glyphs.
  */
 
-const GLYPHS = ['∑', '≡', 'π', 'φ', '∫', '∇', '∂', '∞'];
+const GLYPHS = ['∑', '∫', '≡', '∀', 'π', 'Δ', 'φ', '∇'];
 
 export function initMathCanvas(canvasId = 'math-canvas') {
   const canvas = document.getElementById(canvasId);
@@ -29,9 +29,10 @@ export function initMathCanvas(canvasId = 'math-canvas') {
   let height = 0;
   let dpr = 1;
   let rafId = null;
+  const pointer = { x: -9999, y: -9999, active: false };
 
   const nodes = [];
-  const NODE_COUNT = 26;
+  const NODE_COUNT = 30;
 
   function seedNodes() {
     nodes.length = 0;
@@ -39,11 +40,16 @@ export function initMathCanvas(canvasId = 'math-canvas') {
       nodes.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.24,
-        vy: (Math.random() - 0.5) * 0.24,
-        radius: 1.2 + Math.random() * 1.4,
-        tone: i % 3 === 0 ? 'rgba(0, 240, 255, 0.35)' : i % 3 === 1 ? 'rgba(139, 92, 246, 0.32)' : 'rgba(245, 158, 11, 0.22)',
-        glyph: i % 4 === 0 ? GLYPHS[i % GLYPHS.length] : null,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        radius: 1.2 + Math.random() * 1.5,
+        tone:
+          i % 3 === 0
+            ? 'rgba(0, 240, 255, 0.42)'
+            : i % 3 === 1
+            ? 'rgba(139, 92, 246, 0.36)'
+            : 'rgba(245, 158, 11, 0.28)',
+        glyph: i % 3 === 0 ? GLYPHS[i % GLYPHS.length] : null,
       });
     }
   }
@@ -60,37 +66,61 @@ export function initMathCanvas(canvasId = 'math-canvas') {
     }
   }
 
-  function drawFrame() {
-    ctx.clearRect(0, 0, width, height);
+  function onPointerMove(e) {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+  }
 
-    // Subtle radial ambient washes (deep obsidian canvas)
+  function onPointerLeave() {
+    pointer.active = false;
+  }
+
+  function drawFrame() {
+    ctx.fillStyle = '#03050C';
+    ctx.fillRect(0, 0, width, height);
+
+    // Layered ambient radial mesh glows (Cyan, Royal Violet, Gold)
     const cyanGlow = ctx.createRadialGradient(
-      width * 0.18,
-      height * 0.14,
+      width * 0.15,
+      height * 0.12,
       0,
-      width * 0.18,
-      height * 0.14,
-      Math.max(width, height) * 0.55
+      width * 0.15,
+      height * 0.12,
+      Math.max(width, height) * 0.56
     );
-    cyanGlow.addColorStop(0, 'rgba(0, 240, 255, 0.055)');
-    cyanGlow.addColorStop(1, 'rgba(6, 9, 19, 0)');
+    cyanGlow.addColorStop(0, 'rgba(0, 240, 255, 0.085)');
+    cyanGlow.addColorStop(1, 'rgba(3, 5, 12, 0)');
     ctx.fillStyle = cyanGlow;
     ctx.fillRect(0, 0, width, height);
 
     const violetGlow = ctx.createRadialGradient(
-      width * 0.85,
-      height * 0.28,
+      width * 0.86,
+      height * 0.24,
       0,
-      width * 0.85,
-      height * 0.28,
-      Math.max(width, height) * 0.48
+      width * 0.86,
+      height * 0.24,
+      Math.max(width, height) * 0.52
     );
-    violetGlow.addColorStop(0, 'rgba(139, 92, 246, 0.055)');
-    violetGlow.addColorStop(1, 'rgba(6, 9, 19, 0)');
+    violetGlow.addColorStop(0, 'rgba(139, 92, 246, 0.09)');
+    violetGlow.addColorStop(1, 'rgba(3, 5, 12, 0)');
     ctx.fillStyle = violetGlow;
     ctx.fillRect(0, 0, width, height);
 
-    // Crisp mathematical grid lines
+    const goldGlow = ctx.createRadialGradient(
+      width * 0.52,
+      height * 0.88,
+      0,
+      width * 0.52,
+      height * 0.88,
+      Math.max(width, height) * 0.45
+    );
+    goldGlow.addColorStop(0, 'rgba(245, 158, 11, 0.05)');
+    goldGlow.addColorStop(1, 'rgba(3, 5, 12, 0)');
+    ctx.fillStyle = goldGlow;
+    ctx.fillRect(0, 0, width, height);
+
+    // Subtle geometric grid
     const gridSize = 64;
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.045)';
     ctx.lineWidth = 1;
@@ -105,7 +135,7 @@ export function initMathCanvas(canvasId = 'math-canvas') {
     }
     ctx.stroke();
 
-    // Update & draw connecting edges + particles
+    // Update & draw lattice edges + Olympiad symbols
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
       if (!prefersReducedMotion) {
@@ -113,6 +143,16 @@ export function initMathCanvas(canvasId = 'math-canvas') {
         a.y += a.vy;
         if (a.x < 0 || a.x > width) a.vx *= -1;
         if (a.y < 0 || a.y > height) a.vy *= -1;
+
+        if (pointer.active) {
+          const pdx = pointer.x - a.x;
+          const pdy = pointer.y - a.y;
+          const pdist = Math.hypot(pdx, pdy);
+          if (pdist > 1 && pdist < 180) {
+            a.x += (pdx / pdist) * 0.14;
+            a.y += (pdy / pdist) * 0.14;
+          }
+        }
       }
 
       for (let j = i + 1; j < nodes.length; j++) {
@@ -120,8 +160,8 @@ export function initMathCanvas(canvasId = 'math-canvas') {
         const dx = a.x - b.x;
         const dy = a.y - b.y;
         const dist = Math.hypot(dx, dy);
-        if (dist < 170) {
-          const alpha = (1 - dist / 170) * 0.09;
+        if (dist < 180) {
+          const alpha = (1 - dist / 180) * 0.11;
           ctx.strokeStyle = `rgba(0, 240, 255, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 0.8;
           ctx.beginPath();
@@ -137,8 +177,8 @@ export function initMathCanvas(canvasId = 'math-canvas') {
       ctx.fill();
 
       if (a.glyph) {
-        ctx.font = '500 12px "JetBrains Mono", monospace';
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.16)';
+        ctx.font = '500 13px "JetBrains Mono", monospace';
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.16)';
         ctx.fillText(a.glyph, a.x + 8, a.y - 6);
       }
     }
@@ -153,10 +193,14 @@ export function initMathCanvas(canvasId = 'math-canvas') {
 
   resize();
   window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerleave', onPointerLeave, { passive: true });
   loop();
 
   return () => {
     window.removeEventListener('resize', resize);
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerleave', onPointerLeave);
     if (rafId !== null) window.cancelAnimationFrame(rafId);
   };
 }

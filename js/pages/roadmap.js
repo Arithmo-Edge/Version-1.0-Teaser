@@ -1,10 +1,7 @@
 /**
  * Page 4: Decimal Rollout Roadmap & 14-ELO Matrix (JS-Driven)
- * Route: #roadmap / #/roadmap
- * Sections:
- * 1. Interactive Decimal Rollout Timeline (V1.0 Dec 16, 2026 -> V3.0 Feb 6, 2027)
- * 2. Interactive 14-ELO Architecture Explorer (Strict No-Mixed Policy)
- * 3. 14-Portal Visual Unlock Status Matrix (#00 through #13)
+ * De-cluttered max-w-6xl layout, max 2-column grids for ELO cards,
+ * compact 2->4 column grid strictly for the 14-Portal mini status matrix.
  */
 
 import { navigateTo } from '../router.js';
@@ -99,19 +96,16 @@ const ROADMAP_MILESTONES = [
 ];
 
 const ELO_TRACKS = [
-  // 5 Core General ELOs (Start at 200)
   { id: 'gen-nt', group: 'general', name: 'Number Theory · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy', accent: 'cyan' },
   { id: 'gen-alg', group: 'general', name: 'Algebra · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy', accent: 'cyan' },
   { id: 'gen-geo', group: 'general', name: 'Geometry · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy', accent: 'cyan' },
   { id: 'gen-comb', group: 'general', name: 'Combinatorics · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy', accent: 'cyan' },
   { id: 'gen-mix', group: 'general', name: 'Mixed Olympiad · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy', accent: 'cyan' },
-  // 5 Core Expert ELOs (Start at 0)
   { id: 'exp-nt', group: 'expert', name: 'Number Theory · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit', accent: 'violet' },
   { id: 'exp-alg', group: 'expert', name: 'Algebra · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit', accent: 'violet' },
   { id: 'exp-geo', group: 'expert', name: 'Geometry · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit', accent: 'violet' },
   { id: 'exp-comb', group: 'expert', name: 'Combinatorics · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit', accent: 'violet' },
   { id: 'exp-mix', group: 'expert', name: 'Mixed Olympiad · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit', accent: 'violet' },
-  // 4 Composite & Ecosystem ELOs
   { id: 'comp-allrounder', group: 'special', name: 'Overall All-Rounder ELO', track: 'Composite World Cup Seed', start: 100, formula: '(200 + 0) / 2 average across 5 arenas for Top 128 World Cup seeding', accent: 'cyan' },
   { id: 'comp-championship', group: 'special', name: 'Championship ELO (14th)', track: 'Custom & Seasonal Rounds', start: 0, formula: 'Displays 0 at start · 500 backend expectation seed over first 5–6 contests', accent: 'amber' },
   { id: 'comp-contribution', group: 'special', name: 'Contribution ELO', track: 'Socials Portal #11', start: 0, formula: 'Blogs, guidebooks, invited problemsetting & verified community hacks', accent: 'violet' },
@@ -137,11 +131,11 @@ const PORTAL_MATRIX = [
 
 export function renderRoadmapPage() {
   const page = document.createElement('div');
-  page.className = 'mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12 lg:px-8 space-y-16';
+  page.className = 'mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-16 sm:space-y-20';
 
   let activeMilestoneId = 'v1-0';
-  let eloFilter = 'all'; // 'all' | 'general' | 'expert' | 'special'
-  let matrixFilter = 'all'; // 'all' | 'dec16' | 'dec20' | 'janfeb'
+  let eloFilter = 'all';
+  let matrixFilter = 'all';
 
   function render() {
     const filteredElos =
@@ -152,26 +146,26 @@ export function renderRoadmapPage() {
     page.innerHTML = `
       <!-- Header & Decimal Versioning Policy -->
       <section class="space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-2">
             <div class="font-mono text-xs font-medium text-[#8B5CF6]">
               Dec 16, 2026 → Feb 6, 2027 · 14-Portal Mega-Ecosystem Evolution
             </div>
-            <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl ae-text-balance">
+            <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
               Decimal Rollout Roadmap &amp; 14-ELO Matrix
             </h1>
           </div>
           <button
             type="button"
             id="roadmap-back-home"
-            class="rounded-xl border border-slate-700/80 bg-slate-900/70 px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 transition-colors hover:border-[#00F0FF]/50 hover:text-[#00F0FF] cursor-pointer whitespace-nowrap"
+            class="ae-btn-secondary min-h-[44px] self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 cursor-pointer whitespace-nowrap"
           >
             ← Back to Home
           </button>
         </div>
 
-        <div class="ae-glass rounded-2xl p-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
-          <div class="space-y-1.5 max-w-3xl">
+        <div class="ae-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 md:flex-row md:items-center">
+          <div class="space-y-2 max-w-3xl">
             <div class="font-mono text-xs font-semibold text-[#00F0FF]">Decimal Versioning Policy</div>
             <p class="text-sm leading-relaxed text-slate-300">
               Daily bug fixes, KaTeX refinements, and security patches are logged continuously inside Portal #00
@@ -188,15 +182,14 @@ export function renderRoadmapPage() {
       </section>
 
       <!-- 1. INTERACTIVE DECIMAL ROLLOUT TIMELINE -->
-      <section class="space-y-6">
-        <div class="space-y-1">
+      <section class="space-y-8">
+        <div class="space-y-1.5">
           <div class="font-mono text-xs font-medium text-[#00F0FF]">01. Architectural Rollout Schedule</div>
-          <h2 class="font-display text-2xl font-bold text-white">Interactive Decimal Rollout Timeline</h2>
+          <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Interactive Decimal Rollout Timeline</h2>
         </div>
 
-        <div class="relative pl-6 sm:pl-8 space-y-5">
-          <!-- Vertical Timeline Spine -->
-          <div aria-hidden="true" class="absolute bottom-4 left-2.5 top-4 w-[2px] bg-gradient-to-b from-[#00F0FF] via-[#8B5CF6] to-[#F59E0B] opacity-40 sm:left-3.5"></div>
+        <div class="relative pl-6 sm:pl-8 space-y-6">
+          <div aria-hidden="true" class="absolute bottom-4 left-2.5 top-4 w-[2px] bg-gradient-to-b from-[#00F0FF] via-[#8B5CF6] to-[#F59E0B] opacity-45 sm:left-3.5"></div>
 
           ${ROADMAP_MILESTONES.map((m) => {
             const expanded = m.id === activeMilestoneId;
@@ -215,17 +208,16 @@ export function renderRoadmapPage() {
 
             return `
               <div class="relative">
-                <!-- Timeline Node -->
-                <span aria-hidden="true" class="absolute -left-[22px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#060913] ${dotColor} sm:-left-[26px]"></span>
+                <span aria-hidden="true" class="absolute -left-[22px] top-7 h-3.5 w-3.5 rounded-full border-2 border-[#03050C] ${dotColor} sm:-left-[26px]"></span>
 
-                <div class="ae-glass rounded-2xl transition-colors ${
-                  expanded ? 'border-[#00F0FF]/55 bg-slate-900/85' : 'hover:border-slate-600'
+                <div class="ae-glass ae-glass-hover rounded-2xl ${
+                  expanded ? 'border-cyan-400/55 bg-slate-900/80' : ''
                 }">
                   <button
                     type="button"
                     data-milestone-toggle="${m.id}"
                     aria-expanded="${expanded ? 'true' : 'false'}"
-                    class="w-full p-5 sm:p-6 text-left flex flex-col justify-between gap-3 sm:flex-row sm:items-center cursor-pointer"
+                    class="w-full p-6 sm:p-8 text-left flex flex-col justify-between gap-3 sm:flex-row sm:items-center cursor-pointer"
                   >
                     <div class="space-y-1.5">
                       <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
@@ -245,9 +237,9 @@ export function renderRoadmapPage() {
                   ${
                     expanded
                       ? `
-                    <div class="border-t border-slate-800/80 px-5 pb-6 pt-4 sm:px-6 space-y-4">
+                    <div class="ae-fade-up border-t border-white/10 px-6 pb-8 pt-5 sm:px-8 space-y-4">
                       <p class="text-sm leading-relaxed text-slate-300">${m.summary}</p>
-                      <ul class="space-y-2 text-xs leading-relaxed text-slate-300">
+                      <ul class="space-y-2.5 text-xs leading-relaxed text-slate-300">
                         ${m.bullets
                           .map(
                             (b) => `
@@ -261,11 +253,11 @@ export function renderRoadmapPage() {
                       </ul>
                       ${
                         m.ctaRoute
-                          ? `<div class="pt-1">
+                          ? `<div class="pt-2">
                               <button
                                 type="button"
                                 data-milestone-route="${m.ctaRoute}"
-                                class="rounded-lg border border-[#00F0FF]/40 bg-[#00F0FF]/10 px-4 py-2 font-mono text-xs font-semibold text-[#00F0FF] hover:bg-[#00F0FF]/20 cursor-pointer"
+                                class="ae-btn-secondary min-h-[40px] rounded-xl px-4 py-2 font-mono text-xs font-semibold text-[#00F0FF] cursor-pointer"
                               >
                                 ${m.ctaLabel}
                               </button>
@@ -283,19 +275,19 @@ export function renderRoadmapPage() {
         </div>
       </section>
 
-      <!-- 2. INTERACTIVE 14-ELO ARCHITECTURE EXPLORER -->
-      <section class="space-y-6">
+      <!-- 2. INTERACTIVE 14-ELO ARCHITECTURE EXPLORER (Max 2-Column Content Grid) -->
+      <section class="space-y-8">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div class="space-y-1.5">
             <div class="font-mono text-xs font-medium text-[#F59E0B]">02. Strict No-Mixed Rating Isolation</div>
-            <h2 class="font-display text-2xl font-bold text-white">14-ELO Architecture Explorer</h2>
+            <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">14-ELO Architecture Explorer</h2>
             <p class="max-w-2xl text-xs leading-relaxed text-slate-400">
               Velocity (General) ELOs start at <span class="font-mono text-[#00F0FF]">200</span> and Deductive Proof (Expert) ELOs start at
               <span class="font-mono text-[#8B5CF6]">0</span> — kept strictly isolated so fast guessing never inflates formal proof ratings.
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1 rounded-xl border border-slate-800 bg-[#050811] p-1">
+          <div class="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#03050C] p-1 self-start">
             ${[
               { id: 'all', label: 'All 14 Tracks' },
               { id: 'general', label: '5 Core General (200)' },
@@ -307,8 +299,8 @@ export function renderRoadmapPage() {
               <button
                 type="button"
                 data-elo-filter="${f.id}"
-                class="rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
-                  eloFilter === f.id ? 'bg-[#00F0FF] text-[#060913]' : 'text-slate-300 hover:text-white'
+                class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
+                  eloFilter === f.id ? 'bg-[#00F0FF] text-[#03050C]' : 'text-slate-300 hover:text-white'
                 }"
               >
                 ${f.label}
@@ -319,7 +311,7 @@ export function renderRoadmapPage() {
           </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           ${filteredElos
             .map((elo) => {
               const accentText =
@@ -329,18 +321,18 @@ export function renderRoadmapPage() {
                   ? 'text-[#8B5CF6]'
                   : 'text-[#00F0FF]';
               return `
-              <div class="ae-glass rounded-xl p-5 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
+              <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5">
+                <div class="space-y-2.5">
                   <div class="flex items-center justify-between font-mono text-xs">
                     <span class="${accentText} font-semibold">${elo.track}</span>
                     <span class="text-slate-400">Isolated</span>
                   </div>
-                  <h3 class="font-display text-base font-bold text-white">${elo.name}</h3>
-                  <p class="text-xs leading-relaxed text-slate-400">${elo.formula}</p>
+                  <h3 class="font-display text-lg font-bold text-white">${elo.name}</h3>
+                  <p class="text-sm leading-relaxed text-slate-400">${elo.formula}</p>
                 </div>
-                <div class="flex items-center justify-between border-t border-slate-800/80 pt-3 font-mono text-xs">
+                <div class="flex items-center justify-between border-t border-white/10 pt-4 font-mono text-xs">
                   <span class="text-slate-400">Starting Rating</span>
-                  <span class="text-lg font-bold ${accentText} tabular-nums">${elo.start}</span>
+                  <span class="text-xl font-bold ${accentText} tabular-nums">${elo.start}</span>
                 </div>
               </div>
             `;
@@ -349,15 +341,15 @@ export function renderRoadmapPage() {
         </div>
       </section>
 
-      <!-- 3. 14-PORTAL VISUAL UNLOCK STATUS MATRIX -->
-      <section class="space-y-6">
+      <!-- 3. 14-PORTAL VISUAL UNLOCK STATUS MATRIX (Compact Pills: 2 cols mobile, 4 cols desktop) -->
+      <section class="space-y-8">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div class="space-y-1">
+          <div class="space-y-1.5">
             <div class="font-mono text-xs font-medium text-[#00F0FF]">03. Complete Portal Inventory (#00 – #13)</div>
-            <h2 class="font-display text-2xl font-bold text-white">14-Portal Visual Unlock Status Matrix</h2>
+            <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">14-Portal Visual Unlock Status Matrix</h2>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1 rounded-xl border border-slate-800 bg-[#050811] p-1">
+          <div class="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#03050C] p-1 self-start">
             ${[
               { id: 'all', label: 'All 14 Portals' },
               { id: 'dec16', label: 'Dec 16 · V1.0' },
@@ -369,7 +361,7 @@ export function renderRoadmapPage() {
               <button
                 type="button"
                 data-matrix-filter="${f.id}"
-                class="rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
+                class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
                   matrixFilter === f.id ? 'bg-[#8B5CF6] text-white' : 'text-slate-300 hover:text-white'
                 }"
               >
@@ -381,7 +373,7 @@ export function renderRoadmapPage() {
           </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
           ${filteredPortals
             .map((p) => {
               const statusColor =
@@ -391,8 +383,8 @@ export function renderRoadmapPage() {
                   ? 'text-[#F59E0B]'
                   : 'text-[#8B5CF6]';
               return `
-              <div class="ae-glass rounded-xl p-4 space-y-2">
-                <div class="flex items-center justify-between font-mono text-xs">
+              <div class="ae-glass ae-glass-hover rounded-2xl p-4 sm:p-5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1 font-mono text-[11px]">
                   <span class="font-bold text-white tabular-nums">Portal ${p.code}</span>
                   <span class="${statusColor} font-semibold">${p.label}</span>
                 </div>

@@ -1,10 +1,7 @@
 /**
  * Page 3: BdMO Warm-Up Championship (JS-Driven)
- * Route: #bdmo / #warmup
- * Features:
- * 1. 4 Separate Contest Cards (Dec 21 & 22, 2026) with 1-click registration
- * 2. Interactive Scoring & Risk-Reward Sandbox Widget (Junior Dual-Mode + Secondary/HS Hybrid Checkpoints & Proof Upload)
- * 3. Penalty, 5-Layer Anti-Cheat Contract & 14th ELO Track (Championship ELO) Breakdown
+ * De-cluttered max-w-6xl layout, max 2-column grids, spacious p-6 sm:p-8 cards,
+ * interactive Dual-Mode & Hybrid Proof sandbox, and 5-Layer Anti-Cheat Contract.
  */
 
 import { store } from '../store.js';
@@ -133,19 +130,15 @@ const ANTI_CHEAT_LAYERS = [
 
 export function renderWarmupPage() {
   const page = document.createElement('div');
-  page.className = 'mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12 lg:px-8 space-y-14';
+  page.className = 'mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-16 sm:space-y-20';
 
-  // Local interactive state
   const registeredContests = new Set();
-  let sandboxTab = 'junior'; // 'junior' | 'hybrid'
-
-  // Junior Demo state
+  let sandboxTab = 'junior';
   let juniorConfirmUnlock = false;
   let juniorMcqUnlocked = false;
   let juniorSelectedMcq = null;
-  let juniorResult = null; // { score, penaltyAdded, msg }
+  let juniorResult = null;
 
-  // Hybrid Demo state
   const cpMcqUnlocked = { cp1: false, cp2: false };
   const cpSelectedMcq = { cp1: null, cp2: null };
   const cpResults = { cp1: null, cp2: null };
@@ -169,21 +162,21 @@ export function renderWarmupPage() {
     const activeHandle = st.claimedHandle ? `@${st.claimedHandle}` : '@guest_olympian';
 
     page.innerHTML = `
-      <!-- Page Header -->
-      <section class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-4">
+      <!-- Header -->
+      <section class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-2">
             <div class="font-mono text-xs font-medium text-[#F59E0B]">
               Inaugural Human-Authored Championship · December 21–22, 2026 (GMT+0600)
             </div>
-            <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl ae-text-balance">
+            <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
               Bangladesh Mathematical Olympiad (BdMO) Warm-Up Championship
             </h1>
           </div>
           <button
             type="button"
             id="warmup-back-home"
-            class="rounded-xl border border-slate-700/80 bg-slate-900/70 px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 transition-colors hover:border-[#00F0FF]/50 hover:text-[#00F0FF] cursor-pointer whitespace-nowrap"
+            class="ae-btn-secondary min-h-[44px] self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 cursor-pointer whitespace-nowrap"
           >
             ← Back to Home
           </button>
@@ -195,19 +188,19 @@ export function renderWarmupPage() {
         </p>
       </section>
 
-      <!-- 1. 4 SEPARATE CONTEST CARDS (2 DAYS, 4 CONTESTS) -->
-      <section class="space-y-5">
+      <!-- 1. 4 SEPARATE CONTEST CARDS (2-Column Spacious Grid) -->
+      <section class="space-y-8">
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div class="space-y-1">
+          <div class="space-y-1.5">
             <div class="font-mono text-xs font-medium text-[#00F0FF]">01. Direct 1-Click Contest Schedule</div>
-            <h2 class="font-display text-2xl font-bold text-white">2 Days · 4 Standalone Contests</h2>
+            <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">2 Days · 4 Standalone Contests</h2>
           </div>
           <div class="font-mono text-xs text-slate-400">
             Active Identity: <span class="text-white font-semibold">${activeHandle}</span>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           ${WARMUP_CONTESTS.map((c) => {
             const isRegistered = registeredContests.has(c.id);
             const accentText =
@@ -218,7 +211,7 @@ export function renderWarmupPage() {
                 : 'text-[#00F0FF]';
 
             return `
-              <article class="ae-glass rounded-2xl p-6 flex flex-col justify-between gap-5">
+              <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
                 <div class="space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                     <span class="${accentText} font-semibold">${c.code} · ${c.date}</span>
@@ -232,18 +225,18 @@ export function renderWarmupPage() {
                     <span aria-hidden="true">·</span>
                     <span>${c.problems}</span>
                   </div>
-                  <p class="text-xs leading-relaxed text-slate-400">${c.detail}</p>
+                  <p class="text-sm leading-relaxed text-slate-400">${c.detail}</p>
                 </div>
 
-                <div class="space-y-3 border-t border-slate-800/80 pt-4">
+                <div class="space-y-4 border-t border-white/10 pt-5">
                   <div class="font-mono text-xs text-slate-200">${c.format}</div>
                   <button
                     type="button"
                     data-register-contest="${c.id}"
-                    class="w-full rounded-xl px-4 py-2.5 font-mono text-xs font-bold transition-all cursor-pointer ${
+                    class="min-h-[44px] w-full rounded-xl px-4 py-2.5 font-mono text-xs font-bold transition-all cursor-pointer ${
                       isRegistered
-                        ? 'border border-[#00F0FF]/60 bg-[#00F0FF]/15 text-[#00F0FF]'
-                        : 'bg-[#00F0FF] text-[#060913] hover:opacity-90'
+                        ? 'border border-[#00F0FF]/60 bg-cyan-400/15 text-[#00F0FF]'
+                        : 'ae-btn-primary'
                     }"
                   >
                     ${
@@ -259,19 +252,19 @@ export function renderWarmupPage() {
         </div>
       </section>
 
-      <!-- 2. INTERACTIVE SCORING & RISK-REWARD SANDBOX WIDGET -->
-      <section class="space-y-5">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div class="space-y-1">
+      <!-- 2. INTERACTIVE SCORING & RISK-REWARD SANDBOX -->
+      <section class="space-y-8">
+        <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div class="space-y-1.5">
             <div class="font-mono text-xs font-medium text-[#8B5CF6]">02. Interactive Scoring &amp; Risk-Reward Sandbox</div>
-            <h2 class="font-display text-2xl font-bold text-white">Test Junior Dual-Mode &amp; Hybrid Proof Mechanics</h2>
+            <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Test Junior Dual-Mode &amp; Hybrid Proof Mechanics</h2>
           </div>
 
-          <div class="flex items-center gap-1 rounded-xl border border-slate-800 bg-[#050811] p-1">
+          <div class="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#03050C] p-1 self-start">
             <button
               type="button"
               data-sandbox-tab="junior"
-              class="rounded-lg px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
+              class="min-h-[38px] rounded-lg px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
                 sandboxTab === 'junior' ? 'bg-[#8B5CF6] text-white' : 'text-slate-300 hover:text-white'
               }"
             >
@@ -280,8 +273,8 @@ export function renderWarmupPage() {
             <button
               type="button"
               data-sandbox-tab="hybrid"
-              class="rounded-lg px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
-                sandboxTab === 'hybrid' ? 'bg-[#F59E0B] text-[#060913]' : 'text-slate-300 hover:text-white'
+              class="min-h-[38px] rounded-lg px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
+                sandboxTab === 'hybrid' ? 'bg-[#F59E0B] text-[#03050C]' : 'text-slate-300 hover:text-white'
               }"
             >
               Secondary / HS Hybrid + Proof
@@ -289,21 +282,20 @@ export function renderWarmupPage() {
           </div>
         </div>
 
-        <div class="ae-glass rounded-2xl p-6 sm:p-8">
+        <div class="ae-glass ae-fade-up rounded-2xl p-6 sm:p-8">
           ${sandboxTab === 'junior' ? renderJuniorSandboxHtml() : renderHybridSandboxHtml(activeHandle)}
         </div>
       </section>
 
-      <!-- 3. PENALTY, 5-LAYER ANTI-CHEAT & 14TH ELO TRACK BREAKDOWN -->
-      <section class="space-y-6">
-        <div class="space-y-1">
+      <!-- 3. PENALTY, 5-LAYER ANTI-CHEAT & CHAMPIONSHIP ELO BREAKDOWN -->
+      <section class="space-y-8">
+        <div class="space-y-1.5">
           <div class="font-mono text-xs font-medium text-[#00F0FF]">03. Rules, Integrity &amp; Rating Mechanics</div>
-          <h2 class="font-display text-2xl font-bold text-white">Penalty, Anti-Cheat &amp; Championship ELO</h2>
+          <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Penalty, Anti-Cheat &amp; Championship ELO</h2>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <!-- Unsolved Time Penalty Rule -->
-          <div class="lg:col-span-6 ae-glass rounded-2xl p-6 space-y-3">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 space-y-3">
             <div class="font-mono text-xs font-semibold text-[#F59E0B]">Unsolved Time Penalty Rule</div>
             <h3 class="font-display text-xl font-bold text-white">Zero Negative Points · Tie-Break Time Penalty</h3>
             <p class="text-sm leading-relaxed text-slate-300">
@@ -314,8 +306,7 @@ export function renderWarmupPage() {
             </p>
           </div>
 
-          <!-- 14th ELO Track (Championship ELO) -->
-          <div class="lg:col-span-6 ae-glass rounded-2xl p-6 space-y-3">
+          <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 space-y-3">
             <div class="font-mono text-xs font-semibold text-[#00F0FF]">14th ELO Track · Championship ELO</div>
             <h3 class="font-display text-xl font-bold text-white">Starts at 0 · 500 System Expectation Seed</h3>
             <p class="text-sm leading-relaxed text-slate-300">
@@ -328,19 +319,19 @@ export function renderWarmupPage() {
           </div>
         </div>
 
-        <!-- 5-Layer Anti-Cheat Contract -->
-        <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
+        <!-- 5-Layer Anti-Cheat Contract (Max 2-Column Content Grid) -->
+        <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
             <h3 class="font-display text-xl font-bold text-white">5-Layer Anti-Cheat Contract</h3>
             <span class="font-mono text-xs text-slate-400">Enforced Across All 4 BdMO Warm-Up Divisions</span>
           </div>
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
             ${ANTI_CHEAT_LAYERS.map(
-              (layer) => `
-              <div class="rounded-xl border border-slate-800/90 bg-[#050811]/85 p-4 space-y-2">
+              (layer, idx) => `
+              <div class="${idx === ANTI_CHEAT_LAYERS.length - 1 ? 'md:col-span-2' : ''} rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2 ae-glass-hover">
                 <div class="font-mono text-xs font-bold text-[#00F0FF]">Layer ${layer.num}</div>
-                <div class="font-display text-sm font-bold text-white">${layer.title}</div>
-                <p class="text-xs leading-relaxed text-slate-400">${layer.body}</p>
+                <div class="font-display text-base font-bold text-white">${layer.title}</div>
+                <p class="text-sm leading-relaxed text-slate-400">${layer.body}</p>
               </div>
             `
             ).join('')}
@@ -349,17 +340,14 @@ export function renderWarmupPage() {
       </section>
     `;
 
-    // Hydrate KaTeX inside active sandbox
     if (sandboxTab === 'junior') {
       renderMathInto(page.querySelector('#junior-math-box'), JUNIOR_SAMPLE.latex, true);
     } else {
       renderMathInto(page.querySelector('#hybrid-math-box'), HYBRID_SAMPLE.latex, true);
     }
 
-    // Bind navigation
     page.querySelector('#warmup-back-home').addEventListener('click', () => navigateTo('home'));
 
-    // Bind 1-click contest registration
     page.querySelectorAll('[data-register-contest]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const cid = btn.getAttribute('data-register-contest');
@@ -372,7 +360,6 @@ export function renderWarmupPage() {
       });
     });
 
-    // Bind Sandbox Tabs
     page.querySelectorAll('[data-sandbox-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         sandboxTab = btn.getAttribute('data-sandbox-tab');
@@ -386,44 +373,44 @@ export function renderWarmupPage() {
 
   function renderJuniorSandboxHtml() {
     return `
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-6 space-y-4">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        <div class="space-y-4">
           <div class="flex items-center justify-between font-mono text-xs">
             <span class="text-[#8B5CF6] font-semibold">Junior Category · Dual-Mode Problem</span>
             <span class="text-slate-400">${JUNIOR_SAMPLE.codeHidden}</span>
           </div>
-          <div id="junior-math-box" class="rounded-xl border border-slate-800 bg-[#050811] p-5 text-center"></div>
+          <div id="junior-math-box" class="rounded-xl border border-white/10 bg-[#03050C] p-6 text-center"></div>
           <p class="text-xs leading-relaxed text-slate-400">
             Attempt the exact integer for full <span class="font-mono text-[#00F0FF]">10 points</span>, or unlock
             4 shuffled MCQ options to reduce risk for a maximum of <span class="font-mono text-[#F59E0B]">5 points</span>.
           </p>
         </div>
 
-        <div class="lg:col-span-6 rounded-xl border border-slate-800 bg-[#050811]/90 p-5 space-y-4">
-          <div class="space-y-2">
+        <div class="rounded-2xl border border-white/10 bg-[#03050C]/90 p-6 space-y-5">
+          <div class="space-y-2.5">
             <div class="flex items-center justify-between font-mono text-xs">
               <span class="text-white font-semibold">Direct Numeric Input</span>
               <span class="text-[#00F0FF]">${juniorMcqUnlocked ? 'LOCKED (MCQ Mode Active)' : '10 Points Max'}</span>
             </div>
-            <form id="junior-numeric-form" class="flex gap-2">
+            <form id="junior-numeric-form" class="flex flex-col sm:flex-row gap-2.5">
               <input
                 id="junior-numeric-input"
                 type="text"
                 ${juniorMcqUnlocked ? 'disabled' : ''}
                 placeholder="${juniorMcqUnlocked ? 'Locked after MCQ unlock' : 'Enter integer (e.g. 12)'}"
-                class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-white placeholder-slate-500 disabled:opacity-45 focus:border-[#00F0FF] focus:outline-none"
+                class="min-h-[44px] flex-1 rounded-xl border border-white/15 bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-white placeholder-slate-500 disabled:opacity-45 focus:border-[#00F0FF] focus:outline-none"
               />
               <button
                 type="submit"
                 ${juniorMcqUnlocked ? 'disabled' : ''}
-                class="rounded-lg bg-[#00F0FF] px-4 py-2.5 text-xs font-bold text-[#060913] disabled:opacity-35 cursor-pointer whitespace-nowrap"
+                class="ae-btn-primary min-h-[44px] rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-35 cursor-pointer whitespace-nowrap"
               >
                 Submit (10 pts)
               </button>
             </form>
           </div>
 
-          <div class="border-t border-slate-800 pt-4 space-y-3">
+          <div class="border-t border-white/10 pt-4 space-y-3">
             ${
               !juniorMcqUnlocked
                 ? !juniorConfirmUnlock
@@ -431,43 +418,43 @@ export function renderWarmupPage() {
                 <button
                   type="button"
                   id="junior-unlock-btn"
-                  class="w-full rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-4 py-2.5 font-mono text-xs font-semibold text-[#F59E0B] hover:bg-[#F59E0B]/20 cursor-pointer"
+                  class="min-h-[44px] w-full rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-4 py-2.5 font-mono text-xs font-semibold text-[#F59E0B] hover:bg-[#F59E0B]/20 cursor-pointer"
                 >
                   Unlock MCQ Options (Max 5 Points)
                 </button>
               `
                   : `
-                <div class="rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/10 p-3 space-y-2.5">
+                <div class="rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/10 p-4 space-y-3">
                   <div class="font-mono text-xs text-[#F59E0B]">
                     Confirm: Unlocking MCQ permanently locks the 10-point numeric box.
                   </div>
-                  <div class="flex gap-2">
-                    <button type="button" id="junior-confirm-unlock" class="rounded bg-[#F59E0B] px-3 py-1.5 font-mono text-xs font-bold text-[#060913] cursor-pointer">
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" id="junior-confirm-unlock" class="min-h-[40px] rounded-lg bg-[#F59E0B] px-3.5 py-1.5 font-mono text-xs font-bold text-[#03050C] cursor-pointer">
                       Confirm Unlock (5 pts max)
                     </button>
-                    <button type="button" id="junior-cancel-unlock" class="rounded border border-slate-700 px-3 py-1.5 font-mono text-xs text-slate-300 cursor-pointer">
+                    <button type="button" id="junior-cancel-unlock" class="min-h-[40px] rounded-lg border border-white/15 px-3.5 py-1.5 font-mono text-xs text-slate-300 cursor-pointer">
                       Cancel
                     </button>
                   </div>
                 </div>
               `
                 : `
-              <div class="space-y-2">
+              <div class="space-y-3">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="text-[#8B5CF6] font-semibold">Shuffled MCQ Options (5 Points Max)</span>
                   <button type="button" id="junior-reset-btn" class="text-slate-400 hover:text-white cursor-pointer">Reset Demo</button>
                 </div>
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-2 gap-2.5">
                   ${JUNIOR_SAMPLE.options
                     .map(
                       (opt) => `
                     <button
                       type="button"
                       data-junior-mcq="${opt.val}"
-                      class="rounded-lg border px-3 py-2 text-left font-mono text-xs cursor-pointer ${
+                      class="min-h-[44px] rounded-xl border px-3.5 py-2 text-left font-mono text-xs cursor-pointer ${
                         juniorSelectedMcq === opt.val
                           ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-white'
-                          : 'border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-600'
+                          : 'border-white/10 bg-slate-950 text-slate-300 hover:border-white/25'
                       }"
                     >
                       ${opt.key}) ${opt.val}
@@ -483,11 +470,11 @@ export function renderWarmupPage() {
 
           ${
             juniorResult
-              ? `<div class="rounded-lg border ${
+              ? `<div class="rounded-xl border ${
                   juniorResult.score > 0
-                    ? 'border-[#00F0FF]/45 bg-[#00F0FF]/10 text-[#00F0FF]'
+                    ? 'border-cyan-400/45 bg-cyan-400/10 text-[#00F0FF]'
                     : 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#F59E0B]'
-                } p-3 font-mono text-xs flex items-center justify-between gap-2">
+                } p-3.5 font-mono text-xs flex items-center justify-between gap-2">
                   <span>${juniorResult.msg}</span>
                   <button type="button" id="junior-reset-result" class="underline shrink-0 cursor-pointer">Reset</button>
                 </div>`
@@ -500,119 +487,115 @@ export function renderWarmupPage() {
 
   function renderHybridSandboxHtml(activeHandle) {
     return `
-      <div class="space-y-6">
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <!-- Checkpoints -->
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex items-center justify-between font-mono text-xs">
-              <span class="text-[#F59E0B] font-semibold">Secondary &amp; HS · Multi-Checkpoint Hybrid</span>
-              <span class="text-slate-400">${HYBRID_SAMPLE.codeHidden}</span>
-            </div>
-            <div id="hybrid-math-box" class="rounded-xl border border-slate-800 bg-[#050811] p-5 text-center"></div>
-
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              ${HYBRID_SAMPLE.checkpoints
-                .map((cp) => {
-                  const unlocked = cpMcqUnlocked[cp.id];
-                  const res = cpResults[cp.id];
-                  return `
-                  <div class="rounded-xl border border-slate-800 bg-[#050811] p-4 space-y-3">
-                    <div class="flex items-center justify-between font-mono text-xs">
-                      <span class="font-bold text-white">${cp.label}</span>
-                      <span class="text-[#00F0FF]">${unlocked ? 'MCQ: 3 pts' : 'Numeric: 5 pts'}</span>
-                    </div>
-                    <p class="text-xs text-slate-300">${cp.prompt}</p>
-                    ${
-                      !unlocked
-                        ? `
-                      <form data-cp-form="${cp.id}" class="flex gap-1.5">
-                        <input
-                          type="text"
-                          data-cp-input="${cp.id}"
-                          placeholder="Ans (${cp.expected})"
-                          class="w-full rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-white focus:border-[#00F0FF] focus:outline-none"
-                        />
-                        <button type="submit" class="rounded bg-[#00F0FF] px-2.5 py-1.5 font-mono text-xs font-bold text-[#060913] cursor-pointer">
-                          5pt
-                        </button>
-                      </form>
-                      <button
-                        type="button"
-                        data-cp-unlock="${cp.id}"
-                        class="w-full rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 py-1.5 font-mono text-[11px] text-[#F59E0B] cursor-pointer"
-                      >
-                        Unlock MCQ (Max 3 pts)
-                      </button>
-                    `
-                        : `
-                      <div class="grid grid-cols-2 gap-1.5">
-                        ${cp.options
-                          .map(
-                            (opt) => `
-                          <button
-                            type="button"
-                            data-cp-mcq="${cp.id}:${opt}"
-                            class="rounded border px-2 py-1.5 font-mono text-xs cursor-pointer ${
-                              cpSelectedMcq[cp.id] === opt
-                                ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-white'
-                                : 'border-slate-800 bg-slate-950 text-slate-300'
-                            }"
-                          >${opt}</button>
-                        `
-                          )
-                          .join('')}
-                      </div>
-                    `
-                    }
-                    ${
-                      res
-                        ? `<div class="font-mono text-[11px] ${res.ok ? 'text-[#00F0FF]' : 'text-[#F59E0B]'}">${res.text}</div>`
-                        : ''
-                    }
-                  </div>
-                `;
-                })
-                .join('')}
-            </div>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        <div class="space-y-5">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="text-[#F59E0B] font-semibold">Secondary &amp; HS · Multi-Checkpoint Hybrid</span>
+            <span class="text-slate-400">${HYBRID_SAMPLE.codeHidden}</span>
           </div>
+          <div id="hybrid-math-box" class="rounded-xl border border-white/10 bg-[#03050C] p-5 text-center"></div>
 
-          <!-- Handwritten Proof Photo Upload + 2-Min Grace Window -->
-          <div class="lg:col-span-5 rounded-xl border border-slate-800 bg-[#050811]/90 p-5 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between font-mono text-xs">
-                <span class="text-[#00F0FF] font-semibold">Handwritten Proof Upload</span>
-                <span id="warmup-grace-readout" class="font-bold tabular-nums ${
-                  graceRunning ? 'text-[#F59E0B]' : 'text-slate-300'
-                }">Grace: 02:${String(graceSeconds % 60).padStart(2, '0')}</span>
-              </div>
-
-              <div class="rounded-lg border border-dashed border-slate-700 bg-slate-950/80 p-4 text-center space-y-2">
-                <div class="font-mono text-xs text-slate-300">
-                  Required Watermark on Paper: <span class="text-[#00F0FF] font-bold">${activeHandle}</span>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            ${HYBRID_SAMPLE.checkpoints
+              .map((cp) => {
+                const unlocked = cpMcqUnlocked[cp.id];
+                const res = cpResults[cp.id];
+                return `
+                <div class="rounded-xl border border-white/10 bg-[#03050C] p-4 space-y-3">
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="font-bold text-white">${cp.label}</span>
+                    <span class="text-[#00F0FF]">${unlocked ? 'MCQ: 3 pts' : 'Numeric: 5 pts'}</span>
+                  </div>
+                  <p class="text-xs text-slate-300">${cp.prompt}</p>
+                  ${
+                    !unlocked
+                      ? `
+                    <form data-cp-form="${cp.id}" class="flex gap-1.5">
+                      <input
+                        type="text"
+                        data-cp-input="${cp.id}"
+                        placeholder="Ans (${cp.expected})"
+                        class="min-h-[38px] w-full rounded-lg border border-white/15 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-white focus:border-[#00F0FF] focus:outline-none"
+                      />
+                      <button type="submit" class="min-h-[38px] rounded-lg bg-[#00F0FF] px-3 py-1.5 font-mono text-xs font-bold text-[#03050C] cursor-pointer">
+                        5pt
+                      </button>
+                    </form>
+                    <button
+                      type="button"
+                      data-cp-unlock="${cp.id}"
+                      class="min-h-[36px] w-full rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 py-1.5 font-mono text-[11px] text-[#F59E0B] cursor-pointer"
+                    >
+                      Unlock MCQ (Max 3 pts)
+                    </button>
+                  `
+                      : `
+                    <div class="grid grid-cols-2 gap-1.5">
+                      ${cp.options
+                        .map(
+                          (opt) => `
+                        <button
+                          type="button"
+                          data-cp-mcq="${cp.id}:${opt}"
+                          class="min-h-[36px] rounded-lg border px-2 py-1.5 font-mono text-xs cursor-pointer ${
+                            cpSelectedMcq[cp.id] === opt
+                              ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-white'
+                              : 'border-white/10 bg-slate-950 text-slate-300'
+                          }"
+                        >${opt}</button>
+                      `
+                        )
+                        .join('')}
+                    </div>
+                  `
+                  }
+                  ${
+                    res
+                      ? `<div class="font-mono text-[11px] ${res.ok ? 'text-[#00F0FF]' : 'text-[#F59E0B]'}">${res.text}</div>`
+                      : ''
+                  }
                 </div>
-                <label class="inline-block rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 font-mono text-xs text-slate-200 hover:border-[#00F0FF] cursor-pointer">
-                  <input type="file" id="proof-file-input" accept="image/*" class="sr-only" />
-                  ${proofFileName ? `Selected: ${proofFileName}` : 'Simulate Select Proof Photo'}
-                </label>
-              </div>
+              `;
+              })
+              .join('')}
+          </div>
+        </div>
 
-              <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer">
-                <input type="checkbox" id="proof-watermark-check" ${proofWatermarkChecked ? 'checked' : ''} class="mt-0.5 accent-[#00F0FF]" />
-                <span>I confirm my handwritten <span class="font-mono text-white">${activeHandle}</span> is visible in ink on every uploaded page.</span>
+        <div class="rounded-2xl border border-white/10 bg-[#03050C]/90 p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-[#00F0FF] font-semibold">Handwritten Proof Upload</span>
+              <span id="warmup-grace-readout" class="font-bold tabular-nums ${
+                graceRunning ? 'text-[#F59E0B]' : 'text-slate-300'
+              }">Grace: 02:${String(graceSeconds % 60).padStart(2, '0')}</span>
+            </div>
+
+            <div class="rounded-xl border border-dashed border-white/20 bg-slate-950/80 p-5 text-center space-y-3">
+              <div class="font-mono text-xs text-slate-300">
+                Required Watermark on Paper: <span class="text-[#00F0FF] font-bold">${activeHandle}</span>
+              </div>
+              <label class="inline-flex min-h-[44px] items-center rounded-xl border border-white/15 bg-slate-900 px-4 py-2 font-mono text-xs text-slate-200 hover:border-[#00F0FF] cursor-pointer">
+                <input type="file" id="proof-file-input" accept="image/*" class="sr-only" />
+                ${proofFileName ? `Selected: ${proofFileName}` : 'Simulate Select Proof Photo'}
               </label>
             </div>
 
-            <div class="space-y-2 border-t border-slate-800 pt-4">
-              <button
-                type="button"
-                id="warmup-grace-toggle"
-                class="w-full rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-4 py-2.5 font-mono text-xs font-semibold text-[#F59E0B] cursor-pointer"
-              >
-                ${graceRunning ? 'Pause 2-Minute Grace Countdown' : 'Start 2-Minute Upload Grace Countdown'}
-              </button>
-              <div class="font-mono text-[11px] text-slate-400 text-center">
-                Main problem submissions lock at T-00:00; only proof image uploads stay active during the 120s grace.
-              </div>
+            <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" id="proof-watermark-check" ${proofWatermarkChecked ? 'checked' : ''} class="mt-0.5 accent-[#00F0FF]" />
+              <span>I confirm my handwritten <span class="font-mono text-white">${activeHandle}</span> is visible in ink on every uploaded page.</span>
+            </label>
+          </div>
+
+          <div class="space-y-2.5 border-t border-white/10 pt-4">
+            <button
+              type="button"
+              id="warmup-grace-toggle"
+              class="min-h-[44px] w-full rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-4 py-2.5 font-mono text-xs font-semibold text-[#F59E0B] cursor-pointer"
+            >
+              ${graceRunning ? 'Pause 2-Minute Grace Countdown' : 'Start 2-Minute Upload Grace Countdown'}
+            </button>
+            <div class="font-mono text-[11px] text-slate-400 text-center">
+              Main problem submissions lock at T-00:00; only proof image uploads stay active during the 120s grace.
             </div>
           </div>
         </div>
@@ -621,20 +604,17 @@ export function renderWarmupPage() {
   }
 
   function bindJuniorEvents() {
-    const numForm = page.querySelector('#junior-numeric-form');
-    if (numForm) {
-      numForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (juniorMcqUnlocked) return;
-        const val = (page.querySelector('#junior-numeric-input')?.value || '').trim();
-        if (!val) return;
-        juniorResult =
-          val === JUNIOR_SAMPLE.expected
-            ? { score: 10, msg: 'Exact Numeric Accepted: +10 Points (0 Time Penalty)' }
-            : { score: 0, msg: 'Wrong Answer: 0 Points + Time Penalty logged.' };
-        render();
-      });
-    }
+    page.querySelector('#junior-numeric-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (juniorMcqUnlocked) return;
+      const val = (page.querySelector('#junior-numeric-input')?.value || '').trim();
+      if (!val) return;
+      juniorResult =
+        val === JUNIOR_SAMPLE.expected
+          ? { score: 10, msg: 'Exact Numeric Accepted: +10 Points (0 Time Penalty)' }
+          : { score: 0, msg: 'Wrong Answer: 0 Points + Time Penalty logged.' };
+      render();
+    });
 
     page.querySelector('#junior-unlock-btn')?.addEventListener('click', () => {
       juniorConfirmUnlock = true;
@@ -748,8 +728,6 @@ export function renderWarmupPage() {
   }
 
   render();
-
   page._cleanup = () => stopGrace();
-
   return page;
 }

@@ -61,7 +61,10 @@ function bootstrap() {
     } else {
       currentView = renderHomePage();
     }
-    main.appendChild(currentView);
+    if (currentView) {
+      currentView.classList.add('ae-fade-up');
+      main.appendChild(currentView);
+    }
   }
 
   // 3. Subscribe to route changes and initialize hash router

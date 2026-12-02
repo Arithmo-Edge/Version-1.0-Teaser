@@ -1,11 +1,7 @@
 /**
  * Page 5: Founders, 5-Tier Governance & Integrity Shield (JS-Driven)
- * Route: #governance / #/governance
- * Sections:
- * 1. Co-Founders & Architectural Leadership Cards
- * 2. Interactive 5-Tier Headquarters (HQ) Merit Ladder Explorer
- * 3. 3-Stage Problem Approval Pipeline & Conflict-of-Interest Shield
- * 4. Community Hacking, 2-Tier Appeals & QPRT-4 Anti-Cheat Architecture
+ * De-cluttered max-w-6xl layout, max 2-column content grids, spacious p-6 sm:p-8 cards,
+ * high-craft glassmorphism, shimmer buttons, and responsive tabs.
  */
 
 import { navigateTo } from '../router.js';
@@ -144,12 +140,12 @@ const QPRT4_CONTROLS = [
 
 export function renderGovernancePage() {
   const page = document.createElement('div');
-  page.className = 'mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12 lg:px-8 space-y-16';
+  page.className = 'mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-16 sm:space-y-20';
 
   let activeTier = 1;
   let activePipelineStage = 1;
-  let coiStatus = 'clean'; // 'clean' | 'touched'
-  let integrityTab = 'hacking'; // 'hacking' | 'appeals' | 'qprt4'
+  let coiStatus = 'clean';
+  let integrityTab = 'hacking';
 
   function render() {
     const selectedTier = HQ_TIERS.find((t) => t.tier === activeTier) || HQ_TIERS[0];
@@ -159,20 +155,20 @@ export function renderGovernancePage() {
 
     page.innerHTML = `
       <!-- Header -->
-      <section class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-4">
+      <section class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-2">
             <div class="font-mono text-xs font-medium text-[#00F0FF]">
               Olympiad Edge Charter · Meritocratic Governance &amp; QPRT-4 Shield
             </div>
-            <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl ae-text-balance">
+            <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
               Founders, 5-Tier Governance &amp; Integrity Shield
             </h1>
           </div>
           <button
             type="button"
             id="gov-back-home"
-            class="rounded-xl border border-slate-700/80 bg-slate-900/70 px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 transition-colors hover:border-[#00F0FF]/50 hover:text-[#00F0FF] cursor-pointer whitespace-nowrap"
+            class="ae-btn-secondary min-h-[44px] self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 cursor-pointer whitespace-nowrap"
           >
             ← Back to Home
           </button>
@@ -183,18 +179,18 @@ export function renderGovernancePage() {
         </p>
       </section>
 
-      <!-- 1. CO-FOUNDERS & ARCHITECTURAL LEADERSHIP CARDS -->
-      <section class="space-y-5">
-        <div class="space-y-1">
+      <!-- 1. CO-FOUNDERS & ARCHITECTURAL LEADERSHIP CARDS (2 Columns) -->
+      <section class="space-y-8">
+        <div class="space-y-1.5">
           <div class="font-mono text-xs font-medium text-[#00F0FF]">01. Ecosystem Leadership</div>
-          <h2 class="font-display text-2xl font-bold text-white">Co-Founders &amp; Prime Sovereigns</h2>
+          <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Co-Founders &amp; Prime Sovereigns</h2>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           ${FOUNDERS.map((f) => {
             const accentText = f.accent === 'violet' ? 'text-[#8B5CF6]' : 'text-[#00F0FF]';
             return `
-              <article class="ae-glass rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+              <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
                 <div class="space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                     <span class="${accentText} font-semibold">${f.handle}</span>
@@ -207,11 +203,11 @@ export function renderGovernancePage() {
                   <p class="text-sm leading-relaxed text-slate-400">${f.bio}</p>
                 </div>
 
-                <div class="grid grid-cols-1 gap-2 border-t border-slate-800/80 pt-4 sm:grid-cols-2 font-mono text-xs text-slate-300">
+                <div class="grid grid-cols-1 gap-2.5 border-t border-white/10 pt-5 sm:grid-cols-2 font-mono text-xs text-slate-300">
                   ${f.domains
                     .map(
                       (d) => `
-                    <div class="rounded-lg border border-slate-800/90 bg-[#050811]/85 px-3 py-2">
+                    <div class="rounded-xl border border-white/10 bg-[#03050C]/85 px-3.5 py-2.5">
                       ${d}
                     </div>
                   `
@@ -225,25 +221,24 @@ export function renderGovernancePage() {
       </section>
 
       <!-- 2. INTERACTIVE 5-TIER HQ MERIT LADDER EXPLORER -->
-      <section class="space-y-6">
+      <section class="space-y-8">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div class="space-y-1.5">
             <div class="font-mono text-xs font-medium text-[#8B5CF6]">02. Meritocratic Headquarters Progression</div>
-            <h2 class="font-display text-2xl font-bold text-white">5-Tier HQ Merit Ladder Explorer</h2>
+            <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">5-Tier HQ Merit Ladder Explorer</h2>
             <p class="max-w-2xl text-xs leading-relaxed text-slate-400">
               3-Gate Induction: Contributors qualify at <span class="font-mono text-[#00F0FF]">+200 Contribution ELO</span>
               and <span class="font-mono text-white">6 clean matches</span>, entering Tier 1 at
               <span class="font-mono text-[#F59E0B]">100 HQ ELO</span>.
             </p>
           </div>
-          <div class="font-mono text-xs text-slate-300 border border-slate-800 rounded-xl bg-[#050811] px-4 py-2.5">
+          <div class="font-mono text-xs text-slate-300 border border-white/10 rounded-xl bg-[#03050C] px-4 py-2.5 self-start">
             Induction Gate: <span class="text-[#00F0FF]">+200 Contribution ELO</span> · <span class="text-white">6 Clean Matches</span> → <span class="text-[#F59E0B]">100 HQ ELO</span>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <!-- Tier Selector Column -->
-          <div class="lg:col-span-5 space-y-2.5">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          <div class="space-y-3">
             ${HQ_TIERS.map((t) => {
               const active = t.tier === activeTier;
               const accentText =
@@ -257,8 +252,8 @@ export function renderGovernancePage() {
                   type="button"
                   data-hq-tier="${t.tier}"
                   aria-pressed="${active ? 'true' : 'false'}"
-                  class="w-full text-left ae-glass rounded-xl p-4 transition-all cursor-pointer flex items-center justify-between gap-3 ${
-                    active ? 'border-[#00F0FF]/65 bg-slate-900/90' : 'hover:border-slate-600'
+                  class="w-full text-left ae-glass ae-glass-hover rounded-2xl p-4 sm:p-5 cursor-pointer flex items-center justify-between gap-3 ${
+                    active ? 'border-cyan-400/65 bg-slate-900/85 shadow-[0_12px_36px_-12px_rgba(0,240,255,0.22)]' : ''
                   }"
                 >
                   <div>
@@ -273,8 +268,7 @@ export function renderGovernancePage() {
             }).join('')}
           </div>
 
-          <!-- Active Tier Detail Panel -->
-          <div class="lg:col-span-7 ae-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="ae-glass ae-fade-up rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div class="space-y-3">
               <div class="flex items-center justify-between font-mono text-xs">
                 <span class="text-[#00F0FF] font-semibold">Tier 0${selectedTier.tier} Specification</span>
@@ -284,9 +278,9 @@ export function renderGovernancePage() {
               <p class="text-sm leading-relaxed text-slate-300">${selectedTier.summary}</p>
             </div>
 
-            <div class="space-y-3 border-t border-slate-800/80 pt-5">
+            <div class="space-y-3 border-t border-white/10 pt-5">
               <div class="font-mono text-xs font-semibold text-slate-400">Authorized Responsibilities &amp; Privileges</div>
-              <ul class="space-y-2.5 text-sm text-slate-200">
+              <ul class="space-y-3 text-sm text-slate-200">
                 ${selectedTier.permissions
                   .map(
                     (perm) => `
@@ -303,29 +297,28 @@ export function renderGovernancePage() {
         </div>
       </section>
 
-      <!-- 3. 3-STAGE PROBLEM APPROVAL PIPELINE & CONFLICT-OF-INTEREST SHIELD -->
-      <section class="space-y-6">
-        <div class="space-y-1">
+      <!-- 3. 3-STAGE PROBLEM APPROVAL PIPELINE & COI SHIELD (2 Columns) -->
+      <section class="space-y-8">
+        <div class="space-y-1.5">
           <div class="font-mono text-xs font-medium text-[#F59E0B]">03. Zero-Leak Forge (#10) Workflow</div>
-          <h2 class="font-display text-2xl font-bold text-white">3-Stage Approval Pipeline &amp; Conflict-of-Interest Shield</h2>
+          <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">3-Stage Approval Pipeline &amp; Conflict-of-Interest Shield</h2>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <!-- Pipeline Visualizer -->
-          <div class="lg:col-span-7 ae-glass rounded-2xl p-6 space-y-5">
-            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="space-y-2.5">
               ${PIPELINE_STAGES.map((s) => {
                 const active = s.step === activePipelineStage;
                 return `
                   <button
                     type="button"
                     data-gov-stage="${s.step}"
-                    class="text-left rounded-xl border p-3.5 transition-colors cursor-pointer ${
-                      active ? 'border-[#F59E0B]/70 bg-[#F59E0B]/10' : 'border-slate-800 bg-[#050811] hover:border-slate-600'
+                    class="w-full text-left rounded-xl border p-4 transition-all cursor-pointer ${
+                      active ? 'border-[#F59E0B]/70 bg-[#F59E0B]/10' : 'border-white/10 bg-[#03050C] hover:border-white/25'
                     }"
                   >
                     <div class="font-mono text-[11px] font-bold ${active ? 'text-[#F59E0B]' : 'text-slate-400'}">
-                      Stage 0${s.step}
+                      Stage 0${s.step} · ${s.actor}
                     </div>
                     <div class="mt-1 font-display text-sm font-bold text-white">${s.title}</div>
                   </button>
@@ -333,32 +326,31 @@ export function renderGovernancePage() {
               }).join('')}
             </div>
 
-            <div class="rounded-xl border border-slate-800 bg-[#050811]/90 p-5 space-y-2.5">
+            <div class="rounded-xl border border-white/10 bg-[#03050C]/90 p-5 space-y-2">
               <div class="font-mono text-xs text-[#00F0FF]">${selectedStage.actor}</div>
               <h3 class="font-display text-lg font-bold text-white">${selectedStage.title}</h3>
               <p class="text-sm leading-relaxed text-slate-300">${selectedStage.detail}</p>
             </div>
           </div>
 
-          <!-- Strict Conflict-of-Interest Lock Simulator -->
-          <div class="lg:col-span-5 ae-glass rounded-2xl p-6 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
+          <div class="ae-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-2.5">
               <div class="font-mono text-xs font-semibold text-[#00F0FF]">HQ Competitor Privilege &amp; COI Lock</div>
-              <h3 class="font-display text-lg font-bold text-white">Interactive @handle Eligibility Check</h3>
-              <p class="text-xs leading-relaxed text-slate-400">
+              <h3 class="font-display text-xl font-bold text-white">Interactive @handle Eligibility Check</h3>
+              <p class="text-sm leading-relaxed text-slate-400">
                 All HQ members — including Prime Sovereigns — may compete in rated rounds, EXCEPT any round where their
                 <span class="font-mono text-white">@handle</span> authored, tested, audited, or viewed drafts.
               </p>
             </div>
 
-            <div class="flex gap-2">
+            <div class="flex flex-col sm:flex-row gap-2.5">
               <button
                 type="button"
                 data-coi-state="clean"
-                class="flex-1 rounded-lg border px-3 py-2 font-mono text-xs font-semibold cursor-pointer ${
+                class="min-h-[44px] flex-1 rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer ${
                   coiStatus === 'clean'
-                    ? 'border-[#00F0FF] bg-[#00F0FF]/15 text-[#00F0FF]'
-                    : 'border-slate-800 bg-[#050811] text-slate-400'
+                    ? 'border-[#00F0FF] bg-cyan-400/15 text-[#00F0FF]'
+                    : 'border-white/10 bg-[#03050C] text-slate-400'
                 }"
               >
                 Uninvolved Round
@@ -366,10 +358,10 @@ export function renderGovernancePage() {
               <button
                 type="button"
                 data-coi-state="touched"
-                class="flex-1 rounded-lg border px-3 py-2 font-mono text-xs font-semibold cursor-pointer ${
+                class="min-h-[44px] flex-1 rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer ${
                   coiStatus === 'touched'
                     ? 'border-[#F59E0B] bg-[#F59E0B]/15 text-[#F59E0B]'
-                    : 'border-slate-800 bg-[#050811] text-slate-400'
+                    : 'border-white/10 bg-[#03050C] text-slate-400'
                 }"
               >
                 Authored / Audited
@@ -377,8 +369,8 @@ export function renderGovernancePage() {
             </div>
 
             <div class="rounded-xl border ${
-              coiStatus === 'clean' ? 'border-[#00F0FF]/45 bg-[#00F0FF]/10' : 'border-[#F59E0B]/45 bg-[#F59E0B]/10'
-            } p-4 font-mono text-xs space-y-1">
+              coiStatus === 'clean' ? 'border-cyan-400/45 bg-cyan-400/10' : 'border-[#F59E0B]/45 bg-[#F59E0B]/10'
+            } p-5 font-mono text-xs space-y-1.5">
               <div class="text-white font-bold">${simHandle}</div>
               <div class="${coiStatus === 'clean' ? 'text-[#00F0FF]' : 'text-[#F59E0B]'}">
                 ${
@@ -393,14 +385,14 @@ export function renderGovernancePage() {
       </section>
 
       <!-- 4. COMMUNITY HACKING, 2-TIER APPEALS & QPRT-4 ANTI-CHEAT -->
-      <section class="space-y-6">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div class="space-y-1">
+      <section class="space-y-8">
+        <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div class="space-y-1.5">
             <div class="font-mono text-xs font-medium text-[#00F0FF]">04. Post-Contest &amp; In-Arena Enforcement</div>
-            <h2 class="font-display text-2xl font-bold text-white">Community Hacking, 2-Tier Appeals &amp; QPRT-4</h2>
+            <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Community Hacking, 2-Tier Appeals &amp; QPRT-4</h2>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1 rounded-xl border border-slate-800 bg-[#050811] p-1">
+          <div class="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#03050C] p-1 self-start">
             ${[
               { id: 'hacking', label: 'Crowdsourced Hacking' },
               { id: 'appeals', label: 'Universal Judging & 2-Tier Appeals' },
@@ -411,8 +403,8 @@ export function renderGovernancePage() {
               <button
                 type="button"
                 data-integrity-tab="${t.id}"
-                class="rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
-                  integrityTab === t.id ? 'bg-[#00F0FF] text-[#060913]' : 'text-slate-300 hover:text-white'
+                class="min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
+                  integrityTab === t.id ? 'bg-[#00F0FF] text-[#03050C]' : 'text-slate-300 hover:text-white'
                 }"
               >
                 ${t.label}
@@ -423,11 +415,11 @@ export function renderGovernancePage() {
           </div>
         </div>
 
-        <div class="ae-glass rounded-2xl p-6 sm:p-8">
+        <div class="ae-glass ae-fade-up rounded-2xl p-6 sm:p-8">
           ${
             integrityTab === 'hacking'
               ? `
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
               <div class="space-y-3">
                 <div class="font-mono text-xs text-[#00F0FF]">Post-Contest Peer Auditing</div>
                 <h3 class="font-display text-xl font-bold text-white">Crowdsourced Peer Hacking</h3>
@@ -436,7 +428,7 @@ export function renderGovernancePage() {
                   and challenge flawed logic with an explicit counterexample or missing case.
                 </p>
               </div>
-              <div class="rounded-xl border border-slate-800 bg-[#050811] p-5 space-y-2.5 text-xs text-slate-300">
+              <div class="rounded-xl border border-white/10 bg-[#03050C] p-6 space-y-2.5 text-xs text-slate-300">
                 <div class="font-mono font-semibold text-white">Verified Hack Rewards</div>
                 <p>• Invalidates flawed submission before final Championship ELO settlement.</p>
                 <p>• Awards contest bonus points to the successful challenger.</p>
@@ -446,40 +438,33 @@ export function renderGovernancePage() {
           `
               : integrityTab === 'appeals'
               ? `
-            <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
-              <div class="rounded-xl border border-slate-800 bg-[#050811] p-5 space-y-2">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+              <div class="rounded-xl border border-white/10 bg-[#03050C] p-6 space-y-2">
                 <div class="font-mono text-xs text-[#00F0FF]">Universal HQ Judging</div>
-                <div class="font-display text-base font-bold text-white">Non-Competing Review</div>
-                <p class="text-xs leading-relaxed text-slate-400">
+                <div class="font-display text-lg font-bold text-white">Non-Competing Review</div>
+                <p class="text-sm leading-relaxed text-slate-400">
                   Any non-competing member across all 5 HQ tiers may grade and review flagged papers. Official Championship ELO settles only when <span class="font-mono text-white">All Papers Passed</span>.
                 </p>
               </div>
-              <div class="rounded-xl border border-slate-800 bg-[#050811] p-5 space-y-2">
-                <div class="font-mono text-xs text-[#8B5CF6]">Tier-1 Appeal</div>
-                <div class="font-display text-base font-bold text-white">Contestant Defense</div>
-                <p class="text-xs leading-relaxed text-slate-400">
-                  Competitors whose proof was flagged by a peer hack or grading deduction can submit a formal Appeal annotating their exact lemma.
-                </p>
-              </div>
-              <div class="rounded-xl border border-slate-800 bg-[#050811] p-5 space-y-2">
-                <div class="font-mono text-xs text-[#F59E0B]">Tier-2 Re-Appeal</div>
-                <div class="font-display text-base font-bold text-white">Escalation to Arbiters</div>
-                <p class="text-xs leading-relaxed text-slate-400">
-                  If a Tier-1 ruling remains disputed, competitors may Re-Appeal (Escalate) directly to Chief Arbiters &amp; Prime Sovereigns for binding review.
+              <div class="rounded-xl border border-white/10 bg-[#03050C] p-6 space-y-2">
+                <div class="font-mono text-xs text-[#8B5CF6]">Tier-1 Appeal &amp; Tier-2 Re-Appeal</div>
+                <div class="font-display text-lg font-bold text-white">2-Tier Escalation Ladder</div>
+                <p class="text-sm leading-relaxed text-slate-400">
+                  Competitors whose proof was flagged can file a formal Appeal, and may Re-Appeal (Escalate) a disputed ruling directly to Chief Arbiters &amp; Prime Sovereigns for binding review.
                 </p>
               </div>
             </div>
           `
               : `
-            <div class="space-y-4">
+            <div class="space-y-5">
               <div class="font-mono text-xs text-[#00F0FF]">QPRT-4 Zero-Leak &amp; Integrity Stack</div>
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
                 ${QPRT4_CONTROLS.map(
                   (ctrl, i) => `
-                  <div class="rounded-xl border border-slate-800 bg-[#050811] p-4 space-y-2">
+                  <div class="${i === QPRT4_CONTROLS.length - 1 ? 'md:col-span-2' : ''} rounded-xl border border-white/10 bg-[#03050C] p-5 space-y-2 ae-glass-hover">
                     <div class="font-mono text-xs font-bold text-[#8B5CF6]">Control 0${i + 1}</div>
-                    <div class="font-display text-sm font-bold text-white">${ctrl.title}</div>
-                    <p class="text-xs leading-relaxed text-slate-400">${ctrl.detail}</p>
+                    <div class="font-display text-base font-bold text-white">${ctrl.title}</div>
+                    <p class="text-sm leading-relaxed text-slate-400">${ctrl.detail}</p>
                   </div>
                 `
                 ).join('')}
