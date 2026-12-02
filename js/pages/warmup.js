@@ -85,7 +85,7 @@ const ELO_PROGRESSION_STEPS = [
 ];
 
 const JUNIOR_SAMPLE = {
-  codeHidden: '[CODE: 4ক HIDDEN]',
+  codeHidden: '[CODE: P4A HIDDEN]',
   latex: '\\text{Find the smallest } n \\in \\mathbb{Z}^+ \\text{ such that } 18n \\text{ is a perfect cube.}',
   expected: '12',
   options: [
@@ -97,7 +97,7 @@ const JUNIOR_SAMPLE = {
 };
 
 const HYBRID_SAMPLE = {
-  codeHidden: '[CODE: 7খ HIDDEN]',
+  codeHidden: '[CODE: 7B HIDDEN]',
   latex: '\\text{Let } f:\\mathbb{Z}\\to\\mathbb{Z} \\text{ satisfy } f(a+b) + f(a-b) = 2f(a) + 2b^2 \\text{ with } f(0)=1.',
   checkpoints: [
     {
@@ -125,8 +125,8 @@ const ANTI_CHEAT_LAYERS = [
   },
   {
     num: '02',
-    title: 'Hidden Problem Codes (4ক, 7খ)',
-    body: 'Internal archive & BdMO-style codes such as 4ক or 7খ stay concealed throughout live and virtual play, unlocking only in public Standings.',
+    title: 'Hidden Problem Codes (P4A, 7B)',
+    body: 'Internal archive & competition codes such as P4A or 7B stay concealed throughout live and virtual play, unlocking only in public Standings.',
   },
   {
     num: '03',
@@ -436,7 +436,7 @@ export function renderWarmupPage() {
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono text-[#8B5CF6] font-bold">•</span>
-                <span><strong class="text-white">All Papers Passed Gate:</strong> Official Championship ELO updates on Portal #07 Standings (<span class="font-mono text-white">standings.arithmoedge.com</span>) ONLY after <span class="font-mono text-[#00F0FF]">All Papers Passed</span>, where hidden codes (<span class="font-mono text-white">4ক</span>) are finally revealed.</span>
+                <span><strong class="text-white">All Papers Passed Gate:</strong> Official Championship ELO updates on Portal #07 Standings (<span class="font-mono text-white">standings.arithmoedge.com</span>) ONLY after <span class="font-mono text-[#00F0FF]">All Papers Passed</span>, where hidden codes (<span class="font-mono text-white">P4A</span>) are finally revealed.</span>
               </li>
             </ul>
           </div>

@@ -130,7 +130,7 @@ const QPRT4_CONTROLS = [
     detail: 'Problem order and MCQ option keys are hashed deterministically per @handle.',
   },
   {
-    title: 'Hidden Problem Codes (4ক)',
+    title: 'Hidden Problem Codes (P4A)',
     detail: 'Source codes remain masked throughout live & virtual play, revealing only in Standings.',
   },
   {
@@ -413,7 +413,7 @@ export function renderGovernancePage() {
               <div class="font-mono text-xs font-bold text-[#00F0FF]">Scenario A · Uninvolved HQ Member Competes</div>
               <p class="text-sm leading-relaxed text-slate-300">
                 All HQ members — including <strong class="text-white">Prime Sovereigns</strong> — may compete freely in any rated contest
-                where their <span class="font-mono text-white">@handle</span> has zero prior draft access, receiving shuffled problems and hidden codes (<span class="font-mono text-white">4ক</span>) like any competitor.
+                where their <span class="font-mono text-white">@handle</span> has zero prior draft access, receiving shuffled problems and hidden codes (<span class="font-mono text-white">P4A</span>) like any competitor.
               </p>
             </div>
             <div class="rounded-xl border border-[#F59E0B]/30 bg-[#03050C]/80 p-5 space-y-2">

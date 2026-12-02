@@ -79,7 +79,7 @@ All 14 ELO tracks remain isolated so speed guessing never pollutes formal proof 
 | **5** | **Prime Sovereign** | `1000+` | Co-Founders & council holding Stage 3 Final Ratification authority. |
 
 - **Strict Conflict-of-Interest Lock:** All HQ members retain `HQ Competitor Privilege` except in rounds where their `@handle` authored, tested, audited, or viewed drafts.
-- **QPRT-4 Anti-Cheat Stack:** Deterministic `@handle` shuffling, masked problem codes (`4ক`, `7খ`), 3-competitor quorum seal, tab-switch/copy-paste warnings, handwritten `@handle` watermarks, and Community Hacking + 2-Tier Appeals.
+- **QPRT-4 Anti-Cheat Stack:** Deterministic `@handle` shuffling, masked problem codes (`P4A`, `7B`), 3-competitor quorum seal, tab-switch/copy-paste warnings, handwritten `@handle` watermarks, and Community Hacking + 2-Tier Appeals.
 
 ---
 

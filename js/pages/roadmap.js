@@ -18,7 +18,7 @@ const ROADMAP_MILESTONES = [
       'Launches strictly the 3 foundation portals on arithmoedge.com (100% free initially) plus the Genesis Early-Bird Cohort: first 50 Founding Singularity (#01–#50) & next 100 Founding Pro (#51–#150) get Dec 16 rank badges, clean @handles, and Closed Beta Access—plus a deferred 3-month free subscription starting Feb 2027.',
     deliverables: [
       'Portal #00 Core: Initial Gmail verification to mint @handle, Password & Institution; Changelog, Profile (Championship ELO 0 / All-Rounder 100), Issue Report',
-      'Portal #06 Contest Portal: 100% login-free browsing, @handle + Password entry, hidden codes (4ক), 2-min Upload Grace, Community Hacking & 2-Tier Appeals',
+      'Portal #06 Contest Portal: 100% login-free browsing, @handle + Password entry, hidden codes (P4A), 2-min Upload Grace, Community Hacking & 2-Tier Appeals',
       'Portal #07 Public Standings: 100% no-login Championship ELO leaderboard (500 expectation seed) with Category, Institution, Query & Friends filters',
     ],
     engineeringGoals:
@@ -66,7 +66,7 @@ const ROADMAP_MILESTONES = [
     engineeringGoals:
       'Verify handwritten @handle watermark proof uploads, 2-minute chess-style Upload Grace enforcement, and Community Hacking + 2-Tier Appeal/Re-Appeal queues.',
     ecosystemImpact:
-      'Seeds the inaugural Championship ELO standings on Portal #07 (standings.arithmoedge.com) with hidden problem codes (4ক) unlocked post-round.',
+      'Seeds the inaugural Championship ELO standings on Portal #07 (standings.arithmoedge.com) with hidden problem codes (P4A) unlocked post-round.',
     ctaRoute: 'bdmo',
     ctaLabel: 'Open BdMO Warm-Up Schedule →',
   },

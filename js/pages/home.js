@@ -505,7 +505,7 @@ export function renderHomePage() {
           </li>
           <li class="border-b border-white/10 pb-3">
             <strong class="text-[#00F0FF] block mb-0.5">QPRT-4 Anti-Cheat &amp; 2-Min Upload Grace</strong>
-            Deterministic <span class="font-mono text-white">@handle</span> shuffling, hidden problem codes (<span class="font-mono text-white">4ক</span>), handwritten <span class="font-mono text-white">@handle</span> watermarks, and a chess-style 2-minute proof upload window.
+            Deterministic <span class="font-mono text-white">@handle</span> shuffling, hidden problem codes (<span class="font-mono text-white">P4A</span>), handwritten <span class="font-mono text-white">@handle</span> watermarks, and a chess-style 2-minute proof upload window.
           </li>
           <li class="border-b border-white/10 pb-3">
             <strong class="text-[#00F0FF] block mb-0.5">Dual-Mode &amp; Multi-Checkpoint Hybrids</strong>

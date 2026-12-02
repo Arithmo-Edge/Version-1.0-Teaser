@@ -76,10 +76,10 @@ export const PORTAL_PREVIEWS = [
     phase: 'V1.0 Genesis Launch',
     accent: 'cyan',
     summary:
-      '100% login-free schedule browsing, @handle contract entry, shuffled problems with hidden codes (4ক), 2-Minute Upload Grace, and Community Hacking.',
+      '100% login-free schedule browsing, @handle contract entry, shuffled problems with hidden codes (P4A), 2-Minute Upload Grace, and Community Hacking.',
     specs: [
       'Browse contests with zero login; authenticate via @handle only to enter a round',
-      'Hidden problem codes (4ক) during live & virtual play + Unsolved Time Penalty on wrong attempts',
+      'Hidden problem codes (P4A) during live & virtual play + Unsolved Time Penalty on wrong attempts',
       'Chess-style 2-Minute Upload Grace Window + Community Hacking & 2-Tier Appeals (Appeal / Re-Appeal)',
     ],
     route: 'portals',
@@ -128,7 +128,7 @@ export const PORTAL_PREVIEWS = [
     specs: [
       'Dec 21: Primary (60m, 8 Qs, Numeric only) & Junior (75m, 8 Qs, Numeric 10 pts vs Unlock MCQ 5 pts)',
       'Dec 22: Secondary (100m, 6 Qs) & Higher Secondary (120m, 6 Qs) Hybrid Checkpoints (5/3 pts) + Proof Upload + 2m Grace',
-      'Handwritten @handle watermark on paper, hidden problem codes (4ক), and Championship ELO seeding',
+      'Handwritten @handle watermark on paper, hidden problem codes (P4A), and Championship ELO seeding',
     ],
     route: 'bdmo',
   },

@@ -97,7 +97,7 @@ const PORTAL_DEEP_DIVES = {
         step: 'Step 02',
         title: 'Shuffled Live Arena & 2-Minute Upload Grace',
         detail:
-          'Solve deterministically shuffled problems with hidden codes (4ক) during live & virtual play. At main cutoff, a 120-second chess-style grace clock opens strictly for proof photo uploads.',
+          'Solve deterministically shuffled problems with hidden codes (P4A) during live & virtual play. At main cutoff, a 120-second chess-style grace clock opens strictly for proof photo uploads.',
       },
       {
         step: 'Step 03',
@@ -111,7 +111,7 @@ const PORTAL_DEEP_DIVES = {
       {
         title: 'Unsolved Time Penalty & Hidden Problem Codes',
         detail:
-          'Wrong attempts never subtract raw points (0 minimum) but attach a Time Penalty to break ties even if the problem remains unsolved. Source codes (4ক) stay hidden during live & virtual play, appearing only in Standings.',
+          'Wrong attempts never subtract raw points (0 minimum) but attach a Time Penalty to break ties even if the problem remains unsolved. Source codes (P4A) stay hidden during live & virtual play, appearing only in Standings.',
       },
       {
         title: 'Toph-Style Contract & Multi-Pane Workspace',
@@ -127,7 +127,7 @@ const PORTAL_DEEP_DIVES = {
         step: 'Step 01',
         title: 'Zero-Login Open Spectator & Rank Access',
         detail:
-          'Parents, coaches, and competitors open standings.arithmoedge.com directly with no account gate to inspect provisional ranks, settled tables, and revealed problem codes (4ক).',
+          'Parents, coaches, and competitors open standings.arithmoedge.com directly with no account gate to inspect provisional ranks, settled tables, and revealed problem codes (P4A).',
       },
       {
         step: 'Step 02',
@@ -998,7 +998,7 @@ export function renderPortalsPage() {
                     </div>
                     <div class="rounded-xl border border-white/10 bg-slate-950/70 p-3.5">
                       <div class="font-mono text-[11px] text-slate-400">Anti-Cheat Masking</div>
-                      <div class="mt-1">Problem codes (4ক) stay hidden during live &amp; virtual play, unlocking only in Standings.</div>
+                      <div class="mt-1">Problem codes (P4A) stay hidden during live &amp; virtual play, unlocking only in Standings.</div>
                     </div>
                   </div>
                 </div>
