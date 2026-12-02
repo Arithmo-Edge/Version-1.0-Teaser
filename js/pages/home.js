@@ -1,10 +1,12 @@
 /**
  * Page 1: Home View (JS-Driven)
  * Sections:
- * 1. Hero + Live Countdown Clock (Dec 16, 2026 00:00:00 GMT+0600)
- * 2. Genesis Early-Bird Cohort Interactive Tracker (First 50 Singularity, Next 100 Pro)
- * 3. V1.0 At-a-Glance Grid (Max 2-Column Content Cards + Spacious Inspector)
- * 4. Interactive Mini-Widget (60s Guest Math Preview with KaTeX & Simulated ELO)
+ * 1. Hero + Balanced Live Countdown Clock (Dec 16, 2026 00:00:00 GMT+0600)
+ * 2. Genesis Early-Bird Cohort Interactive Tracker (Authentic 0/150 Pre-Launch + Deferred Activation)
+ * 3. Why Arithmo-Edge Changes Competitive Math (2-Column Deep-Dive Comparison)
+ * 4. V1.0 At-a-Glance Grid (Max 2-Column Content Cards + Spacious Inspector)
+ * 5. Interactive Mini-Widget (60s Guest Math Preview with KaTeX & Simulated ELO)
+ * 6. Interactive Launch FAQ Accordion
  */
 
 import { OLYMPIAD_PROBLEMS, PORTAL_PREVIEWS, store } from '../store.js';
@@ -12,6 +14,29 @@ import { renderMathInto } from '../katexHelper.js';
 import { navigateTo } from '../router.js';
 
 const LAUNCH_TARGET_MS = new Date('2026-12-16T00:00:00+06:00').getTime();
+
+const HOME_FAQS = [
+  {
+    id: 'faq-three-portals',
+    q: 'Why launch V1.0 with 3 core portals first?',
+    a: 'Shipping Portal #00 (Genesis Core), Portal #06 (Contest Portal), and Portal #07 (Public Standings) on December 16 guarantees zero-downtime authentication, deterministic @handle minting, and battle-tested contest infrastructure before Forge Studio (#10) unlocks on December 20 and the 48-hour BdMO Warm-Up begins on December 21–22.',
+  },
+  {
+    id: 'faq-domain-transition',
+    q: 'How does the .com domain transition work?',
+    a: 'This GitHub Pages showcase serves strictly as the pre-launch teaser and architecture preview. At 00:00:00 GMT+0600 (BST) on December 16, 2026, live competitor registration, Gmail verification, and subdomain routing go live exclusively on https://arithmoedge.com and its *.arithmoedge.com portals.',
+  },
+  {
+    id: 'faq-bdmo-warmup',
+    q: 'What happens during the Dec 21–22 BdMO Warm-Up?',
+    a: 'Four standalone, human-authored contests run across Primary (Grades 3–5), Junior (Grades 6–8), Secondary (Grades 9–10), and Higher Secondary (Grades 11–12). Primary uses pure auto-graded numeric answers, Junior introduces Dual-Mode (10 pt Numeric vs 5 pt MCQ), and Secondary/HS run Hybrid Checkpoints with handwritten @handle proof uploads and a 2-minute Upload Grace window.',
+  },
+  {
+    id: 'faq-deferred-perks',
+    q: 'When does the 3-month Founding Singularity / Pro timer actually start?',
+    a: 'All V1.0 launch portals are 100% free initially. Your 3-month free Singularity or Pro clock does NOT start ticking on December 16—it activates only when the Paid Tier and 42-Engine AI Core (#08) officially launch in February 2027, so early pioneers never lose a single day.',
+  },
+];
 
 function pad2(n) {
   return String(Math.max(0, Math.floor(n))).padStart(2, '0');
@@ -33,7 +58,7 @@ export function renderHomePage() {
   const cleanupCallbacks = [];
 
   // ---------------------------------------------------------------------------
-  // 1. HERO SECTION + LIVE COUNTDOWN CLOCK
+  // 1. HERO SECTION + BALANCED LIVE COUNTDOWN CLOCK
   // ---------------------------------------------------------------------------
   const heroSection = document.createElement('section');
   heroSection.className = 'grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10';
@@ -41,7 +66,7 @@ export function renderHomePage() {
   const initialParts = getCountdownParts();
 
   heroSection.innerHTML = `
-    <div class="lg:col-span-7 flex flex-col justify-between space-y-8 py-2">
+    <div class="lg:col-span-7 flex flex-col justify-between space-y-8 py-1">
       <div class="space-y-5">
         <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400">
           <span class="font-mono text-[#00F0FF] font-semibold">Olympiad Edge Ecosystem</span>
@@ -51,13 +76,13 @@ export function renderHomePage() {
           <span class="font-mono text-slate-200">arithmoedge.com</span>
         </div>
 
-        <h1 class="font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.4rem] ae-text-balance">
+        <h1 class="font-display text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[42px] ae-text-balance">
           The World's First Real-Time ELO-Rated Competitive Mathematics &amp; Olympiad Ecosystem
         </h1>
 
-        <p class="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p class="max-w-2xl text-base leading-relaxed text-slate-300">
           Engineered for serious problem solvers. Compete in live rated Olympiad rounds,
-          track multi-domain ELO telemetry, and author formal challenges in Forge Studio when
+          track isolated General &amp; Proof ELO telemetry, and author formal challenges in Forge Studio when
           <span class="font-mono font-semibold text-[#00F0FF]">arithmoedge.com</span> goes live
           on <strong class="font-semibold text-white">December 16, 2026</strong>.
         </p>
@@ -70,7 +95,7 @@ export function renderHomePage() {
             id="hero-claim-cta"
             class="ae-btn-primary inline-flex min-h-[44px] items-center justify-center rounded-xl px-6 py-3.5 text-sm font-bold cursor-pointer whitespace-nowrap"
           >
-            Claim Genesis Early-Bird @handle
+            Preview Early-Bird @handle Cohort
           </button>
           <button
             type="button"
@@ -81,10 +106,10 @@ export function renderHomePage() {
           </button>
         </div>
 
-        <div class="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 max-w-xl">
+        <div class="grid grid-cols-3 gap-4 border-t border-white/10 pt-5 max-w-xl">
           <div>
             <div class="font-mono text-lg sm:text-xl font-bold text-white tabular-nums">150</div>
-            <div class="text-xs text-slate-400">Early-Bird Spots</div>
+            <div class="text-xs text-slate-400">Founding Slots</div>
           </div>
           <div>
             <div class="font-mono text-lg sm:text-xl font-bold text-[#00F0FF] tabular-nums">4 Portals</div>
@@ -110,7 +135,7 @@ export function renderHomePage() {
               </span>
               V1.0 Genesis Countdown
             </span>
-            <span class="font-mono text-xs text-slate-400">GMT+0600</span>
+            <span class="font-mono text-xs text-slate-400">GMT+0600 (BST)</span>
           </div>
           <h2 class="font-display text-xl font-semibold text-white">
             December 16, 2026 · 00:00:00
@@ -122,29 +147,29 @@ export function renderHomePage() {
         </div>
 
         <div class="my-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3" role="timer" aria-live="off">
-          <div class="rounded-xl border border-white/10 bg-[#03050C]/85 px-2 py-4 text-center">
-            <div id="cd-days" class="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-white tabular-nums">
+          <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <div id="cd-days" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
               ${pad2(initialParts.days)}
             </div>
-            <div class="mt-1 font-mono text-[11px] text-slate-400">Days</div>
+            <div class="mt-1.5 font-mono text-[11px] text-slate-400">Days</div>
           </div>
-          <div class="rounded-xl border border-white/10 bg-[#03050C]/85 px-2 py-4 text-center">
-            <div id="cd-hours" class="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-[#00F0FF] tabular-nums">
+          <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <div id="cd-hours" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
               ${pad2(initialParts.hours)}
             </div>
-            <div class="mt-1 font-mono text-[11px] text-slate-400">Hours</div>
+            <div class="mt-1.5 font-mono text-[11px] text-[#00F0FF]">Hours</div>
           </div>
-          <div class="rounded-xl border border-white/10 bg-[#03050C]/85 px-2 py-4 text-center">
-            <div id="cd-minutes" class="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-[#8B5CF6] tabular-nums">
+          <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <div id="cd-minutes" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
               ${pad2(initialParts.minutes)}
             </div>
-            <div class="mt-1 font-mono text-[11px] text-slate-400">Mins</div>
+            <div class="mt-1.5 font-mono text-[11px] text-[#8B5CF6]">Mins</div>
           </div>
-          <div class="rounded-xl border border-white/10 bg-[#03050C]/85 px-2 py-4 text-center">
-            <div id="cd-seconds" class="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-[#F59E0B] tabular-nums">
+          <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <div id="cd-seconds" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
               ${pad2(initialParts.seconds)}
             </div>
-            <div class="mt-1 font-mono text-[11px] text-slate-400">Secs</div>
+            <div class="mt-1.5 font-mono text-[11px] text-[#F59E0B]">Secs</div>
           </div>
         </div>
 
@@ -190,7 +215,7 @@ export function renderHomePage() {
   });
 
   // ---------------------------------------------------------------------------
-  // 2. GENESIS EARLY-BIRD COHORT INTERACTIVE TRACKER (2-Column Spacious Grid)
+  // 2. GENESIS EARLY-BIRD COHORT INTERACTIVE TRACKER (Authentic 0/150)
   // ---------------------------------------------------------------------------
   const cohortSection = document.createElement('section');
   cohortSection.id = 'genesis-cohort-section';
@@ -206,22 +231,21 @@ export function renderHomePage() {
     const totalCap = st.singularityCap + st.proCap;
 
     cohortSection.innerHTML = `
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div class="space-y-2">
           <div class="font-mono text-xs font-medium text-[#00F0FF]">
-            01. Genesis Early-Bird Cohort
+            01. Genesis Early-Bird Cohort · Deferred Activation Model
           </div>
           <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Verified @handle Allocation Tracker
+            Verified @handle Allocation Schedule
           </h2>
           <p class="max-w-2xl text-sm leading-relaxed text-slate-300">
-            The first 150 verified <span class="font-mono text-slate-100">@handle</span> signups
-            receive complimentary Founding access at V1.0 launch on
-            <span class="font-mono text-[#00F0FF]">arithmoedge.com</span>.
+            All V1.0 launch portals are <strong class="text-white font-semibold">100% free initially</strong>.
+            Your 3-month free Singularity or Pro timer activates <strong class="text-white font-semibold">only when the Paid Tier &amp; 42-Engine AI Core launch (Feb 2027)</strong> — so early pioneers never waste a single day.
           </p>
         </div>
-        <div class="font-mono text-sm text-slate-300 tabular-nums">
-          Total Reserved: <span class="font-bold text-white">${totalClaimed}</span> / ${totalCap}
+        <div class="rounded-xl border border-white/10 bg-[#03050C]/85 px-4 py-2.5 font-mono text-xs text-slate-200 tabular-nums shrink-0 self-start lg:self-auto">
+          <span class="font-bold text-[#00F0FF]">${totalClaimed} / ${totalCap} Spots</span> · Unlocks Dec 16, 2026 at 00:00 BST
         </div>
       </div>
 
@@ -231,24 +255,24 @@ export function renderHomePage() {
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="font-mono text-xs font-semibold text-[#00F0FF]">
-                Tier 01 · Spots #01 – #50
+                Tier 01 · First 50 @handles (#01–#50)
               </span>
-              <span class="font-mono text-xs text-slate-300 tabular-nums">
-                ${singRemaining > 0 ? `${singRemaining} spots open` : 'Tier Filled'}
+              <span class="rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#00F0FF] tabular-nums">
+                ${st.singularityClaimed === 0 ? 'Opens Dec 16' : singRemaining > 0 ? `${singRemaining} spots open` : 'Tier Filled'}
               </span>
             </div>
             <h3 class="font-display text-xl font-bold text-white">
-              3 Months Free Founding Singularity
+              Founding Singularity
             </h3>
             <p class="text-sm text-slate-400 leading-relaxed">
-              Awarded exclusively to the first 50 verified <span class="font-mono text-slate-200">@handles</span>
-              during V1.0 Genesis onboarding.
+              Reserved for the first 50 verified <span class="font-mono text-slate-200">@handle</span> registrations on
+              <span class="font-mono text-slate-200">arithmoedge.com</span>. Combines permanent profile prestige, priority Forge Studio privileges, zero-fee rename flexibility, and deferred full-tier access.
             </p>
           </div>
 
           <div class="space-y-2">
             <div class="flex items-center justify-between font-mono text-xs tabular-nums">
-              <span class="text-slate-300">Cohort Progress</span>
+              <span class="text-slate-300">Pre-Launch Allocation</span>
               <span class="text-[#00F0FF] font-semibold">${st.singularityClaimed} / ${st.singularityCap} (${singPct}%)</span>
             </div>
             <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-950 border border-white/10">
@@ -259,18 +283,22 @@ export function renderHomePage() {
             </div>
           </div>
 
-          <ul class="space-y-2.5 border-t border-white/10 pt-5 text-xs text-slate-300">
+          <ul class="space-y-3 border-t border-white/10 pt-5 text-xs text-slate-300">
             <li class="flex items-center justify-between gap-3">
-              <span>Unlimited Rated Contest Arenas &amp; ELO Telemetry</span>
-              <span class="font-mono text-[#00F0FF] shrink-0">Included</span>
+              <span>Permanent #01–#50 Genesis Pioneer Profile Badge</span>
+              <span class="font-mono text-[#00F0FF] shrink-0">Dec 16</span>
             </li>
             <li class="flex items-center justify-between gap-3">
-              <span>Early Forge Studio Problem Authoring (#10)</span>
-              <span class="font-mono text-[#00F0FF] shrink-0">Included</span>
+              <span>Closed Beta Access to Arenas #01–#05 &amp; AI Core #08</span>
+              <span class="font-mono text-[#00F0FF] shrink-0">Beta Key</span>
             </li>
             <li class="flex items-center justify-between gap-3">
-              <span>Permanent Genesis Crest &amp; BdMO Priority Seed</span>
-              <span class="font-mono text-[#00F0FF] shrink-0">Included</span>
+              <span>Priority Forge Studio Privileges &amp; 1 Free @handle Rename Voucher</span>
+              <span class="font-mono text-[#00F0FF] shrink-0">Zero-Fee</span>
+            </li>
+            <li class="flex items-center justify-between gap-3">
+              <span>3 Months Free Singularity (Timer Starts Paid Launch Day, Feb 2027)</span>
+              <span class="font-mono text-[#F59E0B] shrink-0">Deferred</span>
             </li>
           </ul>
         </div>
@@ -280,24 +308,23 @@ export function renderHomePage() {
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="font-mono text-xs font-semibold text-[#8B5CF6]">
-                Tier 02 · Spots #51 – #150
+                Tier 02 · Signups #51–#150
               </span>
-              <span class="font-mono text-xs text-slate-300 tabular-nums">
-                ${singRemaining > 0 ? 'Unlocks after #50' : `${proRemaining} spots open`}
+              <span class="rounded-lg border border-violet-400/35 bg-violet-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#8B5CF6] tabular-nums">
+                ${singRemaining > 0 ? 'Queues After #50' : `${proRemaining} spots open`}
               </span>
             </div>
             <h3 class="font-display text-xl font-bold text-white">
-              3 Months Free Founding Pro
+              Founding Pro
             </h3>
             <p class="text-sm text-slate-400 leading-relaxed">
-              Automatically unlocked for verified signups #51 through #150 immediately once
-              Founding Singularity reaches capacity.
+              Automatically assigned to verified signups #51 through #150 once Tier 01 fills. Grants lasting pioneer recognition, priority wave entry into upcoming ecosystem modules, and deferred Pro billing relief.
             </p>
           </div>
 
           <div class="space-y-2">
             <div class="flex items-center justify-between font-mono text-xs tabular-nums">
-              <span class="text-slate-300">Cohort Progress</span>
+              <span class="text-slate-300">Pre-Launch Allocation</span>
               <span class="text-[#8B5CF6] font-semibold">${st.proClaimed} / ${st.proCap} (${proPct}%)</span>
             </div>
             <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-950 border border-white/10">
@@ -308,24 +335,28 @@ export function renderHomePage() {
             </div>
           </div>
 
-          <ul class="space-y-2.5 border-t border-white/10 pt-5 text-xs text-slate-300">
+          <ul class="space-y-3 border-t border-white/10 pt-5 text-xs text-slate-300">
             <li class="flex items-center justify-between gap-3">
-              <span>Full Rated Contests (#06) &amp; Standings (#07)</span>
+              <span>Permanent Founding Pro Profile Crest</span>
+              <span class="font-mono text-[#8B5CF6] shrink-0">Dec 16</span>
+            </li>
+            <li class="flex items-center justify-between gap-3">
+              <span>Priority Beta Testing Wave Across New Portals</span>
+              <span class="font-mono text-[#8B5CF6] shrink-0">Wave 1</span>
+            </li>
+            <li class="flex items-center justify-between gap-3">
+              <span>Direct Founder Feedback &amp; Feature Roadmap Channel</span>
               <span class="font-mono text-[#8B5CF6] shrink-0">Included</span>
             </li>
             <li class="flex items-center justify-between gap-3">
-              <span>Domain ELO Breakdown (NT / ALG / GEO / COMB)</span>
-              <span class="font-mono text-[#8B5CF6] shrink-0">Included</span>
-            </li>
-            <li class="flex items-center justify-between gap-3">
-              <span>Complete BdMO Warm-Up Solution Editorials</span>
-              <span class="font-mono text-[#8B5CF6] shrink-0">Included</span>
+              <span>3 Months Free Pro (Timer Starts Paid Launch Day, Feb 2027)</span>
+              <span class="font-mono text-[#F59E0B] shrink-0">Deferred</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- Interactive @handle Reservation Bar -->
+      <!-- Interactive @handle Reservation Sandbox -->
       <div class="ae-glass rounded-2xl p-6 sm:p-8">
         ${
           st.claimedHandle
@@ -333,13 +364,13 @@ export function renderHomePage() {
           <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
             <div class="space-y-1.5">
               <div class="font-mono text-xs font-semibold text-[#00F0FF]">
-                Genesis Allocation Confirmed (Preview Simulation)
+                Interactive Teaser Simulation (Local Preview Only)
               </div>
               <div class="font-display text-xl font-bold text-white">
-                @${st.claimedHandle} · Rank #${st.claimedRank} — ${st.claimedTier}
+                @${st.claimedHandle} · Simulated Slot #${st.claimedRank} — ${st.claimedTier}
               </div>
               <p class="text-xs text-slate-400">
-                Your simulated Genesis pass is queued for Dec 16, 2026 verification on
+                Real @handle minting opens December 16, 2026 at 00:00 BST on
                 <span class="font-mono text-slate-200">arithmoedge.com</span>.
               </p>
             </div>
@@ -348,7 +379,7 @@ export function renderHomePage() {
               id="reset-handle-btn"
               class="ae-btn-secondary min-h-[44px] rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-200 cursor-pointer whitespace-nowrap shrink-0"
             >
-              Test Another @handle
+              Reset Simulation
             </button>
           </div>
         `
@@ -356,10 +387,10 @@ export function renderHomePage() {
           <form id="cohort-handle-form" class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div class="space-y-1">
               <label for="genesis-handle-input" class="font-display text-base font-semibold text-white block">
-                Simulate Your Early-Bird @handle Reservation
+                Preview @handle Eligibility (Interactive Teaser Demo)
               </label>
               <p class="text-xs text-slate-400">
-                Preview live cohort progression before V1.0 registration opens Dec 16 on
+                Test @handle syntax before live minting unlocks Dec 16, 2026 at 00:00 BST on
                 <span class="font-mono text-slate-200">arithmoedge.com</span>.
               </p>
             </div>
@@ -379,7 +410,7 @@ export function renderHomePage() {
                 type="submit"
                 class="ae-btn-primary min-h-[44px] rounded-xl px-5 py-2.5 text-sm font-bold cursor-pointer whitespace-nowrap shrink-0"
               >
-                Reserve Spot #${totalClaimed + 1}
+                Simulate Spot #${totalClaimed + 1}
               </button>
             </div>
           </form>
@@ -414,7 +445,85 @@ export function renderHomePage() {
   page.appendChild(cohortSection);
 
   // ---------------------------------------------------------------------------
-  // 3. V1.0 AT-A-GLANCE GRID (Spacious Max 2-Column Content Grid)
+  // 3. WHY ARITHMO-EDGE CHANGES COMPETITIVE MATH (2-Column Deep-Dive)
+  // ---------------------------------------------------------------------------
+  const comparisonSection = document.createElement('section');
+  comparisonSection.className = 'space-y-8';
+  comparisonSection.innerHTML = `
+    <div class="space-y-2">
+      <div class="font-mono text-xs font-medium text-[#8B5CF6]">
+        02. Paradigm Shift in Olympiad Training
+      </div>
+      <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Why Arithmo-Edge Changes Competitive Math
+      </h2>
+      <p class="max-w-3xl text-sm leading-relaxed text-slate-300">
+        Competitive mathematics has lacked the live rating telemetry, deterministic fairness, and structured contest infrastructure that competitive programming enjoys. Arithmo-Edge bridges that divide.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+      <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between font-mono text-xs">
+          <span class="text-slate-400 font-semibold">Legacy Workflow</span>
+          <span class="text-slate-500">Static PDFs &amp; Forms</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-200">
+          Traditional Static PDF / Form Contests
+        </h3>
+        <ul class="space-y-3.5 text-sm text-slate-400 leading-relaxed">
+          <li class="border-b border-white/10 pb-3">
+            <strong class="text-slate-200 block mb-0.5">No Unified Rating Telemetry</strong>
+            Scores vanish into disconnected spreadsheets with zero longitudinal ELO progression across domains or seasons.
+          </li>
+          <li class="border-b border-white/10 pb-3">
+            <strong class="text-slate-200 block mb-0.5">Unshuffled Papers &amp; Late Uploads</strong>
+            Identical problem orders and manual email/Google Form deadlines invite sharing and awkward upload cutoffs.
+          </li>
+          <li class="border-b border-white/10 pb-3">
+            <strong class="text-slate-200 block mb-0.5">All-or-Nothing Grading Friction</strong>
+            Students either guess an MCQ or wait weeks for unappealable paper scores without intermediate checkpoints.
+          </li>
+          <li>
+            <strong class="text-slate-200 block mb-0.5">Zero Peer Review or Transparency</strong>
+            No post-contest hacking window, no structured 2-tier appeals, and no verifiable audit trail.
+          </li>
+        </ul>
+      </div>
+
+      <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 space-y-5 border-cyan-400/30">
+        <div class="flex items-center justify-between font-mono text-xs">
+          <span class="text-[#00F0FF] font-semibold">Arithmo-Edge Standard</span>
+          <span class="text-[#F59E0B]">Real-Time ELO + Hybrid Proof</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">
+          Arithmo-Edge Real-Time ELO &amp; Hybrid Ecosystem
+        </h3>
+        <ul class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+          <li class="border-b border-white/10 pb-3">
+            <strong class="text-[#00F0FF] block mb-0.5">14 Isolated ELO Tracks (No-Mixed Policy)</strong>
+            General Velocity (<span class="font-mono text-white">200</span>), Expert Proof (<span class="font-mono text-white">0</span>), All-Rounder (<span class="font-mono text-white">100</span>), Championship (<span class="font-mono text-white">0</span> + <span class="font-mono text-white">500</span> seed), Contribution, and HQ ELOs never contaminate one another.
+          </li>
+          <li class="border-b border-white/10 pb-3">
+            <strong class="text-[#00F0FF] block mb-0.5">QPRT-4 Anti-Cheat &amp; 2-Min Upload Grace</strong>
+            Deterministic <span class="font-mono text-white">@handle</span> shuffling, hidden problem codes (<span class="font-mono text-white">4ক</span>), handwritten <span class="font-mono text-white">@handle</span> watermarks, and a chess-style 2-minute proof upload window.
+          </li>
+          <li class="border-b border-white/10 pb-3">
+            <strong class="text-[#00F0FF] block mb-0.5">Dual-Mode &amp; Multi-Checkpoint Hybrids</strong>
+            Attempt exact numeric values for full points or trade down to MCQ, paired with multi-checkpoint proofs for Secondary &amp; Higher Secondary.
+          </li>
+          <li>
+            <strong class="text-[#00F0FF] block mb-0.5">Community Hacking &amp; 2-Tier Appeals</strong>
+            Post-contest peer hacking, Tier-1 Appeals, Tier-2 Escalations, and final <span class="font-mono text-white">All Papers Passed</span> Championship settlement.
+          </li>
+        </ul>
+      </div>
+    </div>
+  `;
+  page.appendChild(comparisonSection);
+
+  // ---------------------------------------------------------------------------
+  // 4. V1.0 AT-A-GLANCE GRID (Spacious Max 2-Column Content Grid)
   // ---------------------------------------------------------------------------
   const glanceSection = document.createElement('section');
   glanceSection.className = 'space-y-8';
@@ -434,7 +543,7 @@ export function renderHomePage() {
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div class="space-y-2">
           <div class="font-mono text-xs font-medium text-[#8B5CF6]">
-            02. V1.0 At-a-Glance Architecture
+            03. V1.0 At-a-Glance Architecture
           </div>
           <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Five-Day Rollout Across Portals &amp; Championships
@@ -554,7 +663,7 @@ export function renderHomePage() {
   page.appendChild(glanceSection);
 
   // ---------------------------------------------------------------------------
-  // 4. INTERACTIVE MINI-WIDGET (60s GUEST MATH PREVIEW)
+  // 5. INTERACTIVE MINI-WIDGET (60s GUEST MATH PREVIEW)
   // ---------------------------------------------------------------------------
   const widgetSection = document.createElement('section');
   widgetSection.id = 'guest-math-preview';
@@ -621,7 +730,7 @@ export function renderHomePage() {
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div class="space-y-2">
           <div class="font-mono text-xs font-medium text-[#F59E0B]">
-            03. 60s Guest Math Preview
+            04. 60s Guest Math Preview
           </div>
           <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Interactive Olympiad Calculation &amp; ELO Simulator
@@ -881,6 +990,67 @@ export function renderHomePage() {
 
   renderWidget();
   page.appendChild(widgetSection);
+
+  // ---------------------------------------------------------------------------
+  // 6. INTERACTIVE LAUNCH FAQ ACCORDION
+  // ---------------------------------------------------------------------------
+  const faqSection = document.createElement('section');
+  faqSection.className = 'space-y-8';
+  let openFaqId = HOME_FAQS[0].id;
+
+  function renderFaq() {
+    faqSection.innerHTML = `
+      <div class="space-y-2">
+        <div class="font-mono text-xs font-medium text-[#00F0FF]">
+          05. Launch &amp; Architecture FAQ
+        </div>
+        <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        ${HOME_FAQS.map((item) => {
+          const isOpen = item.id === openFaqId;
+          return `
+            <div class="ae-glass ae-glass-hover rounded-2xl overflow-hidden ${isOpen ? 'border-cyan-400/50 bg-slate-900/75' : ''}">
+              <button
+                type="button"
+                data-faq-toggle="${item.id}"
+                aria-expanded="${isOpen ? 'true' : 'false'}"
+                class="w-full p-6 sm:p-8 text-left flex items-start justify-between gap-4 cursor-pointer"
+              >
+                <span class="font-display text-base sm:text-lg font-bold text-white leading-snug">
+                  ${item.q}
+                </span>
+                <span class="font-mono text-xs font-semibold text-[#00F0FF] shrink-0 pt-1">
+                  ${isOpen ? 'Close −' : 'Read +'}
+                </span>
+              </button>
+              ${
+                isOpen
+                  ? `<div class="ae-fade-up border-t border-white/10 px-6 pb-6 pt-4 sm:px-8 sm:pb-8 text-sm leading-relaxed text-slate-300">
+                      ${item.a}
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    faqSection.querySelectorAll('[data-faq-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-faq-toggle');
+        openFaqId = openFaqId === id ? null : id;
+        renderFaq();
+      });
+    });
+  }
+
+  renderFaq();
+  page.appendChild(faqSection);
 
   page._cleanup = () => {
     cleanupCallbacks.forEach((fn) => fn());

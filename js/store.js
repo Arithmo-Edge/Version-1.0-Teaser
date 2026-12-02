@@ -4,7 +4,7 @@
  * Guest 60s Math Preview telemetry, and Portal Inspector state.
  */
 
-const STORAGE_KEY = 'arithmo_edge_v1_teaser_state';
+const STORAGE_KEY = 'arithmo_edge_v1_teaser_state_v2';
 
 export const OLYMPIAD_PROBLEMS = [
   {
@@ -136,7 +136,7 @@ export const PORTAL_PREVIEWS = [
 
 const DEFAULT_STATE = {
   route: 'home',
-  singularityClaimed: 38,
+  singularityClaimed: 0,
   singularityCap: 50,
   proClaimed: 0,
   proCap: 100,
@@ -158,7 +158,7 @@ function loadPersistedState() {
       ...DEFAULT_STATE,
       singularityClaimed:
         typeof parsed.singularityClaimed === 'number'
-          ? Math.min(50, Math.max(38, parsed.singularityClaimed))
+          ? Math.min(50, Math.max(0, parsed.singularityClaimed))
           : DEFAULT_STATE.singularityClaimed,
       proClaimed:
         typeof parsed.proClaimed === 'number'
@@ -282,7 +282,7 @@ class Store {
     this.setState(
       {
         singularityClaimed: wasSingularity
-          ? Math.max(38, this.state.singularityClaimed - 1)
+          ? Math.max(0, this.state.singularityClaimed - 1)
           : this.state.singularityClaimed,
         proClaimed: wasPro
           ? Math.max(0, this.state.proClaimed - 1)

@@ -1,7 +1,7 @@
 /**
  * Page 2: V1.0 Portals & Features Showcase (JS-Driven)
- * De-cluttered max-w-6xl layout, max 2-column content grids, spacious Toph-style Arena preview,
- * high-craft glassmorphism, shimmer buttons, and mobile tab switching.
+ * Enriched with 3-Step User Journeys & Key Architectural Highlights per portal,
+ * maintaining max-w-6xl, 2-column content grids, p-6 sm:p-8 cards, and spacious Toph-style Arena preview.
  */
 
 import { store } from '../store.js';
@@ -46,6 +46,153 @@ const PORTAL_TABS = [
     accent: 'amber',
   },
 ];
+
+const PORTAL_DEEP_DIVES = {
+  'portal-00': {
+    journeyTitle: 'Portal #00 · 3-Step Identity & SSO Journey',
+    steps: [
+      {
+        step: 'Step 01',
+        title: 'Gmail Verification & Permanent @handle Mint',
+        detail:
+          'New competitors onboard exclusively on arithmoedge.com by verifying Gmail, locking a permanent @handle, setting a hashed password, and binding their school or college.',
+      },
+      {
+        step: 'Step 02',
+        title: 'Cross-Portal @handle + Password SSO',
+        detail:
+          'Once minted, every sibling subdomain (#06 Contests, #07 Standings, #10 Forge Studio) authenticates seamlessly via @handle + Password without repeat onboarding.',
+      },
+      {
+        step: 'Step 03',
+        title: 'Unified Telemetry, Changelog & Issue Diagnostics',
+        detail:
+          'Inspect Championship ELO (starts at 0) alongside Overall All-Rounder (starts at 100), track daily engineering patches in Changelog, or file bug diagnostics.',
+      },
+    ],
+    highlightsTitle: 'Key Architectural Highlights (#00 Core)',
+    highlights: [
+      {
+        title: 'Immutable Launch Handle & Scheduled Rename Windows',
+        detail:
+          'Handles lock at V1.0 launch to prevent leaderboard spoofing. Free changes open strictly for 7 days post-registration and annually Jan 1–7; off-window edits carry a $1 anti-spam fee.',
+      },
+      {
+        title: '5-Tab Persistent Core Shell & Dual-ELO Profile',
+        detail:
+          'Clean 5-tab navigation (Home, Active Portals, Changelog, Profile, Issue Report) surfaces verified cohort badges, 60-second Guest Duel access, and real-time ELO separation.',
+      },
+    ],
+  },
+  'portal-06': {
+    journeyTitle: 'Portal #06 · 3-Step Live Contest Journey',
+    steps: [
+      {
+        step: 'Step 01',
+        title: 'Login-Free Discovery & Integrity Contract',
+        detail:
+          'Inspect upcoming national schedules and problem formats with zero login friction. Authenticate via @handle only when signing the anti-cheat contract for a live round.',
+      },
+      {
+        step: 'Step 02',
+        title: 'Shuffled Live Arena & 2-Minute Upload Grace',
+        detail:
+          'Solve deterministically shuffled problems with masked codes (4ক). At T-00:00, main answers lock and a 120-second chess-style grace clock opens strictly for proof photo uploads.',
+      },
+      {
+        step: 'Step 03',
+        title: 'Crowdsourced Hacking & 2-Tier Appeal Resolution',
+        detail:
+          'After round close, peers audit public proof sheets with explicit counterexamples. Contested flags route through Tier-1 Appeal and binding Tier-2 Prime Sovereign Escalation.',
+      },
+    ],
+    highlightsTitle: 'Key Architectural Highlights (#06 Contest Portal)',
+    highlights: [
+      {
+        title: 'Unsolved Time Penalty & Hidden Problem Codes',
+        detail:
+          'Wrong attempts never subtract raw points (0 minimum) but attach a permanent Time Penalty to break ties even if unsolved. Source codes stay hidden throughout live and virtual play.',
+      },
+      {
+        title: 'Toph-Style Contract & Multi-Pane Workspace',
+        detail:
+          'Dedicated pre-round Integrity Contract gate flows cleanly into a responsive workspace combining problem switcher, KaTeX renderer, clarifications, and synchronized announcements.',
+      },
+    ],
+  },
+  'portal-07': {
+    journeyTitle: 'Portal #07 · 3-Step Public Standings Journey',
+    steps: [
+      {
+        step: 'Step 01',
+        title: 'Zero-Login Open Spectator & Rank Access',
+        detail:
+          'Parents, coaches, and competitors open standings.arithmoedge.com directly with no account gate to inspect live provisional ranks or settled division tables.',
+      },
+      {
+        step: 'Step 02',
+        title: 'Multi-Axis Category, Institution & Friends Filtering',
+        detail:
+          'Slice results simultaneously by Olympiad category, institution name, @handle search query, or your personal Friends watchlist to compare peer progression.',
+      },
+      {
+        step: 'Step 03',
+        title: 'All Papers Passed Gate & ELO Settlement',
+        detail:
+          'Track paper verification status in real time: provisional solvers stay queued until All Papers Passed clears, triggering deterministic Championship ELO updates.',
+      },
+    ],
+    highlightsTitle: 'Key Architectural Highlights (#07 Public Standings)',
+    highlights: [
+      {
+        title: '500 System Expectation Seed Calibration',
+        detail:
+          'Public Championship ELO starts visibly at 0 to guarantee fairness, while the backend calculates expected performance against a hidden 500 baseline seed across rounds 1–6.',
+      },
+      {
+        title: 'Cryptographic Paper-Gate Transparency',
+        detail:
+          'Every scoreboard row surfaces explicit Paper Gate status (Provisional vs. All Papers Passed) and post-contest source code reveals for complete mathematical accountability.',
+      },
+    ],
+  },
+  'portal-10': {
+    journeyTitle: 'Portal #10 · 3-Step Forge Authoring Journey',
+    steps: [
+      {
+        step: 'Step 01',
+        title: 'Select Default 4-Segment or Custom Builder Mode',
+        detail:
+          'Launch standard 4-Segment Official rounds in seconds or configure bespoke competitions with custom problem counts, submission caps, and post-round hacking durations.',
+      },
+      {
+        step: 'Step 02',
+        title: 'Toggle Multi-Select Hybrid & Calibrate Points',
+        detail:
+          'Enable any combination of Integer, Proof Upload, and MCQ per round—selecting 2+ answer types automatically tags and configures Hybrid scoring workflows.',
+      },
+      {
+        step: 'Step 03',
+        title: 'Clear the 3-Stage Ratification & COI Pipeline',
+        detail:
+          'Drafts pass Authoring Team Final Submit, independent Test & Audit verification, and Prime Sovereign ratification while COI locks bar involved @handles from competing.',
+      },
+    ],
+    highlightsTitle: 'Key Architectural Highlights (#10 Forge Studio)',
+    highlights: [
+      {
+        title: 'Automatic Hybrid Detection & Per-Problem Weights',
+        detail:
+          'Builders calibrate granular difficulty point curves, maximum submission limits (1–5), and 12h peer hacking windows without writing custom contest configuration scripts.',
+      },
+      {
+        title: 'Scoped Guest Invitations & Zero-Leak COI Locks',
+        detail:
+          'Chief Arbiters can invite external guest setters scoped strictly to a single contest. Every author or auditor @handle logged in Forge is automatically barred from that round’s leaderboard.',
+      },
+    ],
+  },
+};
 
 const CONTEST_SCHEDULE = [
   {
@@ -138,6 +285,50 @@ export function renderPortalsPage() {
     graceRunning = false;
   }
 
+  function renderPortalDeepDiveHtml(portalId) {
+    const info = PORTAL_DEEP_DIVES[portalId];
+    if (!info) return '';
+
+    return `
+      <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
+        <div class="space-y-2 border-b border-white/10 pb-5">
+          <div class="font-mono text-xs text-[#00F0FF]">3-Step Competitor &amp; System Walkthrough</div>
+          <h3 class="font-display text-xl font-bold text-white sm:text-2xl">${info.journeyTitle}</h3>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          ${info.steps
+            .map(
+              (s, idx) => `
+            <div class="${idx === info.steps.length - 1 ? 'md:col-span-2' : ''} rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+              <div class="font-mono text-xs font-bold text-[#00F0FF]">${s.step}</div>
+              <div class="font-display text-lg font-bold text-white">${s.title}</div>
+              <p class="text-sm leading-relaxed text-slate-300">${s.detail}</p>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="space-y-4 border-t border-white/10 pt-6">
+          <div class="font-mono text-xs font-semibold text-[#8B5CF6]">${info.highlightsTitle}</div>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+            ${info.highlights
+              .map(
+                (h) => `
+              <div class="rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
+                <h4 class="font-display text-base font-bold text-white">${h.title}</h4>
+                <p class="text-sm leading-relaxed text-slate-400">${h.detail}</p>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function render() {
     clearGraceTimer();
     const globalState = store.getState();
@@ -167,6 +358,7 @@ export function renderPortalsPage() {
           Inspect the exact Dec 16, 2026 V1.0 Genesis rollout (<span class="font-mono text-[#00F0FF]">#00</span>,
           <span class="font-mono text-[#00F0FF]">#06</span>, <span class="font-mono text-[#8B5CF6]">#07</span>)
           and the Dec 20, 2026 V1.1 creator studio (<span class="font-mono text-[#F59E0B]">#10</span>).
+          Each portal runs as an isolated micro-frontend bound together by your permanent <span class="font-mono text-white">@handle</span>.
         </p>
       </section>
 
@@ -208,7 +400,7 @@ export function renderPortalsPage() {
       </nav>
 
       <!-- Active Portal Showcase Stage -->
-      <div id="portal-stage" class="ae-fade-up"></div>
+      <div id="portal-stage" class="ae-fade-up space-y-8"></div>
     `;
 
     page.querySelector('#portals-back-home').addEventListener('click', () => navigateTo('home'));
@@ -383,6 +575,8 @@ export function renderPortalsPage() {
           </div>
         </div>
       </div>
+
+      ${renderPortalDeepDiveHtml('portal-00')}
     `;
 
     stage.querySelectorAll('[data-auth-stage]').forEach((btn) => {
@@ -560,7 +754,7 @@ export function renderPortalsPage() {
           </div>
         </div>
 
-        <!-- Spacious Toph-Style Arena Preview (Wide 2-Zone + Stacked/Tabbed Announcements) -->
+        <!-- Spacious Toph-Style Arena Preview -->
         <div class="ae-glass rounded-2xl overflow-hidden">
           <div class="flex flex-col justify-between gap-4 border-b border-white/10 bg-slate-950/80 px-6 py-5 lg:flex-row lg:items-center">
             <div>
@@ -666,7 +860,7 @@ export function renderPortalsPage() {
                   </div>
                 </div>
 
-                <!-- Wide 2-Column Arena Workspace (Left Controls + Wide Center Problem Stage) -->
+                <!-- Wide 2-Column Arena Workspace -->
                 <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
                   <div class="lg:col-span-5 rounded-2xl border border-white/10 bg-[#03050C] p-5 space-y-5">
                     <div class="flex items-center justify-between border-b border-white/10 pb-4">
@@ -811,7 +1005,7 @@ export function renderPortalsPage() {
               </div>
             `
                 : `
-              <!-- 3. Community Hacking & 2-Tier Appeals Flow (Max 2 Columns) -->
+              <!-- 3. Community Hacking & 2-Tier Appeals Flow -->
               <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
                 <div class="rounded-2xl border border-white/10 bg-[#03050C] p-6 space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
@@ -870,6 +1064,8 @@ export function renderPortalsPage() {
           </div>
         </div>
       </div>
+
+      ${renderPortalDeepDiveHtml('portal-06')}
     `;
 
     if (arenaViewMode === 'arena') {
@@ -1074,6 +1270,8 @@ export function renderPortalsPage() {
           </table>
         </div>
       </div>
+
+      ${renderPortalDeepDiveHtml('portal-07')}
     `;
 
     stage.querySelector('#st-cat-filter').addEventListener('change', (e) => {
@@ -1254,6 +1452,8 @@ export function renderPortalsPage() {
           </div>
         </div>
       </div>
+
+      ${renderPortalDeepDiveHtml('portal-10')}
     `;
 
     stage.querySelectorAll('[data-forge-mode]').forEach((btn) => {

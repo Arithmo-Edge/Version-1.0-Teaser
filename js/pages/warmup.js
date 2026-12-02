@@ -1,7 +1,7 @@
 /**
  * Page 3: BdMO Warm-Up Championship (JS-Driven)
- * De-cluttered max-w-6xl layout, max 2-column grids, spacious p-6 sm:p-8 cards,
- * interactive Dual-Mode & Hybrid Proof sandbox, and 5-Layer Anti-Cheat Contract.
+ * Enriched with Division Syllabus & Problem Style Guides inside the 4 contest cards,
+ * concrete 6-contest numerical Championship ELO progression, and Pre-Contest Checklist & Contract Box.
  */
 
 import { store } from '../store.js';
@@ -22,6 +22,8 @@ const WARMUP_CONTESTS = [
     accent: 'cyan',
     detail:
       'Pure integer-answer speed & arithmetic precision round. Instant automated grading with zero manual paper wait.',
+    syllabus: 'Parity, integer division tricks, perimeter & area counting, magic grids, pigeonhole basics.',
+    rubric: '10 pts per problem (80 max) · Up to 3 attempts/problem · Unsolved Time Penalty tie-break.',
   },
   {
     id: 'bdmo-junior',
@@ -36,6 +38,8 @@ const WARMUP_CONTESTS = [
     accent: 'violet',
     detail:
       'Strategic risk-reward format. Solve directly for 10 points or permanently lock numeric entry to reveal 4 shuffled MCQ options for 5 points.',
+    syllabus: 'Modular arithmetic, linear Diophantine equations, triangle angle chasing, basic bijections.',
+    rubric: '10 pts direct numeric or 5 pts unlocked MCQ · Permanent mode lock upon MCQ reveal.',
   },
   {
     id: 'bdmo-secondary',
@@ -50,6 +54,8 @@ const WARMUP_CONTESTS = [
     accent: 'amber',
     detail:
       'Multi-checkpoint computational anchors paired with handwritten proof sheets bearing your @handle watermark and 2-minute post-round upload grace.',
+    syllabus: 'Fermat/Euler congruences, Vieta jumping intro, cyclic quadrilaterals, recurrences & invariants.',
+    rubric: '2× Checkpoints (5 pts numeric / 3 pts MCQ) + Graded Written Proof + 120s Upload Grace.',
   },
   {
     id: 'bdmo-hs',
@@ -64,7 +70,18 @@ const WARMUP_CONTESTS = [
     accent: 'cyan',
     detail:
       'National-caliber proof & checkpoint marathon with Community Hacking, 2-Tier Appeals, and Championship ELO seeding after All Papers Passed.',
+    syllabus: 'Lifting the Exponent (LTE), functional equations, radical axis & inversion, generating functions.',
+    rubric: 'Multi-stage Hybrid + Peer Hacking window + Mandatory All Papers Passed ELO release.',
   },
+];
+
+const ELO_PROGRESSION_STEPS = [
+  { round: 'Pre-Round', visible: '0', seed: '500', note: 'New handle displays 0 while backend anchors expectation at 500.' },
+  { round: 'Contest #1', visible: '118', seed: '500', note: 'Top-25% finish settles after All Papers Passed (strong gain vs 500 seed).' },
+  { round: 'Contest #2', visible: '245', seed: '500', note: 'Second consecutive clear round accelerates calibration curve.' },
+  { round: 'Contest #3', visible: '362', seed: '500', note: 'System expectation smoothly adapts upward based on opponent strength.' },
+  { round: 'Contest #4', visible: '448', seed: '500', note: 'Provisional dampening reduces as confidence converges.' },
+  { round: 'Contest #6', visible: '564', seed: 'Calibrated', note: 'Full stabilization achieved; displayed rating reflects true division tier.' },
 ];
 
 const JUNIOR_SAMPLE = {
@@ -184,15 +201,15 @@ export function renderWarmupPage() {
         <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
           Four standalone national categories spanning two days on
           <span class="font-mono text-[#00F0FF]">contests.arithmoedge.com</span>.
-          Register directly for your category below and test our dual-mode and hybrid checkpoint scoring engines.
+          Register directly for your category below, review division syllabi, and test our dual-mode and hybrid checkpoint scoring engines.
         </p>
       </section>
 
-      <!-- 1. 4 SEPARATE CONTEST CARDS (2-Column Spacious Grid) -->
+      <!-- 1. 4 SEPARATE CONTEST CARDS (2-Column Spacious Grid + Division Syllabus & Style Guide) -->
       <section class="space-y-8">
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div class="space-y-1.5">
-            <div class="font-mono text-xs font-medium text-[#00F0FF]">01. Direct 1-Click Contest Schedule</div>
+            <div class="font-mono text-xs font-medium text-[#00F0FF]">01. Direct 1-Click Contest Schedule &amp; Syllabi</div>
             <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">2 Days · 4 Standalone Contests</h2>
           </div>
           <div class="font-mono text-xs text-slate-400">
@@ -212,7 +229,7 @@ export function renderWarmupPage() {
 
             return `
               <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
-                <div class="space-y-3">
+                <div class="space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                     <span class="${accentText} font-semibold">${c.code} · ${c.date}</span>
                     <span class="text-slate-400">${c.time}</span>
@@ -225,7 +242,19 @@ export function renderWarmupPage() {
                     <span aria-hidden="true">·</span>
                     <span>${c.problems}</span>
                   </div>
-                  <p class="text-sm leading-relaxed text-slate-400">${c.detail}</p>
+                  <p class="text-sm leading-relaxed text-slate-300">${c.detail}</p>
+
+                  <!-- Division Syllabus & Marking Guide -->
+                  <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-4 space-y-2.5 text-xs">
+                    <div>
+                      <span class="font-mono font-semibold ${accentText}">Syllabus Focus:</span>
+                      <span class="text-slate-300 ml-1">${c.syllabus}</span>
+                    </div>
+                    <div class="border-t border-white/10 pt-2">
+                      <span class="font-mono font-semibold text-slate-200">Marking Rubric:</span>
+                      <span class="text-slate-400 ml-1">${c.rubric}</span>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="space-y-4 border-t border-white/10 pt-5">
@@ -319,6 +348,33 @@ export function renderWarmupPage() {
           </div>
         </div>
 
+        <!-- Concrete 6-Contest Numerical Progression Walkthrough -->
+        <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+            <div>
+              <div class="font-mono text-xs text-[#8B5CF6]">Numerical Walkthrough · 500 Expectation Calibration</div>
+              <h3 class="font-display text-xl font-bold text-white">How Championship ELO Scales Across Contests #1–#6</h3>
+            </div>
+            <span class="font-mono text-xs text-slate-400">Sample Top-25% Trajectory</span>
+          </div>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
+            ${ELO_PROGRESSION_STEPS.map(
+              (step) => `
+              <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 flex items-start justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="font-mono text-xs font-bold text-[#00F0FF]">${step.round} · Backend Seed: ${step.seed}</div>
+                  <p class="text-xs leading-relaxed text-slate-400">${step.note}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-mono text-[10px] text-slate-500">Public ELO</div>
+                  <div class="font-mono text-2xl font-bold text-white tabular-nums">${step.visible}</div>
+                </div>
+              </div>
+            `
+            ).join('')}
+          </div>
+        </div>
+
         <!-- 5-Layer Anti-Cheat Contract (Max 2-Column Content Grid) -->
         <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
@@ -335,6 +391,54 @@ export function renderWarmupPage() {
               </div>
             `
             ).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. COMPETITOR PRE-CONTEST CHECKLIST & INTEGRITY CONTRACT -->
+      <section class="space-y-8">
+        <div class="space-y-1.5">
+          <div class="font-mono text-xs font-medium text-[#F59E0B]">04. Matchday Readiness &amp; Verified Credentials</div>
+          <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Competitor Pre-Contest Checklist &amp; Contract</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="font-mono text-xs font-semibold text-[#00F0FF]">Pre-Round Preparation Checklist</div>
+            <h3 class="font-display text-xl font-bold text-white">Before the Arena Clock Starts</h3>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-[#00F0FF] font-bold">1.</span>
+                <span>Verify your <span class="font-mono text-white">@handle</span> on <span class="font-mono text-[#00F0FF]">arithmoedge.com</span> between Dec 16–20 so your school and division are locked.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-[#00F0FF] font-bold">2.</span>
+                <span>Prepare blank A4 sheets for Secondary/HS divisions with your <span class="font-mono text-white">@handle</span> written clearly in dark ink at the top corner.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-[#00F0FF] font-bold">3.</span>
+                <span>Test mobile camera lighting in advance—client-side compression optimizes proof photos automatically during the 120s Upload Grace.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Tab-Switch Rules &amp; Verified Certificates</div>
+            <h3 class="font-display text-xl font-bold text-white">Fair-Play Enforcement &amp; Recognition</h3>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-[#8B5CF6] font-bold">•</span>
+                <span><strong class="text-white">3-Strike Focus Policy:</strong> Leaving the arena tab or attempting clipboard pastes records telemetry strikes; 3+ strikes flag submissions for mandatory audit.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-[#8B5CF6] font-bold">•</span>
+                <span><strong class="text-white">All Papers Passed Gate:</strong> Standings remain provisional until non-competing HQ Arbiters verify uploaded proof sheets.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-[#8B5CF6] font-bold">•</span>
+                <span><strong class="text-white">Verified Certificates:</strong> Top division performers receive digitally signed Arithmo-Edge merit certificates tied to their public <span class="font-mono text-white">@handle</span>.</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>

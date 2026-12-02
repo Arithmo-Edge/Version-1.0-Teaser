@@ -1,7 +1,7 @@
 /**
  * Page 4: Decimal Rollout Roadmap & 14-ELO Matrix (JS-Driven)
- * De-cluttered max-w-6xl layout, max 2-column grids for ELO cards,
- * compact 2->4 column grid strictly for the 14-Portal mini status matrix.
+ * Enriched with Deliverables / Engineering Goals / Ecosystem Impact per milestone
+ * and a dedicated Strict No-Mixed ELO Policy & Calibration explainer.
  */
 
 import { navigateTo } from '../router.js';
@@ -16,11 +16,15 @@ const ROADMAP_MILESTONES = [
     portalsUnlocked: ['Portal #00 Core', 'Portal #06 Contest Arena', 'Portal #07 Public Standings'],
     summary:
       'Launches the 3 essential foundation portals plus the Genesis Early-Bird Cohort (first 50 Founding Singularity + next 100 Founding Pro verified @handle signups).',
-    bullets: [
+    deliverables: [
       'Portal #00 Core: Dual-stage Gmail verification + @handle & password auth, 60s Guest Duel, Profile, Changelog, Issue Report',
-      'Portal #06 Contest Arena: Toph-style 3-column live workspace, 2-min Upload Grace Window, Community Hacking & 2-Tier Appeals',
-      'Portal #07 Public Standings: 100% no-login Championship ELO leaderboard with smart filters',
+      'Portal #06 Contest Arena: Toph-style live workspace, 2-min Upload Grace Window, Community Hacking & 2-Tier Appeals',
+      'Portal #07 Public Standings: 100% no-login Championship ELO leaderboard with Category, Institution, Query & Friends filters',
     ],
+    engineeringGoals:
+      'Deploy federated subdomain SSO, deterministic @handle problem shuffling, and low-latency KaTeX caching ready for national contest concurrency.',
+    ecosystemImpact:
+      'Establishes immutable @handle identities on arithmoedge.com and opens zero-cost competitive Olympiad rounds ahead of BdMO Warm-Up.',
     ctaRoute: 'portals',
     ctaLabel: 'Inspect V1.0 Portals →',
   },
@@ -33,11 +37,15 @@ const ROADMAP_MILESTONES = [
     portalsUnlocked: ['Portal #10 Forge Studio'],
     summary:
       'Unlocks collaborative problemsetting and custom contest creation ahead of the inaugural national championship.',
-    bullets: [
-      'Default 4-Segment & Custom Contest Builders with multi-select hybrid answer toggles',
-      'Per-problem difficulty point calibration, max submission caps, and hacking timer controls',
+    deliverables: [
+      'Default 4-Segment & Custom Contest Builders with multi-select hybrid answer toggles (Integer, Proof Upload, MCQ)',
+      'Per-problem difficulty point calibration, max submission caps (1–5), and 12h peer hacking timer controls',
       '3-Stage Approval Pipeline: Authoring Team → Test & Audit Team → Prime Sovereign Final Ratification',
     ],
+    engineeringGoals:
+      'Enforce cryptographic Conflict-of-Interest (COI) locks across author and auditor inspection logs before any contest payload publishes.',
+    ecosystemImpact:
+      'Allows HQ teams and scoped guest setters to ship leak-free human-authored rounds in a repeatable, auditable studio.',
     ctaRoute: 'portals',
     ctaLabel: 'Preview Forge Studio (#10) →',
   },
@@ -50,11 +58,15 @@ const ROADMAP_MILESTONES = [
     portalsUnlocked: ['BdMO Warm-Up Championship (4 Standalone Contests)'],
     summary:
       'Executes 4 human-authored BdMO Warm-Up Championship rounds across Primary, Junior, Secondary, and Higher Secondary divisions.',
-    bullets: [
+    deliverables: [
       'Dec 21: Primary (60m auto-graded numeric) & Junior (75m Dual-Mode 10 pts numeric vs 5 pts MCQ)',
       'Dec 22: Secondary (100m) & Higher Secondary (120m) Hybrid Checkpoints + Handwritten Proof Upload + 2-Min Grace',
       'Live Championship ELO settlement calibrated via 500 backend expectation seed after All Papers Passed',
     ],
+    engineeringGoals:
+      'Validate client-side proof photo compression, 120s chess-style grace synchronization, and 2-tier appeal state machines under peak traffic.',
+    ecosystemImpact:
+      'Seeds the first verified Championship ELO cohort and awards cryptographically signed national division certificates.',
     ctaRoute: 'bdmo',
     ctaLabel: 'Open BdMO Warm-Up Schedule →',
   },
@@ -67,11 +79,15 @@ const ROADMAP_MILESTONES = [
     portalsUnlocked: ['Subsites #01–#05 (NT, ALG, GEO, COMB, MIX)'],
     summary:
       'Opens the five dedicated domain arenas, live 1v1 ranked duels, calibrated shadow bots, and the weekly championship rhythm.',
-    bullets: [
+    deliverables: [
       'Subsites #01–#05: Number Theory, Algebra, Geometry, Combinatorics, and Mixed Olympiad arenas',
       '1v1 Ranked Duels paired with 12 Calibrated Shadow Bots across Velocity & Deductive Proof ladders',
       '7-Day Codeforces-style 4-Segment Daily & Sunday Mega Contests feeding Overall All-Rounder ELO',
     ],
+    engineeringGoals:
+      'Isolate 10 domain ELO pipelines (5 General Velocity at 200 start + 5 Expert Proof at 0 start) into separate rating ledgers.',
+    ecosystemImpact:
+      'Transforms daily Olympiad practice into structured rated progression toward Top 128 World Cup qualification.',
     ctaRoute: null,
     ctaLabel: null,
   },
@@ -84,29 +100,33 @@ const ROADMAP_MILESTONES = [
     portalsUnlocked: ['Subsites #08, #09, #11, #12, #13'],
     summary:
       'Completes the full 14-portal, 14-ELO competitive mathematics architecture across AI proof verification, school leagues, socials, HQ governance, and archives.',
-    bullets: [
-      'Subsite #08: 42-Engine Hybrid AI ProofGrader & SymPy Symbolic Verification Sandbox',
-      'Subsite #09: Academy & School League Arena for institutional championships',
+    deliverables: [
+      'Subsite #08: 42-Engine Hybrid AI ProofGrader & SymPy Symbolic Verification Sandbox (Paid Tier & Deferred Cohort Timer Activation)',
+      'Subsite #09: Academy & School League Arena for institutional team championships',
       'Subsite #11: Socials, Blogs & Guidebooks powered by Contribution ELO',
       'Subsite #12: HQ Governance Portal (HQ ELO) & Subsite #13: Arithmo Problem Database & Virtual Gym',
     ],
+    engineeringGoals:
+      'Unify symbolic SymPy verification with 42-engine rubric auditing while preserving human Prime Sovereign oversight on official rounds.',
+    ecosystemImpact:
+      'Completes the self-sustaining competitive math economy—and officially triggers the 3-month free timer for V1.0 Founding Pioneers.',
     ctaRoute: 'governance',
     ctaLabel: 'View Governance Charter →',
   },
 ];
 
 const ELO_TRACKS = [
-  { id: 'gen-nt', group: 'general', name: 'Number Theory · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy', accent: 'cyan' },
-  { id: 'gen-alg', group: 'general', name: 'Algebra · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy', accent: 'cyan' },
-  { id: 'gen-geo', group: 'general', name: 'Geometry · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy', accent: 'cyan' },
-  { id: 'gen-comb', group: 'general', name: 'Combinatorics · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy', accent: 'cyan' },
-  { id: 'gen-mix', group: 'general', name: 'Mixed Olympiad · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy', accent: 'cyan' },
-  { id: 'exp-nt', group: 'expert', name: 'Number Theory · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit', accent: 'violet' },
-  { id: 'exp-alg', group: 'expert', name: 'Algebra · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit', accent: 'violet' },
-  { id: 'exp-geo', group: 'expert', name: 'Geometry · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit', accent: 'violet' },
-  { id: 'exp-comb', group: 'expert', name: 'Combinatorics · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit', accent: 'violet' },
-  { id: 'exp-mix', group: 'expert', name: 'Mixed Olympiad · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit', accent: 'violet' },
-  { id: 'comp-allrounder', group: 'special', name: 'Overall All-Rounder ELO', track: 'Composite World Cup Seed', start: 100, formula: '(200 + 0) / 2 average across 5 arenas for Top 128 World Cup seeding', accent: 'cyan' },
+  { id: 'gen-nt', group: 'general', name: 'Number Theory · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy (Isolated from Proof rating)', accent: 'cyan' },
+  { id: 'gen-alg', group: 'general', name: 'Algebra · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy (Isolated from Proof rating)', accent: 'cyan' },
+  { id: 'gen-geo', group: 'general', name: 'Geometry · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy (Isolated from Proof rating)', accent: 'cyan' },
+  { id: 'gen-comb', group: 'general', name: 'Combinatorics · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy (Isolated from Proof rating)', accent: 'cyan' },
+  { id: 'gen-mix', group: 'general', name: 'Mixed Olympiad · General', track: 'Velocity Track', start: 200, formula: 'Speed & Exact Answer Accuracy (Isolated from Proof rating)', accent: 'cyan' },
+  { id: 'exp-nt', group: 'expert', name: 'Number Theory · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit (No speed inflation)', accent: 'violet' },
+  { id: 'exp-alg', group: 'expert', name: 'Algebra · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit (No speed inflation)', accent: 'violet' },
+  { id: 'exp-geo', group: 'expert', name: 'Geometry · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit (No speed inflation)', accent: 'violet' },
+  { id: 'exp-comb', group: 'expert', name: 'Combinatorics · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit (No speed inflation)', accent: 'violet' },
+  { id: 'exp-mix', group: 'expert', name: 'Mixed Olympiad · Expert', track: 'Deductive Proof Track', start: 0, formula: 'Full Written Proof & Rigor Audit (No speed inflation)', accent: 'violet' },
+  { id: 'comp-allrounder', group: 'special', name: 'Overall All-Rounder ELO', track: 'Composite World Cup Seed', start: 100, formula: '(200 + 0) / 2 composite average across all 5 arenas for Top 128 World Cup seeding', accent: 'cyan' },
   { id: 'comp-championship', group: 'special', name: 'Championship ELO (14th)', track: 'Custom & Seasonal Rounds', start: 0, formula: 'Displays 0 at start · 500 backend expectation seed over first 5–6 contests', accent: 'amber' },
   { id: 'comp-contribution', group: 'special', name: 'Contribution ELO', track: 'Socials Portal #11', start: 0, formula: 'Blogs, guidebooks, invited problemsetting & verified community hacks', accent: 'violet' },
   { id: 'comp-hq', group: 'special', name: 'HQ ELO', track: '5-Tier Governance Ladder', start: 100, formula: 'Starts at 100 upon induction into Core Sentinel judging & governance tier', accent: 'amber' },
@@ -237,23 +257,41 @@ export function renderRoadmapPage() {
                   ${
                     expanded
                       ? `
-                    <div class="ae-fade-up border-t border-white/10 px-6 pb-8 pt-5 sm:px-8 space-y-4">
+                    <div class="ae-fade-up border-t border-white/10 px-6 pb-8 pt-6 sm:px-8 space-y-6">
                       <p class="text-sm leading-relaxed text-slate-300">${m.summary}</p>
-                      <ul class="space-y-2.5 text-xs leading-relaxed text-slate-300">
-                        ${m.bullets
-                          .map(
-                            (b) => `
-                          <li class="flex items-start gap-2.5">
-                            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${dotColor}"></span>
-                            <span>${b}</span>
-                          </li>
-                        `
-                          )
-                          .join('')}
-                      </ul>
+
+                      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+                        <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-3">
+                          <div class="font-mono text-xs font-semibold ${accentText}">Production Deliverables</div>
+                          <ul class="space-y-2.5 text-xs leading-relaxed text-slate-300">
+                            ${m.deliverables
+                              .map(
+                                (b) => `
+                              <li class="flex items-start gap-2.5">
+                                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${dotColor}"></span>
+                                <span>${b}</span>
+                              </li>
+                            `
+                              )
+                              .join('')}
+                          </ul>
+                        </div>
+
+                        <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-4">
+                          <div class="space-y-1.5">
+                            <div class="font-mono text-xs font-semibold text-white">Engineering Goals</div>
+                            <p class="text-xs leading-relaxed text-slate-400">${m.engineeringGoals}</p>
+                          </div>
+                          <div class="border-t border-white/10 pt-3 space-y-1.5">
+                            <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Ecosystem Impact</div>
+                            <p class="text-xs leading-relaxed text-slate-300">${m.ecosystemImpact}</p>
+                          </div>
+                        </div>
+                      </div>
+
                       ${
                         m.ctaRoute
-                          ? `<div class="pt-2">
+                          ? `<div>
                               <button
                                 type="button"
                                 data-milestone-route="${m.ctaRoute}"
@@ -275,7 +313,7 @@ export function renderRoadmapPage() {
         </div>
       </section>
 
-      <!-- 2. INTERACTIVE 14-ELO ARCHITECTURE EXPLORER (Max 2-Column Content Grid) -->
+      <!-- 2. INTERACTIVE 14-ELO ARCHITECTURE EXPLORER + NO-MIXED POLICY -->
       <section class="space-y-8">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div class="space-y-1.5">
@@ -308,6 +346,32 @@ export function renderRoadmapPage() {
             `
               )
               .join('')}
+          </div>
+        </div>
+
+        <!-- Dedicated Strict No-Mixed ELO Policy & Rating Calibration Panel (2 Columns) -->
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-3">
+            <div class="font-mono text-xs font-semibold text-[#00F0FF]">Strict No-Mixed ELO Policy</div>
+            <h3 class="font-display text-xl font-bold text-white">Why Speed &amp; Proof Never Share One Ledger</h3>
+            <p class="text-sm leading-relaxed text-slate-300">
+              In traditional math platforms, fast MCQ/integer drills artificially boost the same ranking used for Olympiad proof writers.
+              Arithmo-Edge splits every core subject (<span class="font-mono text-white">NT, ALG, GEO, COMB, MIX</span>) into
+              two zero-crossover tracks: <span class="font-mono text-[#00F0FF]">General (200)</span> for rapid answer accuracy and
+              <span class="font-mono text-[#8B5CF6]">Expert (0)</span> for full multi-step deductive rigor.
+            </p>
+          </div>
+
+          <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-3">
+            <div class="font-mono text-xs font-semibold text-[#F59E0B]">Starting Seeds &amp; Composite Integrity</div>
+            <h3 class="font-display text-xl font-bold text-white">Calibration Across 14 Distinct Tracks</h3>
+            <p class="text-sm leading-relaxed text-slate-300">
+              Composite <span class="font-mono text-white">Overall All-Rounder (100)</span> computes the exact
+              <span class="font-mono text-[#00F0FF]">(200 + 0) / 2</span> baseline across all 5 arenas to seed the Top 128 World Cup.
+              Meanwhile, <span class="font-mono text-[#F59E0B]">Championship ELO (0)</span> calibrates against a hidden 500 seed,
+              <span class="font-mono text-[#8B5CF6]">Contribution ELO (0)</span> tracks community impact, and
+              <span class="font-mono text-[#00F0FF]">HQ ELO (100)</span> governs staff merit.
+            </p>
           </div>
         </div>
 

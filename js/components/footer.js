@@ -29,7 +29,7 @@ export function createFooter() {
           <p class="text-sm leading-relaxed text-slate-300">
             Verify your <span class="font-mono text-white">@handle</span> at launch to secure
             <span class="font-mono text-[#00F0FF]">50 Founding Singularity</span> or
-            <span class="font-mono text-[#8B5CF6]">100 Founding Pro</span> early-bird cohorts (3 months free).
+            <span class="font-mono text-[#8B5CF6]">100 Founding Pro</span> early-bird cohorts (3 months free starts Feb 2027).
           </p>
         </div>
         <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">

@@ -1,7 +1,7 @@
 /**
  * Page 5: Founders, 5-Tier Governance & Integrity Shield (JS-Driven)
- * De-cluttered max-w-6xl layout, max 2-column content grids, spacious p-6 sm:p-8 cards,
- * high-craft glassmorphism, shimmer buttons, and responsive tabs.
+ * Enriched with Founder Vision Statements, expanded 5-Tier promotion paths & 3-Gate Induction rules,
+ * and a concrete Fair-Play & Conflict-of-Interest Case Study Box.
  */
 
 import { navigateTo } from '../router.js';
@@ -15,6 +15,8 @@ const FOUNDERS = [
     tier: 'Tier 5 · Prime Sovereign',
     accent: 'cyan',
     bio: 'Architect of the 14-Portal Federated Micro-Frontend Ecosystem, Arithmo-Core-SDK, QPRT-4 Integrity Stack, and Dynamic ELO Engines.',
+    vision:
+      '“Competitive mathematics deserves the same real-time engineering discipline as elite competitive programming—zero login barriers to watch, cryptographic fairness inside the arena, and isolated ELO ledgers that never lie.”',
     domains: ['14-Portal Federated Architecture', 'Arithmo-Core-SDK', 'QPRT-4 Integrity Stack', 'Dynamic ELO Engines'],
   },
   {
@@ -24,6 +26,8 @@ const FOUNDERS = [
     tier: 'Tier 5 · Prime Sovereign',
     accent: 'violet',
     bio: 'Architect of the Olympiad Curriculum, Problem Calibration Standards, Dual-Mode & Hybrid Proof Rubrics, and Academic Rigor.',
+    vision:
+      '“Great Olympiad problems reward insight, not guesswork. Dual-Mode scoring, multi-checkpoint hybrids, and transparent peer hacking train students to write airtight proofs under real championship pressure.”',
     domains: ['Olympiad Curriculum', 'Problem Calibration Standards', 'Dual-Mode & Hybrid Rubrics', 'Academic Rigor'],
   },
 ];
@@ -33,60 +37,65 @@ const HQ_TIERS = [
     tier: 1,
     name: 'Core Sentinel',
     elo: '100+ HQ ELO',
+    promotion: 'Unlocked via 3-Gate Induction (+200 Contribution ELO + 6 Clean Rated Matches + QPRT-4 Audit)',
     accent: 'cyan',
     summary: 'Direct Forge Studio access to draft problems, test-solve, and review proof submissions.',
     permissions: [
-      'Draft candidate problems in Forge Studio (#10)',
-      'Participate in Test & Audit verification passes',
-      'Review flagged proof submissions across non-competing rounds',
+      'Draft candidate problems inside Forge Studio (#10) across any of the 5 core math domains',
+      'Participate in blind Test & Audit verification passes prior to live contest lock',
+      'Review and grade flagged proof submissions exclusively in non-competing rounds',
     ],
   },
   {
     tier: 2,
     name: 'Problem Architect',
     elo: '300+ HQ ELO',
+    promotion: 'Earned via 5+ ratified Forge problems and consistent Test & Audit accuracy',
     accent: 'cyan',
-    summary: 'Leads problem curation, difficulty calibration, and editorial authoring.',
+    summary: 'Leads problem curation, difficulty calibration, and official editorial authoring.',
     permissions: [
-      'Calibrate per-problem difficulty points and tie-break weights',
-      'Author official post-contest KaTeX proof editorials',
-      'Audit Dual-Mode MCQ distractors for mathematical validity',
+      'Calibrate per-problem difficulty points and tie-break time weights in Custom Builder',
+      'Author official post-contest KaTeX proof editorials and checkpoint solutions',
+      'Audit Dual-Mode MCQ distractors to eliminate edge-case ambiguity or brute-force leaks',
     ],
   },
   {
     tier: 3,
     name: 'Round Coordinator',
     elo: '500+ HQ ELO',
+    promotion: 'Earned via error-free editorial curation and zero COI audit violations',
     accent: 'violet',
     summary: 'Coordinates contest schedules, live clarifications, and round telemetry.',
     permissions: [
-      'Publish live arena clarifications and time-window notices',
-      'Oversee 2-Minute Upload Grace queues and scoreboard freezes',
-      'Coordinate 4-Segment Official Calendar rounds and seasonal championships',
+      'Publish live arena clarifications and synchronized GMT+0600 schedule notices',
+      'Oversee 2-Minute Upload Grace queues, submission caps, and scoreboard freeze timing',
+      'Coordinate 4-Segment Official Calendar rounds and seasonal national championships',
     ],
   },
   {
     tier: 4,
     name: 'Chief Arbiter',
     elo: '750+ HQ ELO',
+    promotion: 'Appointed from senior coordinators with proven dispute-resolution judgment',
     accent: 'amber',
     summary: 'Holds scoped invitation privileges to invite external guest setters and resolves escalated judging appeals.',
     permissions: [
       'Issue scoped guest-setter invites (isolated strictly to that contest; setters earn Contribution ELO)',
-      'Adjudicate Tier-2 Re-Appeal (Escalation) disputes on contested hacks',
-      'Verify All Papers Passed gates prior to Championship ELO settlement',
+      'Adjudicate Tier-1 Appeals and coordinate Tier-2 Re-Appeal escalations on contested hacks',
+      'Verify All Papers Passed gates before Portal #07 Standings settle Championship ELO',
     ],
   },
   {
     tier: 5,
     name: 'Prime Sovereign',
     elo: '1000+ HQ ELO',
+    promotion: 'Co-Founders & top sovereign council governing ecosystem architecture & final ratification',
     accent: 'amber',
-    summary: 'Co-Founders & top sovereign council holding final ratification authority before any contest goes live.',
+    summary: 'Holds cryptographic Stage 3 ratification authority before any official round deploys to Portal #06.',
     permissions: [
-      'Execute Stage 3 Final Ratification in Forge Studio (#10)',
-      'Enforce ecosystem-wide QPRT-4 security & COI locks',
-      'Ratify decimal version releases (V1.0 → V3.0) and HQ inductions',
+      'Execute Stage 3 Final Ratification in Forge Studio (#10) to publish live rounds',
+      'Deliver binding verdicts on Tier-2 Re-Appeal disputes and QPRT-4 security locks',
+      'Ratify decimal version releases (V1.0 → V3.0) and formal HQ inductions',
     ],
   },
 ];
@@ -179,7 +188,7 @@ export function renderGovernancePage() {
         </p>
       </section>
 
-      <!-- 1. CO-FOUNDERS & ARCHITECTURAL LEADERSHIP CARDS (2 Columns) -->
+      <!-- 1. CO-FOUNDERS & ARCHITECTURAL LEADERSHIP CARDS (2 Columns + Vision Statements) -->
       <section class="space-y-8">
         <div class="space-y-1.5">
           <div class="font-mono text-xs font-medium text-[#00F0FF]">01. Ecosystem Leadership</div>
@@ -189,9 +198,10 @@ export function renderGovernancePage() {
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           ${FOUNDERS.map((f) => {
             const accentText = f.accent === 'violet' ? 'text-[#8B5CF6]' : 'text-[#00F0FF]';
+            const borderAccent = f.accent === 'violet' ? 'border-[#8B5CF6]/40' : 'border-[#00F0FF]/40';
             return `
               <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
-                <div class="space-y-3">
+                <div class="space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                     <span class="${accentText} font-semibold">${f.handle}</span>
                     <span class="text-[#F59E0B] font-semibold">${f.tier}</span>
@@ -200,7 +210,12 @@ export function renderGovernancePage() {
                     <h3 class="font-display text-2xl font-bold text-white">${f.name}</h3>
                     <div class="mt-0.5 text-sm font-medium text-slate-300">${f.role}</div>
                   </div>
-                  <p class="text-sm leading-relaxed text-slate-400">${f.bio}</p>
+                  <p class="text-sm leading-relaxed text-slate-300">${f.bio}</p>
+
+                  <!-- Founder Vision Statement -->
+                  <blockquote class="rounded-xl border-l-2 ${borderAccent} bg-[#03050C]/80 px-4 py-3 text-xs leading-relaxed text-slate-300 italic">
+                    ${f.vision}
+                  </blockquote>
                 </div>
 
                 <div class="grid grid-cols-1 gap-2.5 border-t border-white/10 pt-5 sm:grid-cols-2 font-mono text-xs text-slate-300">
@@ -225,10 +240,11 @@ export function renderGovernancePage() {
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div class="space-y-1.5">
             <div class="font-mono text-xs font-medium text-[#8B5CF6]">02. Meritocratic Headquarters Progression</div>
-            <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">5-Tier HQ Merit Ladder Explorer</h2>
+            <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">5-Tier HQ Merit Ladder &amp; 3-Gate Induction</h2>
             <p class="max-w-2xl text-xs leading-relaxed text-slate-400">
-              3-Gate Induction: Contributors qualify at <span class="font-mono text-[#00F0FF]">+200 Contribution ELO</span>
-              and <span class="font-mono text-white">6 clean matches</span>, entering Tier 1 at
+              HQ membership cannot be bought or requested manually. Contributors qualify strictly through the
+              <strong class="text-white">3-Gate Induction</strong>: <span class="font-mono text-[#00F0FF]">+200 Contribution ELO</span>,
+              <span class="font-mono text-white">6 clean rated matches</span>, and a clean QPRT-4 audit — entering Tier 1 at
               <span class="font-mono text-[#F59E0B]">100 HQ ELO</span>.
             </p>
           </div>
@@ -276,6 +292,9 @@ export function renderGovernancePage() {
               </div>
               <h3 class="font-display text-2xl font-bold text-white">${selectedTier.name}</h3>
               <p class="text-sm leading-relaxed text-slate-300">${selectedTier.summary}</p>
+              <div class="rounded-xl border border-white/10 bg-[#03050C]/80 px-4 py-3 font-mono text-xs text-slate-300">
+                <span class="text-[#8B5CF6] font-semibold">Promotion Path:</span> ${selectedTier.promotion}
+              </div>
             </div>
 
             <div class="space-y-3 border-t border-white/10 pt-5">
@@ -297,7 +316,7 @@ export function renderGovernancePage() {
         </div>
       </section>
 
-      <!-- 3. 3-STAGE PROBLEM APPROVAL PIPELINE & COI SHIELD (2 Columns) -->
+      <!-- 3. 3-STAGE PROBLEM APPROVAL PIPELINE, COI SHIELD & CASE STUDY -->
       <section class="space-y-8">
         <div class="space-y-1.5">
           <div class="font-mono text-xs font-medium text-[#F59E0B]">03. Zero-Leak Forge (#10) Workflow</div>
@@ -379,6 +398,32 @@ export function renderGovernancePage() {
                     : 'BLOCKED: Conflict-of-Interest Lock Triggered — Draft/Audit Access Detected.'
                 }
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fair-Play & Conflict-of-Interest Case Study Box -->
+        <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="space-y-1.5 border-b border-white/10 pb-4">
+            <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Fair-Play &amp; Conflict-of-Interest Case Study</div>
+            <h3 class="font-display text-xl font-bold text-white">How HQ Members Compete Without Compromising Round Integrity</h3>
+          </div>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+            <div class="rounded-xl border border-cyan-400/30 bg-[#03050C]/80 p-5 space-y-2">
+              <div class="font-mono text-xs font-bold text-[#00F0FF]">Scenario A · Uninvolved HQ Member Competes</div>
+              <p class="text-sm leading-relaxed text-slate-300">
+                Suppose a Tier 2 Problem Architect (<span class="font-mono text-white">@alice_nt</span>) authored problems for Contest #14,
+                but never opened Forge Studio logs for Contest #15. On Dec 21, she enters Contest #15 as a normal rated competitor—receiving
+                shuffled problems and hidden codes just like every other solver.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#F59E0B]/30 bg-[#03050C]/80 p-5 space-y-2">
+              <div class="font-mono text-xs font-bold text-[#F59E0B]">Scenario B · Cryptographic COI Lock + Post-Round Audit</div>
+              <p class="text-sm leading-relaxed text-slate-300">
+                Because <span class="font-mono text-white">@alice_nt</span> authored Contest #14, Forge (#10) permanently attaches her handle
+                to Contest #14’s exclusion ledger. Portal #06 blocks her rated registration, while granting her post-contest authority to
+                verify proof papers and adjudicate appeals as an unbiased non-competing judge.
+              </p>
             </div>
           </div>
         </div>
