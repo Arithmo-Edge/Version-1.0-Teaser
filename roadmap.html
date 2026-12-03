@@ -339,41 +339,46 @@
             </ol>
           </nav>
 
-          <!-- Page Header -->
-          <section class="space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="space-y-2">
-                <div class="font-mono text-xs font-medium text-[#00F0FF]">
-                  Dec 16, 2026 → Feb 6, 2027 · 14-Portal Mega-Ecosystem Evolution
+          <!-- Page Header with 3D Ambient Geometry Canvas -->
+          <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#03050C]/35 p-6 sm:p-8 lg:p-10">
+            <canvas id="hero-3d-canvas" data-hero-3d="subpage" aria-hidden="true"></canvas>
+            <div class="ae-spotlight-orb-cyan -top-24 -right-24 h-80 w-80 opacity-65" aria-hidden="true"></div>
+            <div class="ae-spotlight-orb-violet -bottom-24 -left-24 h-80 w-80 opacity-60" aria-hidden="true"></div>
+            <div class="relative z-10 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="font-mono text-xs font-medium text-[#00F0FF]">
+                    Dec 16, 2026 → Feb 6, 2027 · 14-Portal Mega-Ecosystem Evolution
+                  </div>
+                  <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
+                    Decimal Rollout Roadmap &amp; 14-ELO Matrix
+                  </h1>
                 </div>
-                <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
-                  Decimal Rollout Roadmap &amp; 14-ELO Matrix
-                </h1>
+                <a
+                  href="index.html"
+                  class="ae-btn-secondary inline-flex min-h-[44px] items-center self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 whitespace-nowrap"
+                >
+                  ← Back to Home
+                </a>
               </div>
-              <a
-                href="index.html"
-                class="ae-btn-secondary inline-flex min-h-[44px] items-center self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 whitespace-nowrap"
-              >
-                ← Back to Home
-              </a>
-            </div>
 
-            <!-- Decimal Versioning Policy Callout -->
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 flex flex-col gap-5 lg:flex-row lg:items-center justify-between">
-              <div class="space-y-2 max-w-3xl">
-                <div class="font-mono text-xs font-semibold text-[#F59E0B]">
-                  Decimal Versioning Policy
+              <!-- Decimal Versioning Policy Callout -->
+              <div class="ae-glass ae-spotlight-card ae-tilt-card ae-tilt-amber rounded-2xl p-6 sm:p-8 flex flex-col gap-5 lg:flex-row lg:items-center justify-between border-[#F59E0B]/25">
+                <div class="space-y-2 max-w-3xl">
+                  <div class="font-mono text-xs font-semibold text-[#F59E0B]">
+                    Decimal Versioning Policy
+                  </div>
+                  <p class="text-sm leading-relaxed text-slate-200 sm:text-base">
+                    Daily bug fixes, KaTeX refinements, and security patches are logged continuously inside
+                    <span class="font-mono text-[#00F0FF]">Portal #00 Changelog</span>. Decimal version numbers
+                    (<span class="font-mono text-white">V1.0 → V1.1 → V1.2 → V2.0 → V3.0</span>) increment exclusively upon
+                    major architectural portal unlocks.
+                  </p>
                 </div>
-                <p class="text-sm leading-relaxed text-slate-200 sm:text-base">
-                  Daily bug fixes, KaTeX refinements, and security patches are logged continuously inside
-                  <span class="font-mono text-[#00F0FF]">Portal #00 Changelog</span>. Decimal version numbers
-                  (<span class="font-mono text-white">V1.0 → V1.1 → V1.2 → V2.0 → V3.0</span>) increment exclusively upon
-                  major architectural portal unlocks.
-                </p>
-              </div>
-              <div class="rounded-xl border border-white/10 bg-[#03050C]/85 px-5 py-4 font-mono text-xs space-y-1.5 shrink-0">
-                <div class="text-slate-400">Genesis Launch: <span class="text-[#00F0FF] font-semibold">Dec 16, 2026</span></div>
-                <div class="text-slate-400">Full 14-Portal Target: <span class="text-[#8B5CF6] font-semibold">Feb 6, 2027</span></div>
+                <div class="rounded-xl border border-white/10 bg-[#03050C]/85 px-5 py-4 font-mono text-xs space-y-1.5 shrink-0">
+                  <div class="text-slate-400">Genesis Launch: <span class="text-[#00F0FF] font-semibold">Dec 16, 2026</span></div>
+                  <div class="text-slate-400">Full 14-Portal Target: <span class="text-[#8B5CF6] font-semibold">Feb 6, 2027</span></div>
+                </div>
               </div>
             </div>
           </section>
@@ -381,7 +386,8 @@
           <!-- =============================================================== -->
           <!-- SECTION 01: INTERACTIVE DECIMAL ROLLOUT TIMELINE                -->
           <!-- =============================================================== -->
-          <section class="space-y-8">
+          <section data-reveal class="relative space-y-8">
+            <div class="ae-spotlight-orb-cyan top-24 left-1/3 h-80 w-80 opacity-40" aria-hidden="true"></div>
             <div class="space-y-2">
               <div class="font-mono text-xs font-medium text-[#00F0FF]">
                 Section 01 · Interactive Decimal Rollout Timeline
@@ -396,7 +402,7 @@
 
             <div class="space-y-4">
               <!-- Milestone 1: V1.0 (Expanded by Default) -->
-              <article data-milestone-card class="ae-glass rounded-2xl border transition-all duration-200 border-cyan-400/55 bg-slate-900/80">
+              <article data-milestone-card class="ae-glass ae-spotlight-card rounded-2xl border transition-all duration-200 border-cyan-400/55 bg-slate-900/80">
                 <button
                   type="button"
                   data-milestone-toggle="v1-0"
@@ -405,7 +411,7 @@
                 >
                   <div class="space-y-1.5">
                     <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                      <span class="rounded-lg border border-cyan-400/40 bg-cyan-400/12 px-2.5 py-1 font-bold text-[#00F0FF]">V1.0</span>
+                      <span class="ae-bento-badge rounded-lg border border-cyan-400/40 bg-cyan-400/12 px-2.5 py-1 font-bold text-[#00F0FF]">V1.0</span>
                       <span class="text-slate-300 font-semibold">December 16, 2026</span>
                       <span class="text-slate-500">·</span>
                       <span class="text-slate-400">Portal #00 Core, Portal #06 Contest Portal, Portal #07 Public Standings</span>
@@ -419,8 +425,8 @@
                   <p class="text-sm leading-relaxed text-slate-200">
                     Launches strictly the 3 foundation portals on arithmoedge.com (100% free initially) plus the Genesis Early-Bird Cohort: first 50 Founding Singularity (#01–#50) &amp; next 100 Founding Pro (#51–#150) get Dec 16 rank badges, clean @handles, and Closed Beta Access—plus a deferred 3-month free subscription starting Feb 2027.
                   </p>
-                  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                  <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                    <div class="lg:col-span-5 ae-tilt-card rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#00F0FF]">Portal Deliverables</div>
                       <ul class="space-y-2 text-xs leading-relaxed text-slate-300">
                         <li>• Portal #00 Core: Initial Gmail verification to mint @handle, Password &amp; Institution; Changelog, Profile (Championship ELO 0 / All-Rounder 100), Issue Report</li>
@@ -428,13 +434,13 @@
                         <li>• Portal #07 Public Standings: 100% no-login Championship ELO leaderboard (500 expectation seed) with Category, Institution, Query &amp; Friends filters</li>
                       </ul>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                    <div class="lg:col-span-4 ae-tilt-card ae-tilt-violet rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Engineering Goals</div>
                       <p class="text-xs leading-relaxed text-slate-300">
                         Deploy cross-portal @handle + Password SSO, deterministic @handle problem shuffling, and immutable launch handle locking (later free first 7 days &amp; Jan 1–7; $1 otherwise).
                       </p>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                    <div class="lg:col-span-3 ae-tilt-card ae-tilt-amber rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#F59E0B]">Ecosystem Impact</div>
                       <p class="text-xs leading-relaxed text-slate-300">
                         Establishes verified competitor @handles on arithmoedge.com and opens zero-cost infrastructure ahead of Forge Studio (Dec 20) and BdMO Warm-Up (Dec 21–22).
@@ -450,7 +456,7 @@
               </article>
 
               <!-- Milestone 2: V1.1 -->
-              <article data-milestone-card class="ae-glass rounded-2xl border transition-all duration-200 border-white/10">
+              <article data-milestone-card class="ae-glass ae-spotlight-card rounded-2xl border transition-all duration-200 border-white/10">
                 <button
                   type="button"
                   data-milestone-toggle="v1-1"
@@ -459,7 +465,7 @@
                 >
                   <div class="space-y-1.5">
                     <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                      <span class="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-2.5 py-1 font-bold text-[#F59E0B]">V1.1</span>
+                      <span class="ae-bento-badge rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-2.5 py-1 font-bold text-[#F59E0B]">V1.1</span>
                       <span class="text-slate-300 font-semibold">December 20, 2026</span>
                       <span class="text-slate-500">·</span>
                       <span class="text-slate-400">Portal #10 Forge Studio</span>
@@ -473,8 +479,8 @@
                   <p class="text-sm leading-relaxed text-slate-200">
                     Launches strictly Portal #10 Forge Studio ahead of the inaugural national championship.
                   </p>
-                  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                  <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                    <div class="lg:col-span-5 ae-tilt-card rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#00F0FF]">Portal Deliverables</div>
                       <ul class="space-y-2 text-xs leading-relaxed text-slate-300">
                         <li>• Default 4-Segment &amp; Custom Contest Builders with multi-select MCQ / Numeric / Proof toggles (auto-configuring Hybrid rounds)</li>
@@ -482,13 +488,13 @@
                         <li>• 3-Stage Approval Pipeline: Authoring Team → Test &amp; Audit Team → Prime Sovereign Final Ratification</li>
                       </ul>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                    <div class="lg:col-span-4 ae-tilt-card ae-tilt-violet rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Engineering Goals</div>
                       <p class="text-xs leading-relaxed text-slate-300">
                         Enforce strict Conflict-of-Interest locks preventing any @handle who authored, tested, audited, or viewed problems beforehand from competing in that contest.
                       </p>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                    <div class="lg:col-span-3 ae-tilt-card ae-tilt-amber rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#F59E0B]">Ecosystem Impact</div>
                       <p class="text-xs leading-relaxed text-slate-300">
                         Enables HQ teams and scoped external guest setters (earning Contribution ELO) to assemble leak-free human-authored rounds.
@@ -504,7 +510,7 @@
               </article>
 
               <!-- Milestone 3: V1.2 -->
-              <article data-milestone-card class="ae-glass rounded-2xl border transition-all duration-200 border-white/10">
+              <article data-milestone-card class="ae-glass ae-spotlight-card rounded-2xl border transition-all duration-200 border-white/10">
                 <button
                   type="button"
                   data-milestone-toggle="v1-2"
@@ -513,7 +519,7 @@
                 >
                   <div class="space-y-1.5">
                     <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                      <span class="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-2.5 py-1 font-bold text-[#F59E0B]">V1.2</span>
+                      <span class="ae-bento-badge rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-2.5 py-1 font-bold text-[#F59E0B]">V1.2</span>
                       <span class="text-slate-300 font-semibold">December 21–22, 2026</span>
                       <span class="text-slate-500">·</span>
                       <span class="text-slate-400">BdMO Warm-Up Championship (4 Standalone Contests)</span>
@@ -527,8 +533,8 @@
                   <p class="text-sm leading-relaxed text-slate-200">
                     Executes 4 standalone human-authored BdMO Warm-Up Championship rounds across 2 days (no dropdown category selection needed).
                   </p>
-                  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                  <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                    <div class="lg:col-span-5 ae-tilt-card rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#00F0FF]">Portal Deliverables</div>
                       <ul class="space-y-2 text-xs leading-relaxed text-slate-300">
                         <li>• Dec 21: Primary (60m, 8 Qs, Numeric only) &amp; Junior (75m, 8 Qs, Numeric 10 pts vs. Unlock MCQ 5 pts)</li>
@@ -536,13 +542,13 @@
                         <li>• Single-track Championship ELO displays 0 at start, calibrated via 500 backend expectation seed over first 5–6 contests, updating ONLY after All Papers Passed</li>
                       </ul>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                    <div class="lg:col-span-4 ae-tilt-card ae-tilt-violet rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Engineering Goals</div>
                       <p class="text-xs leading-relaxed text-slate-300">
                         Verify handwritten @handle watermark proof uploads, 2-minute chess-style Upload Grace enforcement, and Community Hacking + 2-Tier Appeal/Re-Appeal queues.
                       </p>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                    <div class="lg:col-span-3 ae-tilt-card ae-tilt-amber rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#F59E0B]">Ecosystem Impact</div>
                       <p class="text-xs leading-relaxed text-slate-300">
                         Seeds the inaugural Championship ELO standings on Portal #07 (standings.arithmoedge.com) with hidden problem codes (P4A) unlocked post-round.
@@ -558,7 +564,7 @@
               </article>
 
               <!-- Milestone 4: V2.0 -->
-              <article data-milestone-card class="ae-glass rounded-2xl border transition-all duration-200 border-white/10">
+              <article data-milestone-card class="ae-glass ae-spotlight-card rounded-2xl border transition-all duration-200 border-white/10">
                 <button
                   type="button"
                   data-milestone-toggle="v2-0"
@@ -567,7 +573,7 @@
                 >
                   <div class="space-y-1.5">
                     <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                      <span class="rounded-lg border border-violet-400/40 bg-violet-400/12 px-2.5 py-1 font-bold text-[#8B5CF6]">V2.0</span>
+                      <span class="ae-bento-badge rounded-lg border border-violet-400/40 bg-violet-400/12 px-2.5 py-1 font-bold text-[#8B5CF6]">V2.0</span>
                       <span class="text-slate-300 font-semibold">January 2027</span>
                       <span class="text-slate-500">·</span>
                       <span class="text-slate-400">Subsites #01–#05 (NT, ALG, GEO, COMB, MIX)</span>
@@ -581,8 +587,8 @@
                   <p class="text-sm leading-relaxed text-slate-200">
                     Opens the five dedicated domain arenas, live 1v1 ranked duels, calibrated shadow bots, and the weekly championship rhythm.
                   </p>
-                  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                  <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                    <div class="lg:col-span-5 ae-tilt-card rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#00F0FF]">Portal Deliverables</div>
                       <ul class="space-y-2 text-xs leading-relaxed text-slate-300">
                         <li>• Subsites #01–#05: Number Theory, Algebra, Geometry, Combinatorics, and Mixed Olympiad arenas</li>
@@ -590,13 +596,13 @@
                         <li>• 4-Segment Official Calendar &amp; Sunday Mega Contests feeding Overall All-Rounder ELO (starts at 100)</li>
                       </ul>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                    <div class="lg:col-span-4 ae-tilt-card ae-tilt-violet rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Engineering Goals</div>
                       <p class="text-xs leading-relaxed text-slate-300">
                         Isolate 10 domain ELO pipelines (5 Core General ELOs starting at 200 + 5 Core Expert ELOs starting at 0) into separate zero-crossover ledgers.
                       </p>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                    <div class="lg:col-span-3 ae-tilt-card ae-tilt-amber rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#F59E0B]">Ecosystem Impact</div>
                       <p class="text-xs leading-relaxed text-slate-300">
                         Transforms daily Olympiad practice into structured rated progression toward Top 128 World Cup qualification.
@@ -607,7 +613,7 @@
               </article>
 
               <!-- Milestone 5: V3.0 -->
-              <article data-milestone-card class="ae-glass rounded-2xl border transition-all duration-200 border-white/10">
+              <article data-milestone-card class="ae-glass ae-spotlight-card rounded-2xl border transition-all duration-200 border-white/10">
                 <button
                   type="button"
                   data-milestone-toggle="v3-0"
@@ -616,7 +622,7 @@
                 >
                   <div class="space-y-1.5">
                     <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                      <span class="rounded-lg border border-cyan-400/40 bg-cyan-400/12 px-2.5 py-1 font-bold text-[#00F0FF]">V3.0</span>
+                      <span class="ae-bento-badge rounded-lg border border-cyan-400/40 bg-cyan-400/12 px-2.5 py-1 font-bold text-[#00F0FF]">V3.0</span>
                       <span class="text-slate-300 font-semibold">By February 6, 2027</span>
                       <span class="text-slate-500">·</span>
                       <span class="text-slate-400">Subsites #08, #09, #11, #12, #13</span>
@@ -630,8 +636,8 @@
                   <p class="text-sm leading-relaxed text-slate-200">
                     Completes the full 14-portal, 14-ELO competitive mathematics architecture across AI proof verification, school leagues, socials, HQ governance, and archives.
                   </p>
-                  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                  <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                    <div class="lg:col-span-5 ae-tilt-card rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#00F0FF]">Portal Deliverables</div>
                       <ul class="space-y-2 text-xs leading-relaxed text-slate-300">
                         <li>• Subsite #08: Paid Tier &amp; 42-Engine AI Core / Hybrid ProofGrader (officially starts the 3-month free Singularity / Pro clock for Dec 16 Founding Pioneers)</li>
@@ -640,13 +646,13 @@
                         <li>• Subsite #12: HQ Governance Portal (HQ ELO starts at 100) &amp; Subsite #13: Arithmo Problem Database &amp; Virtual Gym</li>
                       </ul>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                    <div class="lg:col-span-4 ae-tilt-card ae-tilt-violet rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Engineering Goals</div>
                       <p class="text-xs leading-relaxed text-slate-300">
                         Unify symbolic verification and 42-engine AI rubric tooling while keeping Prime Sovereign ratification &amp; COI locks intact.
                       </p>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
+                    <div class="lg:col-span-3 ae-tilt-card ae-tilt-amber rounded-xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2.5">
                       <div class="font-mono text-xs font-semibold text-[#F59E0B]">Ecosystem Impact</div>
                       <p class="text-xs leading-relaxed text-slate-300">
                         Completes all 14 portals and 14 ELO tracks—activating the full 90-day deferred Singularity / Pro subscription for early pioneers with zero wasted days.
@@ -666,7 +672,8 @@
           <!-- =============================================================== -->
           <!-- SECTION 02: 14-ELO ARCHITECTURE EXPLORER                        -->
           <!-- =============================================================== -->
-          <section class="space-y-8">
+          <section data-reveal class="relative space-y-8">
+            <div class="ae-spotlight-orb-violet top-20 right-1/4 h-80 w-80 opacity-45" aria-hidden="true"></div>
             <div class="flex flex-col gap-4 sm:flex-row sm:items-end justify-between">
               <div class="space-y-2">
                 <div class="font-mono text-xs font-medium text-[#8B5CF6]">
@@ -678,16 +685,16 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-950/80 p-1 border border-white/10 self-start">
-                <button type="button" data-elo-filter="all" class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C]">All 14 ELOs</button>
-                <button type="button" data-elo-filter="general" class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">5 Core General (200)</button>
-                <button type="button" data-elo-filter="expert" class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">5 Core Expert (0)</button>
-                <button type="button" data-elo-filter="special" class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">4 Global &amp; Utility</button>
+                <button type="button" data-elo-filter="all" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C]">All 14 ELOs</button>
+                <button type="button" data-elo-filter="general" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">5 Core General (200)</button>
+                <button type="button" data-elo-filter="expert" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">5 Core Expert (0)</button>
+                <button type="button" data-elo-filter="special" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">4 Global &amp; Utility</button>
               </div>
             </div>
 
-            <!-- Strict Policy Panels -->
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-3">
+            <!-- Strict Policy Panels (Asymmetrical Bento) -->
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+              <div class="lg:col-span-5 ae-glass ae-spotlight-card ae-tilt-card rounded-2xl p-6 sm:p-8 space-y-3 border-cyan-400/20">
                 <div class="font-mono text-xs font-semibold text-[#00F0FF]">
                   Strict No-Mixed ELO Policy
                 </div>
@@ -701,7 +708,7 @@
                   measuring pure deductive Olympiad proof rigor).
                 </p>
               </div>
-              <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-3">
+              <div class="lg:col-span-7 ae-glass ae-spotlight-card ae-tilt-card ae-tilt-amber rounded-2xl p-6 sm:p-8 space-y-3 border-[#F59E0B]/20">
                 <div class="font-mono text-xs font-semibold text-[#F59E0B]">
                   Starting Seeds &amp; Composite Integrity
                 </div>
@@ -718,132 +725,132 @@
               </div>
             </div>
 
-            <!-- 14 ELO Cards Grid -->
-            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- 14 ELO Cards Grid (Asymmetrical Bento Grid) -->
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
               <!-- 5 Core General -->
-              <article data-elo-card data-elo-group="general" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="general" class="lg:col-span-2 ae-glass ae-glass-hover ae-tilt-card rounded-2xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#00F0FF]">Velocity Track</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">200</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-cyan-400/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">200</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Number Theory · General</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Speed &amp; Exact Answer Accuracy (Isolated from Proof rating)</p>
               </article>
 
-              <article data-elo-card data-elo-group="general" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="general" class="lg:col-span-2 ae-glass ae-glass-hover ae-tilt-card rounded-2xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#00F0FF]">Velocity Track</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">200</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-cyan-400/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">200</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Algebra · General</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Speed &amp; Exact Answer Accuracy (Isolated from Proof rating)</p>
               </article>
 
-              <article data-elo-card data-elo-group="general" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="general" class="lg:col-span-2 ae-glass ae-glass-hover ae-tilt-card rounded-2xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#00F0FF]">Velocity Track</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">200</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-cyan-400/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">200</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Geometry · General</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Speed &amp; Exact Answer Accuracy (Isolated from Proof rating)</p>
               </article>
 
-              <article data-elo-card data-elo-group="general" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="general" class="lg:col-span-3 ae-glass ae-glass-hover ae-tilt-card rounded-2xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#00F0FF]">Velocity Track</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">200</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-cyan-400/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">200</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Combinatorics · General</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Speed &amp; Exact Answer Accuracy (Isolated from Proof rating)</p>
               </article>
 
-              <article data-elo-card data-elo-group="general" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="general" class="lg:col-span-3 ae-glass ae-glass-hover ae-tilt-card rounded-2xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#00F0FF]">Velocity Track</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">200</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-cyan-400/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">200</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Mixed Olympiad · General</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Speed &amp; Exact Answer Accuracy (Isolated from Proof rating)</p>
               </article>
 
               <!-- 5 Core Expert -->
-              <article data-elo-card data-elo-group="expert" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="expert" class="lg:col-span-2 ae-glass ae-glass-hover ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#8B5CF6]">Deductive Proof Track</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">0</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-violet-400/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">0</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Number Theory · Expert</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Full Written Proof &amp; Rigor Audit (No speed inflation)</p>
               </article>
 
-              <article data-elo-card data-elo-group="expert" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="expert" class="lg:col-span-2 ae-glass ae-glass-hover ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#8B5CF6]">Deductive Proof Track</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">0</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-violet-400/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">0</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Algebra · Expert</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Full Written Proof &amp; Rigor Audit (No speed inflation)</p>
               </article>
 
-              <article data-elo-card data-elo-group="expert" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="expert" class="lg:col-span-2 ae-glass ae-glass-hover ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#8B5CF6]">Deductive Proof Track</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">0</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-violet-400/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">0</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Geometry · Expert</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Full Written Proof &amp; Rigor Audit (No speed inflation)</p>
               </article>
 
-              <article data-elo-card data-elo-group="expert" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="expert" class="lg:col-span-3 ae-glass ae-glass-hover ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#8B5CF6]">Deductive Proof Track</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">0</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-violet-400/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">0</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Combinatorics · Expert</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Full Written Proof &amp; Rigor Audit (No speed inflation)</p>
               </article>
 
-              <article data-elo-card data-elo-group="expert" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="expert" class="lg:col-span-3 ae-glass ae-glass-hover ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#8B5CF6]">Deductive Proof Track</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">0</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-violet-400/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">0</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Mixed Olympiad · Expert</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Full Written Proof &amp; Rigor Audit (No speed inflation)</p>
               </article>
 
               <!-- 4 Global & Utility -->
-              <article data-elo-card data-elo-group="special" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="special" class="lg:col-span-3 ae-glass ae-glass-hover ae-tilt-card ae-tilt-amber rounded-2xl p-5 space-y-3 border-[#F59E0B]/20">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#F59E0B]">Composite World Cup Seed</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">100</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-[#F59E0B]/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">100</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Overall All-Rounder ELO</h3>
                 <p class="text-xs leading-relaxed text-slate-400">(200 + 0) / 2 composite average across all 5 arenas for Top 128 World Cup seeding</p>
               </article>
 
-              <article data-elo-card data-elo-group="special" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="special" class="lg:col-span-3 ae-glass ae-glass-hover ae-tilt-card ae-tilt-amber rounded-2xl p-5 space-y-3 border-[#F59E0B]/20">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#F59E0B]">Custom &amp; Seasonal Rounds</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">0</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-[#F59E0B]/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">0</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Championship ELO (14th)</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Displays 0 at start · 500 backend expectation seed over first 5–6 contests</p>
               </article>
 
-              <article data-elo-card data-elo-group="special" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="special" class="lg:col-span-3 ae-glass ae-glass-hover ae-tilt-card ae-tilt-amber rounded-2xl p-5 space-y-3 border-[#F59E0B]/20">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#F59E0B]">Socials Portal #11</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">0</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-[#F59E0B]/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">0</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">Contribution ELO</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Blogs, guidebooks, invited problemsetting &amp; verified community hacks</p>
               </article>
 
-              <article data-elo-card data-elo-group="special" class="ae-glass ae-glass-hover rounded-2xl p-5 space-y-3">
+              <article data-elo-card data-elo-group="special" class="lg:col-span-3 ae-glass ae-glass-hover ae-tilt-card ae-tilt-amber rounded-2xl p-5 space-y-3 border-[#F59E0B]/20">
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
                   <span class="text-[#F59E0B]">5-Tier Governance Ladder</span>
-                  <span class="text-slate-400">Starts at <strong class="text-white">100</strong></span>
+                  <span class="ae-bento-badge rounded-md border border-[#F59E0B]/25 bg-[#03050C]/70 px-2 py-0.5 text-slate-300">Starts at <strong class="text-white">100</strong></span>
                 </div>
                 <h3 class="font-display text-base font-bold text-white">HQ ELO</h3>
                 <p class="text-xs leading-relaxed text-slate-400">Starts at 100 upon induction into Core Sentinel judging &amp; governance tier</p>
@@ -854,7 +861,8 @@
           <!-- =============================================================== -->
           <!-- SECTION 03: 14-PORTAL VISUAL UNLOCK STATUS MATRIX               -->
           <!-- =============================================================== -->
-          <section class="space-y-8">
+          <section data-reveal class="relative space-y-8">
+            <div class="ae-spotlight-orb-cyan bottom-10 left-1/3 h-80 w-80 opacity-40" aria-hidden="true"></div>
             <div class="flex flex-col gap-4 sm:flex-row sm:items-end justify-between">
               <div class="space-y-2">
                 <div class="font-mono text-xs font-medium text-[#00F0FF]">
@@ -866,24 +874,24 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-950/80 p-1 border border-white/10 self-start">
-                <button type="button" data-matrix-filter="all" class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap bg-[#8B5CF6] text-white">All 14 Portals</button>
-                <button type="button" data-matrix-filter="dec16" class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">Dec 16 Genesis</button>
-                <button type="button" data-matrix-filter="dec20" class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">Dec 20 Forge</button>
-                <button type="button" data-matrix-filter="janfeb" class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">Jan–Feb V2/V3</button>
+                <button type="button" data-matrix-filter="all" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap bg-[#8B5CF6] text-white">All 14 Portals</button>
+                <button type="button" data-matrix-filter="dec16" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">Dec 16 Genesis</button>
+                <button type="button" data-matrix-filter="dec20" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">Dec 20 Forge</button>
+                <button type="button" data-matrix-filter="janfeb" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">Jan–Feb V2/V3</button>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div data-matrix-card data-matrix-phase="dec16" class="ae-glass rounded-2xl p-5 space-y-2 border-cyan-400/35">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+              <div data-matrix-card data-matrix-phase="dec16" class="lg:col-span-6 ae-glass ae-tilt-card rounded-2xl p-5 space-y-2 border-cyan-400/35">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-[#00F0FF]">#00</span>
-                  <span class="text-[#00F0FF]">Dec 16, 2026</span>
+                  <span class="ae-bento-badge rounded-md border border-cyan-400/30 bg-[#03050C]/70 px-2 py-0.5 text-[#00F0FF]">Dec 16, 2026</span>
                 </div>
                 <div class="font-display text-sm font-bold text-white">Genesis Core</div>
                 <div class="font-mono text-[11px] text-slate-400 truncate">arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="janfeb" class="ae-glass rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
+              <div data-matrix-card data-matrix-phase="janfeb" class="lg:col-span-3 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-slate-400">#01</span>
                   <span class="text-slate-400">Jan 2027 (V2.0)</span>
@@ -892,7 +900,7 @@
                 <div class="font-mono text-[11px] text-slate-400 truncate">nt.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="janfeb" class="ae-glass rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
+              <div data-matrix-card data-matrix-phase="janfeb" class="lg:col-span-3 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-slate-400">#02</span>
                   <span class="text-slate-400">Jan 2027 (V2.0)</span>
@@ -901,7 +909,7 @@
                 <div class="font-mono text-[11px] text-slate-400 truncate">alg.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="janfeb" class="ae-glass rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
+              <div data-matrix-card data-matrix-phase="janfeb" class="lg:col-span-4 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-slate-400">#03</span>
                   <span class="text-slate-400">Jan 2027 (V2.0)</span>
@@ -910,7 +918,7 @@
                 <div class="font-mono text-[11px] text-slate-400 truncate">geo.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="janfeb" class="ae-glass rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
+              <div data-matrix-card data-matrix-phase="janfeb" class="lg:col-span-4 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-slate-400">#04</span>
                   <span class="text-slate-400">Jan 2027 (V2.0)</span>
@@ -919,7 +927,7 @@
                 <div class="font-mono text-[11px] text-slate-400 truncate">comb.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="janfeb" class="ae-glass rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
+              <div data-matrix-card data-matrix-phase="janfeb" class="lg:col-span-4 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-slate-400">#05</span>
                   <span class="text-slate-400">Jan 2027 (V2.0)</span>
@@ -928,25 +936,25 @@
                 <div class="font-mono text-[11px] text-slate-400 truncate">mix.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="dec16" class="ae-glass rounded-2xl p-5 space-y-2 border-cyan-400/35">
+              <div data-matrix-card data-matrix-phase="dec16" class="lg:col-span-4 ae-glass ae-tilt-card rounded-2xl p-5 space-y-2 border-cyan-400/35">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-[#00F0FF]">#06</span>
-                  <span class="text-[#00F0FF]">Dec 16, 2026</span>
+                  <span class="ae-bento-badge rounded-md border border-cyan-400/30 bg-[#03050C]/70 px-2 py-0.5 text-[#00F0FF]">Dec 16, 2026</span>
                 </div>
                 <div class="font-display text-sm font-bold text-white">Contest Portal</div>
                 <div class="font-mono text-[11px] text-slate-400 truncate">contests.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="dec16" class="ae-glass rounded-2xl p-5 space-y-2 border-cyan-400/35">
+              <div data-matrix-card data-matrix-phase="dec16" class="lg:col-span-4 ae-glass ae-tilt-card rounded-2xl p-5 space-y-2 border-cyan-400/35">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-[#00F0FF]">#07</span>
-                  <span class="text-[#00F0FF]">Dec 16, 2026</span>
+                  <span class="ae-bento-badge rounded-md border border-cyan-400/30 bg-[#03050C]/70 px-2 py-0.5 text-[#00F0FF]">Dec 16, 2026</span>
                 </div>
                 <div class="font-display text-sm font-bold text-white">Public Standings</div>
                 <div class="font-mono text-[11px] text-slate-400 truncate">standings.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="janfeb" class="ae-glass rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
+              <div data-matrix-card data-matrix-phase="janfeb" class="lg:col-span-4 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-slate-400">#08</span>
                   <span class="text-slate-400">By Feb 6, 2027</span>
@@ -955,7 +963,7 @@
                 <div class="font-mono text-[11px] text-slate-400 truncate">grader.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="janfeb" class="ae-glass rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
+              <div data-matrix-card data-matrix-phase="janfeb" class="lg:col-span-3 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-slate-400">#09</span>
                   <span class="text-slate-400">By Feb 6, 2027</span>
@@ -964,16 +972,16 @@
                 <div class="font-mono text-[11px] text-slate-400 truncate">league.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="dec20" class="ae-glass rounded-2xl p-5 space-y-2 border-[#F59E0B]/35">
+              <div data-matrix-card data-matrix-phase="dec20" class="lg:col-span-6 ae-glass ae-tilt-card ae-tilt-amber rounded-2xl p-5 space-y-2 border-[#F59E0B]/35">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-[#F59E0B]">#10</span>
-                  <span class="text-[#F59E0B]">Dec 20, 2026</span>
+                  <span class="ae-bento-badge rounded-md border border-[#F59E0B]/30 bg-[#03050C]/70 px-2 py-0.5 text-[#F59E0B]">Dec 20, 2026</span>
                 </div>
                 <div class="font-display text-sm font-bold text-white">Forge Studio</div>
                 <div class="font-mono text-[11px] text-slate-400 truncate">forge.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="janfeb" class="ae-glass rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
+              <div data-matrix-card data-matrix-phase="janfeb" class="lg:col-span-3 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-slate-400">#11</span>
                   <span class="text-slate-400">By Feb 6, 2027</span>
@@ -982,7 +990,7 @@
                 <div class="font-mono text-[11px] text-slate-400 truncate">socials.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="janfeb" class="ae-glass rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
+              <div data-matrix-card data-matrix-phase="janfeb" class="lg:col-span-6 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-slate-400">#12</span>
                   <span class="text-slate-400">By Feb 6, 2027</span>
@@ -991,7 +999,7 @@
                 <div class="font-mono text-[11px] text-slate-400 truncate">hq.arithmoedge.com</div>
               </div>
 
-              <div data-matrix-card data-matrix-phase="janfeb" class="ae-glass rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
+              <div data-matrix-card data-matrix-phase="janfeb" class="lg:col-span-6 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-5 space-y-2 border-white/10 opacity-90">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold text-slate-400">#13</span>
                   <span class="text-slate-400">By Feb 6, 2027</span>
@@ -1006,8 +1014,8 @@
 
       <!-- Global Launch Call-to-Action Banner & Footer -->
       <div class="relative z-10 mt-16 sm:mt-20 space-y-14">
-        <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <section data-reveal class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="ae-glass ae-spotlight-card ae-tilt-card rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center border-cyan-400/25">
             <div class="space-y-2.5 max-w-2xl">
               <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#00F0FF]">
                 <span class="relative flex h-2 w-2">

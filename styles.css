@@ -37,39 +37,174 @@
   }
 }
 
-/* High-craft glassmorphism cards */
+/* Layered 3D Glassmorphism Surfaces */
 .ae-glass {
-  background-color: rgba(15, 23, 42, 0.5);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 8px 32px -12px rgba(0, 0, 0, 0.65);
+  position: relative;
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.72) 0%, rgba(9, 13, 26, 0.58) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+    inset 0 0 24px -12px rgba(0, 240, 255, 0.08),
+    0 20px 50px -18px rgba(0, 0, 0, 0.78);
 }
 
 .ae-glass-hover {
-  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 320ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
 .ae-glass-hover:hover {
-  transform: translateY(-6px);
-  border-color: rgba(34, 211, 238, 0.5);
-  background-color: rgba(15, 23, 42, 0.8);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 12px 40px -10px rgba(0, 240, 255, 0.25);
+  transform: translateY(-5px);
+  border-color: rgba(0, 240, 255, 0.44);
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.88) 0%, rgba(10, 16, 32, 0.76) 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 32px -12px rgba(0, 240, 255, 0.16),
+    0 24px 55px -16px rgba(0, 240, 255, 0.22),
+    0 18px 40px -20px rgba(139, 92, 246, 0.25);
 }
 
-/* Primary CTA shimmer + scale physics */
+/* 3D Mouse-Tracking Tilt & Cursor-Following Specular Spotlight */
+.ae-tilt-card,
+.ae-spotlight-card {
+  position: relative;
+  --mx: 50%;
+  --my: 20%;
+  --spot-color: rgba(0, 240, 255, 0.16);
+  --spot-border: rgba(0, 240, 255, 0.45);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms ease,
+    box-shadow 320ms ease;
+}
+
+.ae-tilt-card.is-tilting {
+  transition: transform 90ms linear, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.ae-tilt-violet {
+  --spot-color: rgba(139, 92, 246, 0.18);
+  --spot-border: rgba(139, 92, 246, 0.52);
+}
+
+.ae-tilt-amber {
+  --spot-color: rgba(245, 158, 11, 0.16);
+  --spot-border: rgba(245, 158, 11, 0.48);
+}
+
+/* Surface radial glow layer */
+.ae-tilt-card::before,
+.ae-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    var(--spot-color),
+    transparent 62%
+  );
+  transition: opacity 280ms ease;
+  z-index: 0;
+}
+
+/* Border specular spotlight ring */
+.ae-tilt-card::after,
+.ae-spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    300px circle at var(--mx) var(--my),
+    var(--spot-border),
+    transparent 65%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 280ms ease;
+  z-index: 2;
+}
+
+.ae-tilt-card:hover::before,
+.ae-tilt-card:hover::after,
+.ae-spotlight-card:hover::before,
+.ae-spotlight-card:hover::after {
+  opacity: 1;
+}
+
+.ae-tilt-card > *,
+.ae-spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Layered Z-Index Bento Badge */
+.ae-bento-badge {
+  position: relative;
+  z-index: 20;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 25px -8px rgba(0, 0, 0, 0.75);
+}
+
+/* Ambient Radial Spotlights (blur 120px) */
+.ae-spotlight-orb-cyan {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.28) 0%, rgba(0, 240, 255, 0.05) 55%, transparent 75%);
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ae-spotlight-orb-violet {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, rgba(139, 92, 246, 0.06) 55%, transparent 75%);
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ae-spotlight-orb-amber {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0.04) 55%, transparent 75%);
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Primary 3D Press Depth CTA + Specular Sweep */
 .ae-btn-primary {
   position: relative;
   overflow: hidden;
   background: linear-gradient(135deg, #00F0FF 0%, #38BDF8 50%, #8B5CF6 100%);
   color: #03050C;
-  box-shadow: 0 0 26px -6px rgba(0, 240, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 6px 0 -2px rgba(6, 78, 110, 0.85),
+    0 12px 30px -6px rgba(0, 240, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ae-btn-primary::after {
@@ -79,14 +214,17 @@
   left: -120%;
   width: 75%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
   transform: skewX(-22deg);
   transition: left 550ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ae-btn-primary:hover {
-  transform: scale(1.03);
-  box-shadow: 0 0 36px -4px rgba(0, 240, 255, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 8px 0 -2px rgba(6, 78, 110, 0.9),
+    0 16px 38px -4px rgba(0, 240, 255, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 .ae-btn-primary:hover::after {
@@ -94,48 +232,130 @@
 }
 
 .ae-btn-primary:active {
-  transform: scale(0.98);
+  transform: translateY(2px) scale(0.985);
+  box-shadow:
+    0 2px 0 -1px rgba(6, 78, 110, 0.9),
+    0 6px 18px -4px rgba(0, 240, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-/* Secondary gradient border button */
+/* Secondary 3D Physical Depth Button */
 .ae-btn-secondary {
   position: relative;
-  background-color: rgba(15, 23, 42, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+  background: linear-gradient(180deg, rgba(20, 30, 52, 0.78) 0%, rgba(10, 16, 30, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 5px 0 -2px rgba(2, 6, 23, 0.95),
+    0 10px 24px -10px rgba(0, 0, 0, 0.75);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 220ms ease,
     color 220ms ease,
     box-shadow 220ms ease,
-    background-color 220ms ease;
+    background 220ms ease;
 }
 
 .ae-btn-secondary:hover {
-  transform: scale(1.02);
-  border-color: rgba(0, 240, 255, 0.55);
-  background-color: rgba(15, 23, 42, 0.9);
+  transform: translateY(-2px);
+  border-color: rgba(0, 240, 255, 0.6);
+  background: linear-gradient(180deg, rgba(24, 38, 66, 0.92) 0%, rgba(12, 20, 38, 0.95) 100%);
   color: #00F0FF;
-  box-shadow: 0 8px 28px -8px rgba(0, 240, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 7px 0 -2px rgba(2, 6, 23, 0.95),
+    0 14px 32px -8px rgba(0, 240, 255, 0.34);
 }
 
 .ae-btn-secondary:active {
-  transform: scale(0.98);
+  transform: translateY(2px) scale(0.985);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 2px 0 -1px rgba(2, 6, 23, 0.95),
+    0 4px 14px -6px rgba(0, 240, 255, 0.22);
+}
+
+/* Tactile Interactive Pill / Tab Depth */
+.ae-tab-3d {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 4px 12px -4px rgba(0, 0, 0, 0.65);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.ae-tab-3d:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 20px -6px rgba(0, 240, 255, 0.28);
+}
+
+.ae-tab-3d:active {
+  transform: translateY(1px) scale(0.98);
 }
 
 .ae-glow-cyan {
-  box-shadow: 0 0 28px -6px rgba(0, 240, 255, 0.35);
+  box-shadow: 0 0 30px -6px rgba(0, 240, 255, 0.38);
 }
 
 .ae-glow-violet {
-  box-shadow: 0 0 28px -6px rgba(139, 92, 246, 0.32);
+  box-shadow: 0 0 30px -6px rgba(139, 92, 246, 0.34);
 }
 
 .ae-glow-amber {
-  box-shadow: 0 0 26px -6px rgba(245, 158, 11, 0.3);
+  box-shadow: 0 0 28px -6px rgba(245, 158, 11, 0.32);
 }
 
 .ae-text-balance {
   text-wrap: balance;
+}
+
+/* Fluid Scroll Choreography (3D translateY + translateZ) */
+[data-reveal] {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 24px, -28px);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0);
+}
+
+/* Animated SVG Convergence Curve Draw */
+.ae-chart-curve {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  transition: stroke-dashoffset 1450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-animated .ae-chart-curve {
+  stroke-dashoffset: 0;
+}
+
+.ae-chart-area {
+  opacity: 0;
+  transition: opacity 900ms ease 420ms;
+}
+
+.is-animated .ae-chart-area {
+  opacity: 1;
+}
+
+.ae-chart-node-pulse {
+  transform-origin: center;
+  animation: aeNodePulse 2.8s ease-in-out infinite;
+}
+
+@keyframes aeNodePulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
 }
 
 /* Route & tab entrance animation */
@@ -203,18 +423,46 @@
   padding: 0.25rem 0;
 }
 
+/* Touch viewports: scale down 3D tilt hover jumps */
+@media (pointer: coarse) {
+  .ae-glass-hover:hover,
+  .ae-tilt-card:hover {
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .ae-chart-curve {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  .ae-chart-area {
+    opacity: 1 !important;
+  }
+  .ae-chart-node-pulse {
+    animation: none;
+  }
   .ae-glass-hover,
+  .ae-tilt-card,
+  .ae-spotlight-card,
   .ae-btn-primary,
-  .ae-btn-secondary {
+  .ae-btn-secondary,
+  .ae-tab-3d {
     transition: none;
   }
   .ae-glass-hover:hover,
+  .ae-tilt-card:hover,
   .ae-btn-primary:hover,
-  .ae-btn-secondary:hover {
+  .ae-btn-secondary:hover,
+  .ae-tab-3d:hover {
     transform: none;
   }
   .ae-fade-up,

@@ -14,7 +14,7 @@ export function initBdmoPage() {
       sandboxTabs.forEach((b) => {
         const t = b.getAttribute('data-sandbox-tab');
         const active = t === tab;
-        b.className = `min-h-[38px] rounded-lg px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
+        b.className = `ae-tab-3d min-h-[38px] rounded-lg px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
           active
             ? t === 'junior'
               ? 'bg-[#8B5CF6] text-white'
@@ -26,6 +26,9 @@ export function initBdmoPage() {
       hybridPanel?.classList.toggle('hidden', tab !== 'hybrid');
     });
   });
+
+  // Interactive SVG ELO Convergence Curve Milestones
+  initEloConvergenceChart();
 
   // Junior Dual-Mode
   let juniorMcqUnlocked = false;
@@ -213,4 +216,122 @@ export function initBdmoPage() {
       }
     }, 1000);
   });
+}
+
+const ELO_MILESTONES = [
+  {
+    x: 90,
+    title: 'Pre-Round · Backend Seed: 500',
+    elo: '0',
+    desc: 'Displays 0 visibly while backend anchors System Expectation at 500.',
+    accent: '#8B5CF6',
+  },
+  {
+    x: 230,
+    title: 'Contest #1 (Example) · Backend Seed: 500',
+    elo: '118',
+    desc: 'Illustrative settlement after All Papers Passed against the 500 backend seed.',
+    accent: '#00F0FF',
+  },
+  {
+    x: 370,
+    title: 'Contest #2 (Example) · Backend Seed: 500',
+    elo: '245',
+    desc: 'Illustrative calibration step after second verified round.',
+    accent: '#00F0FF',
+  },
+  {
+    x: 510,
+    title: 'Contest #3 (Example) · Backend Seed: 500',
+    elo: '362',
+    desc: 'Backend expectation dynamically refines as match history builds.',
+    accent: '#00F0FF',
+  },
+  {
+    x: 650,
+    title: 'Contest #4 (Example) · Backend Seed: 500',
+    elo: '448',
+    desc: 'Rating converges smoothly toward true competitive performance.',
+    accent: '#00F0FF',
+  },
+  {
+    x: 790,
+    title: 'Contest #6 (Example) · Backend Seed: Calibrated',
+    elo: '564',
+    desc: '5–6 contest calibration window completes; rating stabilizes.',
+    accent: '#F59E0B',
+  },
+];
+
+function initEloConvergenceChart() {
+  const card = document.getElementById('elo-convergence-chart-card');
+  if (!card) return;
+
+  const tipTitle = document.getElementById('elo-tip-title');
+  const tipDesc = document.getElementById('elo-tip-desc');
+  const tipVal = document.getElementById('elo-tip-value');
+  const guideLine = document.getElementById('elo-active-guide');
+  const svgNodes = card.querySelectorAll('[data-elo-node]');
+  const pills = card.querySelectorAll('[data-elo-pill]');
+
+  function selectMilestone(idx) {
+    const m = ELO_MILESTONES[idx];
+    if (!m) return;
+
+    if (tipTitle) {
+      tipTitle.textContent = m.title;
+      tipTitle.style.color = m.accent;
+    }
+    if (tipDesc) tipDesc.textContent = m.desc;
+    if (tipVal) tipVal.textContent = m.elo;
+    if (guideLine) {
+      guideLine.setAttribute('x1', String(m.x));
+      guideLine.setAttribute('x2', String(m.x));
+    }
+
+    svgNodes.forEach((node) => {
+      const i = Number(node.getAttribute('data-elo-node'));
+      const active = i === idx;
+      const dot = node.querySelector('[data-node-dot]');
+      if (dot) {
+        dot.setAttribute('r', active ? '7.5' : '5.5');
+        dot.setAttribute('fill', active ? m.accent : '#03050C');
+        dot.setAttribute('stroke', active ? '#FFFFFF' : ELO_MILESTONES[i].accent);
+      }
+    });
+
+    pills.forEach((pill) => {
+      const i = Number(pill.getAttribute('data-elo-pill'));
+      const active = i === idx;
+      pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+      pill.className = `ae-tab-3d rounded-xl border p-3 text-left transition-all cursor-pointer ${
+        active
+          ? i === 5
+            ? 'border-[#F59E0B]/60 bg-[#F59E0B]/12 shadow-[0_0_20px_-6px_rgba(245,158,11,0.35)]'
+            : 'border-cyan-400/60 bg-cyan-400/12 shadow-[0_0_20px_-6px_rgba(0,240,255,0.3)]'
+          : 'border-white/10 bg-[#03050C]/80 hover:border-cyan-400/45'
+      }`;
+    });
+  }
+
+  svgNodes.forEach((node) => {
+    const idx = Number(node.getAttribute('data-elo-node'));
+    node.addEventListener('mouseenter', () => selectMilestone(idx));
+    node.addEventListener('click', () => selectMilestone(idx));
+    node.addEventListener('focus', () => selectMilestone(idx));
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectMilestone(idx);
+      }
+    });
+  });
+
+  pills.forEach((pill) => {
+    const idx = Number(pill.getAttribute('data-elo-pill'));
+    pill.addEventListener('mouseenter', () => selectMilestone(idx));
+    pill.addEventListener('click', () => selectMilestone(idx));
+  });
+
+  selectMilestone(5);
 }

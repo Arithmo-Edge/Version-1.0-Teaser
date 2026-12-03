@@ -301,46 +301,58 @@
             </ol>
           </nav>
 
-          <!-- Header -->
-          <section class="space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="space-y-2">
-                <div class="font-mono text-xs font-medium text-[#F59E0B]">
-                  Inaugural Human-Authored Championship · December 21–22, 2026 (GMT+0600)
+          <!-- Header with Ambient 3D Geometry -->
+          <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#03050C]/35 p-6 sm:p-8 lg:p-10 shadow-[0_24px_80px_-28px_rgba(0,0,0,0.85)]">
+            <canvas
+              id="hero-3d-canvas"
+              data-hero-3d="subpage"
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 h-full w-full z-0"
+            ></canvas>
+            <div class="ae-spotlight-orb-amber -top-20 -right-12 h-80 w-80 opacity-55" aria-hidden="true"></div>
+            <div class="ae-spotlight-orb-cyan -bottom-24 -left-16 h-80 w-80 opacity-55" aria-hidden="true"></div>
+
+            <div class="relative z-10 space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="font-mono text-xs font-medium text-[#F59E0B]">
+                    Inaugural Human-Authored Championship · December 21–22, 2026 (GMT+0600)
+                  </div>
+                  <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
+                    Bangladesh Mathematical Olympiad (BdMO) Warm-Up Championship
+                  </h1>
                 </div>
-                <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
-                  Bangladesh Mathematical Olympiad (BdMO) Warm-Up Championship
-                </h1>
+                <a
+                  href="index.html"
+                  class="ae-btn-secondary inline-flex min-h-[44px] items-center self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 whitespace-nowrap"
+                >
+                  ← Back to Home
+                </a>
               </div>
-              <a
-                href="index.html"
-                class="ae-btn-secondary inline-flex min-h-[44px] items-center self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 whitespace-nowrap"
-              >
-                ← Back to Home
-              </a>
+              <p class="max-w-3xl text-sm leading-relaxed text-slate-200 sm:text-base">
+                Four standalone national categories spanning two days on
+                <span class="font-mono text-[#00F0FF]">contests.arithmoedge.com</span>.
+                Inspect division syllabi and test our dual-mode and hybrid checkpoint scoring engines below—live registrations open after V1.0 launches on <strong class="text-white">December 16, 2026</strong>.
+              </p>
             </div>
-            <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Four standalone national categories spanning two days on
-              <span class="font-mono text-[#00F0FF]">contests.arithmoedge.com</span>.
-              Inspect division syllabi and test our dual-mode and hybrid checkpoint scoring engines below—live registrations open after V1.0 launches on <strong class="text-white">December 16, 2026</strong>.
-            </p>
           </section>
 
-          <!-- 1. 4 SEPARATE CONTEST CARDS -->
-          <section class="space-y-8">
+          <!-- 1. 4 SEPARATE CONTEST CARDS (Asymmetrical Bento Grid) -->
+          <section data-reveal class="relative space-y-8">
+            <div class="ae-spotlight-orb-cyan top-24 left-1/3 h-80 w-80 opacity-40" aria-hidden="true"></div>
             <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div class="space-y-1.5">
                 <div class="font-mono text-xs font-medium text-[#00F0FF]">01. Contest Schedule &amp; Syllabi (Opens Dec 16 on arithmoedge.com)</div>
                 <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">2 Days · 4 Standalone Contests</h2>
               </div>
-              <div class="font-mono text-xs text-[#F59E0B]">
+              <div class="ae-bento-badge rounded-lg border border-amber-400/35 bg-amber-400/10 px-3 py-1 font-mono text-xs text-[#F59E0B] self-start sm:self-auto">
                 Teaser Preview Only · Live Signups Closed
               </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              <!-- Contest 01: Primary -->
-              <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+              <!-- Contest 01: Primary (Span 5) -->
+              <article data-reveal data-reveal-delay="30" class="lg:col-span-5 ae-glass ae-tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
                 <div class="space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                     <span class="text-[#00F0FF] font-semibold">Contest 01 · Dec 21, 2026</span>
@@ -375,14 +387,14 @@
                 </div>
               </article>
 
-              <!-- Contest 02: Junior -->
-              <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <!-- Contest 02: Junior (Featured Span 7) -->
+              <article data-reveal data-reveal-delay="80" class="lg:col-span-7 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 border-violet-400/25">
                 <div class="space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                    <span class="text-[#8B5CF6] font-semibold">Contest 02 · Dec 21, 2026</span>
+                    <span class="ae-bento-badge rounded-lg border border-violet-400/35 bg-violet-400/12 px-2.5 py-1 text-[#8B5CF6] font-semibold">Contest 02 · Dec 21, 2026</span>
                     <span class="text-slate-400">Day 1 · Standalone Contest</span>
                   </div>
-                  <h3 class="font-display text-xl font-bold text-white">BdMO Warm-Up Contest : Junior Category</h3>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white">BdMO Warm-Up Contest : Junior Category</h3>
                   <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
                     <span>Grades 6–8</span>
                     <span aria-hidden="true">·</span>
@@ -411,14 +423,14 @@
                 </div>
               </article>
 
-              <!-- Contest 03: Secondary -->
-              <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <!-- Contest 03: Secondary (Span 7) -->
+              <article data-reveal data-reveal-delay="120" class="lg:col-span-7 ae-glass ae-tilt-card ae-tilt-amber rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 border-amber-400/25">
                 <div class="space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                    <span class="text-[#F59E0B] font-semibold">Contest 03 · Dec 22, 2026</span>
+                    <span class="ae-bento-badge rounded-lg border border-amber-400/35 bg-amber-400/12 px-2.5 py-1 text-[#F59E0B] font-semibold">Contest 03 · Dec 22, 2026</span>
                     <span class="text-slate-400">Day 2 · Standalone Contest</span>
                   </div>
-                  <h3 class="font-display text-xl font-bold text-white">BdMO Warm-Up Contest : Secondary Category</h3>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white">BdMO Warm-Up Contest : Secondary Category</h3>
                   <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
                     <span>Grades 9–10</span>
                     <span aria-hidden="true">·</span>
@@ -447,8 +459,8 @@
                 </div>
               </article>
 
-              <!-- Contest 04: Higher Secondary -->
-              <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <!-- Contest 04: Higher Secondary (Span 5) -->
+              <article data-reveal data-reveal-delay="160" class="lg:col-span-5 ae-glass ae-tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 border-cyan-400/25">
                 <div class="space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                     <span class="text-[#00F0FF] font-semibold">Contest 04 · Dec 22, 2026</span>
@@ -486,24 +498,27 @@
           </section>
 
           <!-- 2. INTERACTIVE SCORING & RISK-REWARD SANDBOX -->
-          <section class="space-y-8">
-            <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <section data-reveal class="relative space-y-8">
+            <div class="ae-spotlight-orb-violet top-10 left-1/4 h-96 w-96 opacity-55" aria-hidden="true"></div>
+            <div class="ae-spotlight-orb-amber -bottom-10 right-12 h-72 w-72 opacity-40" aria-hidden="true"></div>
+
+            <div class="relative z-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
               <div class="space-y-1.5">
                 <div class="font-mono text-xs font-medium text-[#8B5CF6]">02. Interactive Scoring &amp; Risk-Reward Sandbox</div>
                 <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Test Junior Dual-Mode &amp; Hybrid Proof Mechanics</h2>
               </div>
 
               <div class="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#03050C] p-1 self-start">
-                <button type="button" data-sandbox-tab="junior" class="min-h-[38px] rounded-lg px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap bg-[#8B5CF6] text-white">
+                <button type="button" data-sandbox-tab="junior" class="ae-tab-3d min-h-[38px] rounded-lg px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap bg-[#8B5CF6] text-white">
                   Junior Dual-Mode (10 vs 5 pts)
                 </button>
-                <button type="button" data-sandbox-tab="hybrid" class="min-h-[38px] rounded-lg px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">
+                <button type="button" data-sandbox-tab="hybrid" class="ae-tab-3d min-h-[38px] rounded-lg px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">
                   Secondary / HS Hybrid + Proof
                 </button>
               </div>
             </div>
 
-            <div class="ae-glass ae-fade-up rounded-2xl p-6 sm:p-8">
+            <div class="relative z-10 ae-glass ae-spotlight-card ae-fade-up rounded-2xl p-6 sm:p-8 border-violet-400/20">
               <!-- Junior Dual-Mode Panel -->
               <div id="sandbox-panel-junior" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
                 <div class="space-y-4">
@@ -700,14 +715,15 @@
           </section>
 
           <!-- 3. PENALTY, 5-LAYER ANTI-CHEAT & CHAMPIONSHIP ELO BREAKDOWN -->
-          <section class="space-y-8">
+          <section data-reveal class="relative space-y-8">
+            <div class="ae-spotlight-orb-cyan top-40 right-1/4 h-96 w-96 opacity-45" aria-hidden="true"></div>
             <div class="space-y-1.5">
               <div class="font-mono text-xs font-medium text-[#00F0FF]">03. Rules, Integrity &amp; Rating Mechanics</div>
               <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Penalty, Anti-Cheat &amp; Championship ELO</h2>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 space-y-3">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+              <div data-reveal data-reveal-delay="30" class="lg:col-span-5 ae-glass ae-tilt-card ae-tilt-amber rounded-2xl p-6 sm:p-8 space-y-3">
                 <div class="font-mono text-xs font-semibold text-[#F59E0B]">Unsolved Time Penalty Rule</div>
                 <h3 class="font-display text-xl font-bold text-white">Zero Negative Points · Tie-Break Time Penalty</h3>
                 <p class="text-sm leading-relaxed text-slate-300">
@@ -718,7 +734,7 @@
                 </p>
               </div>
 
-              <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 space-y-3">
+              <div data-reveal data-reveal-delay="90" class="lg:col-span-7 ae-glass ae-tilt-card rounded-2xl p-6 sm:p-8 space-y-3 border-cyan-400/25">
                 <div class="font-mono text-xs font-semibold text-[#00F0FF]">14th ELO Track · Championship ELO</div>
                 <h3 class="font-display text-xl font-bold text-white">Starts at 0 · 500 System Expectation Seed</h3>
                 <p class="text-sm leading-relaxed text-slate-300">
@@ -731,107 +747,261 @@
               </div>
             </div>
 
-            <!-- Concrete 6-Contest Numerical Progression Walkthrough -->
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-5">
+            <!-- Interactive Animated SVG ELO Convergence Curve Chart -->
+            <div data-reveal data-chart-animate id="elo-convergence-chart-card" class="relative ae-glass ae-spotlight-card rounded-2xl p-6 sm:p-8 space-y-6 border-cyan-400/25">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
                 <div>
                   <div class="font-mono text-xs text-[#8B5CF6]">Illustrative Trajectory · 500 Expectation Calibration</div>
                   <h3 class="font-display text-xl font-bold text-white">How Championship ELO Calibrates Across Contests #1–#6</h3>
                 </div>
-                <span class="font-mono text-xs text-slate-400">Single Track (Not Split General/Expert)</span>
+                <span class="ae-bento-badge rounded-lg border border-white/10 bg-[#03050C]/80 px-3 py-1 font-mono text-xs text-slate-300 self-start sm:self-auto">
+                  Single Track (Not Split General/Expert)
+                </span>
               </div>
-              <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
-                <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 flex items-start justify-between gap-4">
-                  <div class="space-y-1">
-                    <div class="font-mono text-xs font-bold text-[#00F0FF]">Pre-Round · Backend Seed: 500</div>
-                    <p class="text-xs leading-relaxed text-slate-400">Displays 0 visibly while backend anchors System Expectation at 500.</p>
+
+              <!-- Interactive SVG Chart Canvas + Floating Tooltip -->
+              <div class="relative rounded-2xl border border-white/10 bg-[#03050C]/90 p-4 sm:p-6 overflow-hidden">
+                <!-- Interactive Telemetry Tooltip Header -->
+                <div
+                  id="elo-chart-tooltip"
+                  role="status"
+                  aria-live="polite"
+                  class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-cyan-400/35 bg-slate-900/90 backdrop-blur-md px-4 py-3 shadow-[0_10px_30px_-10px_rgba(0,240,255,0.28)]"
+                >
+                  <div class="space-y-0.5">
+                    <div id="elo-tip-title" class="font-mono text-xs font-bold text-[#00F0FF]">
+                      Contest #6 (Example) · Backend Seed: Calibrated
+                    </div>
+                    <p id="elo-tip-desc" class="text-xs leading-relaxed text-slate-300">
+                      5–6 contest calibration window completes; rating stabilizes.
+                    </p>
                   </div>
-                  <div class="text-right shrink-0">
-                    <div class="font-mono text-[10px] text-slate-500">Displayed ELO</div>
-                    <div class="font-mono text-2xl font-bold text-white tabular-nums">0</div>
-                  </div>
-                </div>
-                <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 flex items-start justify-between gap-4">
-                  <div class="space-y-1">
-                    <div class="font-mono text-xs font-bold text-[#00F0FF]">Contest #1 (Example) · Backend Seed: 500</div>
-                    <p class="text-xs leading-relaxed text-slate-400">Illustrative settlement after All Papers Passed against the 500 backend seed.</p>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="font-mono text-[10px] text-slate-500">Displayed ELO</div>
-                    <div class="font-mono text-2xl font-bold text-white tabular-nums">118</div>
-                  </div>
-                </div>
-                <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 flex items-start justify-between gap-4">
-                  <div class="space-y-1">
-                    <div class="font-mono text-xs font-bold text-[#00F0FF]">Contest #2 (Example) · Backend Seed: 500</div>
-                    <p class="text-xs leading-relaxed text-slate-400">Illustrative calibration step after second verified round.</p>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="font-mono text-[10px] text-slate-500">Displayed ELO</div>
-                    <div class="font-mono text-2xl font-bold text-white tabular-nums">245</div>
+                  <div class="flex items-center gap-3 shrink-0 sm:text-right border-t sm:border-t-0 border-white/10 pt-2 sm:pt-0">
+                    <div>
+                      <div class="font-mono text-[10px] text-slate-400">Displayed ELO</div>
+                      <div id="elo-tip-value" class="font-mono text-2xl font-bold text-white tabular-nums">564</div>
+                    </div>
                   </div>
                 </div>
-                <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 flex items-start justify-between gap-4">
-                  <div class="space-y-1">
-                    <div class="font-mono text-xs font-bold text-[#00F0FF]">Contest #3 (Example) · Backend Seed: 500</div>
-                    <p class="text-xs leading-relaxed text-slate-400">Backend expectation dynamically refines as match history builds.</p>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="font-mono text-[10px] text-slate-500">Displayed ELO</div>
-                    <div class="font-mono text-2xl font-bold text-white tabular-nums">362</div>
-                  </div>
-                </div>
-                <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 flex items-start justify-between gap-4">
-                  <div class="space-y-1">
-                    <div class="font-mono text-xs font-bold text-[#00F0FF]">Contest #4 (Example) · Backend Seed: 500</div>
-                    <p class="text-xs leading-relaxed text-slate-400">Rating converges smoothly toward true competitive performance.</p>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="font-mono text-[10px] text-slate-500">Displayed ELO</div>
-                    <div class="font-mono text-2xl font-bold text-white tabular-nums">448</div>
-                  </div>
-                </div>
-                <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-5 flex items-start justify-between gap-4">
-                  <div class="space-y-1">
-                    <div class="font-mono text-xs font-bold text-[#00F0FF]">Contest #6 (Example) · Backend Seed: Calibrated</div>
-                    <p class="text-xs leading-relaxed text-slate-400">5–6 contest calibration window completes; rating stabilizes.</p>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="font-mono text-[10px] text-slate-500">Displayed ELO</div>
-                    <div class="font-mono text-2xl font-bold text-white tabular-nums">564</div>
-                  </div>
+
+                <div class="w-full overflow-x-auto">
+                  <svg
+                    id="elo-convergence-svg"
+                    viewBox="0 0 860 310"
+                    class="w-full min-w-[540px] h-auto select-none"
+                    role="img"
+                    aria-label="Animated SVG chart showing Championship ELO converging from 0 to 564 across Contests 1 to 6 against the 500 System Expectation Seed threshold line."
+                  >
+                    <defs>
+                      <linearGradient id="elo-curve-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#8B5CF6" />
+                        <stop offset="55%" stop-color="#00F0FF" />
+                        <stop offset="100%" stop-color="#F59E0B" />
+                      </linearGradient>
+                      <linearGradient id="elo-area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="rgba(0, 240, 255, 0.28)" />
+                        <stop offset="65%" stop-color="rgba(139, 92, 246, 0.08)" />
+                        <stop offset="100%" stop-color="rgba(3, 5, 12, 0)" />
+                      </linearGradient>
+                      <filter id="elo-glow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="4" result="blur" />
+                        <feMerge>
+                          <feMergeNode in="blur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
+
+                    <!-- Y-Axis Gridlines -->
+                    <g stroke="rgba(148, 163, 184, 0.14)" stroke-width="1">
+                      <line x1="68" y1="258" x2="816" y2="258" />
+                      <line x1="68" y1="203" x2="816" y2="203" />
+                      <line x1="68" y1="149" x2="816" y2="149" />
+                      <line x1="68" y1="94" x2="816" y2="94" />
+                      <line x1="68" y1="39" x2="816" y2="39" />
+                    </g>
+
+                    <!-- Y-Axis Labels -->
+                    <g font-family="JetBrains Mono, monospace" font-size="11" fill="#64748B" text-anchor="end">
+                      <text x="56" y="262">0</text>
+                      <text x="56" y="207">150</text>
+                      <text x="56" y="153">300</text>
+                      <text x="56" y="98">450</text>
+                      <text x="56" y="43">600</text>
+                    </g>
+
+                    <!-- 500 System Expectation Seed Dashed Threshold Line (y = 76) -->
+                    <line
+                      x1="68"
+                      y1="76"
+                      x2="816"
+                      y2="76"
+                      stroke="#8B5CF6"
+                      stroke-width="1.75"
+                      stroke-dasharray="7 6"
+                      opacity="0.9"
+                    />
+                    <rect x="576" y="51" width="234" height="21" rx="6" fill="rgba(139, 92, 246, 0.2)" stroke="rgba(139, 92, 246, 0.55)" />
+                    <text
+                      x="693"
+                      y="65"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="10.5"
+                      font-weight="600"
+                      fill="#C4B5FD"
+                      text-anchor="middle"
+                    >
+                      500 System Expectation Seed
+                    </text>
+
+                    <!-- Vertical Active Milestone Hairline -->
+                    <line
+                      id="elo-active-guide"
+                      x1="790"
+                      y1="39"
+                      x2="790"
+                      y2="258"
+                      stroke="rgba(0, 240, 255, 0.35)"
+                      stroke-width="1.25"
+                      stroke-dasharray="4 4"
+                    />
+
+                    <!-- Area Fill Under Convergence Curve -->
+                    <path
+                      class="ae-chart-area"
+                      d="M 90 258 C 145 244, 175 232, 230 215 C 285 198, 315 186, 370 169 C 425 152, 455 139, 510 126 C 565 113, 595 107, 650 95 C 705 83, 735 67, 790 52 L 790 258 L 90 258 Z"
+                      fill="url(#elo-area-grad)"
+                    />
+
+                    <!-- Glowing Animated Trajectory Curve -->
+                    <path
+                      class="ae-chart-curve"
+                      d="M 90 258 C 145 244, 175 232, 230 215 C 285 198, 315 186, 370 169 C 425 152, 455 139, 510 126 C 565 113, 595 107, 650 95 C 705 83, 735 67, 790 52"
+                      fill="none"
+                      stroke="url(#elo-curve-grad)"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                      filter="url(#elo-glow)"
+                    />
+
+                    <!-- Interactive Milestone Nodes -->
+                    <g data-elo-node="0" tabindex="0" role="button" aria-label="Pre-Round: Displayed ELO 0, Backend Seed 500" class="cursor-pointer focus:outline-none">
+                      <circle cx="90" cy="258" r="14" fill="rgba(0, 240, 255, 0.14)" class="ae-chart-node-pulse" />
+                      <circle cx="90" cy="258" r="6" fill="#03050C" stroke="#8B5CF6" stroke-width="2.5" data-node-dot />
+                      <text x="90" y="241" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#E2E8F0" text-anchor="middle">0</text>
+                      <text x="90" y="284" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#94A3B8" text-anchor="middle">Pre-Round</text>
+                    </g>
+
+                    <g data-elo-node="1" tabindex="0" role="button" aria-label="Contest 1: Displayed ELO 118, Backend Seed 500" class="cursor-pointer focus:outline-none">
+                      <circle cx="230" cy="215" r="14" fill="rgba(0, 240, 255, 0.14)" class="ae-chart-node-pulse" />
+                      <circle cx="230" cy="215" r="6" fill="#03050C" stroke="#00F0FF" stroke-width="2.5" data-node-dot />
+                      <text x="230" y="198" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#E2E8F0" text-anchor="middle">118</text>
+                      <text x="230" y="284" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#94A3B8" text-anchor="middle">Contest #1</text>
+                    </g>
+
+                    <g data-elo-node="2" tabindex="0" role="button" aria-label="Contest 2: Displayed ELO 245, Backend Seed 500" class="cursor-pointer focus:outline-none">
+                      <circle cx="370" cy="169" r="14" fill="rgba(0, 240, 255, 0.14)" class="ae-chart-node-pulse" />
+                      <circle cx="370" cy="169" r="6" fill="#03050C" stroke="#00F0FF" stroke-width="2.5" data-node-dot />
+                      <text x="370" y="152" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#E2E8F0" text-anchor="middle">245</text>
+                      <text x="370" y="284" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#94A3B8" text-anchor="middle">Contest #2</text>
+                    </g>
+
+                    <g data-elo-node="3" tabindex="0" role="button" aria-label="Contest 3: Displayed ELO 362, Backend Seed 500" class="cursor-pointer focus:outline-none">
+                      <circle cx="510" cy="126" r="14" fill="rgba(0, 240, 255, 0.14)" class="ae-chart-node-pulse" />
+                      <circle cx="510" cy="126" r="6" fill="#03050C" stroke="#00F0FF" stroke-width="2.5" data-node-dot />
+                      <text x="510" y="109" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#E2E8F0" text-anchor="middle">362</text>
+                      <text x="510" y="284" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#94A3B8" text-anchor="middle">Contest #3</text>
+                    </g>
+
+                    <g data-elo-node="4" tabindex="0" role="button" aria-label="Contest 4: Displayed ELO 448, Backend Seed 500" class="cursor-pointer focus:outline-none">
+                      <circle cx="650" cy="95" r="14" fill="rgba(0, 240, 255, 0.14)" class="ae-chart-node-pulse" />
+                      <circle cx="650" cy="95" r="6" fill="#03050C" stroke="#00F0FF" stroke-width="2.5" data-node-dot />
+                      <text x="650" y="78" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#E2E8F0" text-anchor="middle">448</text>
+                      <text x="650" y="284" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#94A3B8" text-anchor="middle">Contest #4</text>
+                    </g>
+
+                    <g data-elo-node="5" tabindex="0" role="button" aria-label="Contest 6: Displayed ELO 564 Calibrated" class="cursor-pointer focus:outline-none">
+                      <circle cx="790" cy="52" r="16" fill="rgba(245, 158, 11, 0.2)" class="ae-chart-node-pulse" />
+                      <circle cx="790" cy="52" r="7" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2" data-node-dot />
+                      <text x="790" y="34" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#F59E0B" text-anchor="middle">564</text>
+                      <text x="790" y="284" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#F59E0B" text-anchor="middle">Contest #6</text>
+                    </g>
+                  </svg>
                 </div>
               </div>
+
+              <!-- Interactive Milestone Selector Pills + Verbatim Semantic Details -->
+              <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+                <button type="button" data-elo-pill="0" class="ae-tab-3d rounded-xl border border-white/10 bg-[#03050C]/80 p-3 text-left transition-all cursor-pointer hover:border-cyan-400/45">
+                  <div class="font-mono text-[11px] font-semibold text-[#00F0FF]">Pre-Round</div>
+                  <div class="font-mono text-base font-bold text-white tabular-nums mt-0.5">0 <span class="text-[10px] font-normal text-slate-400">ELO</span></div>
+                  <div class="font-mono text-[10px] text-slate-400">Seed: 500</div>
+                </button>
+                <button type="button" data-elo-pill="1" class="ae-tab-3d rounded-xl border border-white/10 bg-[#03050C]/80 p-3 text-left transition-all cursor-pointer hover:border-cyan-400/45">
+                  <div class="font-mono text-[11px] font-semibold text-[#00F0FF]">Contest #1</div>
+                  <div class="font-mono text-base font-bold text-white tabular-nums mt-0.5">118 <span class="text-[10px] font-normal text-slate-400">ELO</span></div>
+                  <div class="font-mono text-[10px] text-slate-400">Seed: 500</div>
+                </button>
+                <button type="button" data-elo-pill="2" class="ae-tab-3d rounded-xl border border-white/10 bg-[#03050C]/80 p-3 text-left transition-all cursor-pointer hover:border-cyan-400/45">
+                  <div class="font-mono text-[11px] font-semibold text-[#00F0FF]">Contest #2</div>
+                  <div class="font-mono text-base font-bold text-white tabular-nums mt-0.5">245 <span class="text-[10px] font-normal text-slate-400">ELO</span></div>
+                  <div class="font-mono text-[10px] text-slate-400">Seed: 500</div>
+                </button>
+                <button type="button" data-elo-pill="3" class="ae-tab-3d rounded-xl border border-white/10 bg-[#03050C]/80 p-3 text-left transition-all cursor-pointer hover:border-cyan-400/45">
+                  <div class="font-mono text-[11px] font-semibold text-[#00F0FF]">Contest #3</div>
+                  <div class="font-mono text-base font-bold text-white tabular-nums mt-0.5">362 <span class="text-[10px] font-normal text-slate-400">ELO</span></div>
+                  <div class="font-mono text-[10px] text-slate-400">Seed: 500</div>
+                </button>
+                <button type="button" data-elo-pill="4" class="ae-tab-3d rounded-xl border border-white/10 bg-[#03050C]/80 p-3 text-left transition-all cursor-pointer hover:border-cyan-400/45">
+                  <div class="font-mono text-[11px] font-semibold text-[#00F0FF]">Contest #4</div>
+                  <div class="font-mono text-base font-bold text-white tabular-nums mt-0.5">448 <span class="text-[10px] font-normal text-slate-400">ELO</span></div>
+                  <div class="font-mono text-[10px] text-slate-400">Seed: 500</div>
+                </button>
+                <button type="button" data-elo-pill="5" aria-pressed="true" class="ae-tab-3d rounded-xl border border-[#F59E0B]/60 bg-[#F59E0B]/12 p-3 text-left transition-all cursor-pointer shadow-[0_0_20px_-6px_rgba(245,158,11,0.35)]">
+                  <div class="font-mono text-[11px] font-semibold text-[#F59E0B]">Contest #6</div>
+                  <div class="font-mono text-base font-bold text-white tabular-nums mt-0.5">564 <span class="text-[10px] font-normal text-amber-200">ELO</span></div>
+                  <div class="font-mono text-[10px] text-[#F59E0B]">Calibrated</div>
+                </button>
+              </div>
+
+              <ol class="sr-only" aria-label="Championship ELO Milestone Summary">
+                <li>Pre-Round · Backend Seed: 500 — Displayed ELO: 0. Displays 0 visibly while backend anchors System Expectation at 500.</li>
+                <li>Contest #1 (Example) · Backend Seed: 500 — Displayed ELO: 118. Illustrative settlement after All Papers Passed against the 500 backend seed.</li>
+                <li>Contest #2 (Example) · Backend Seed: 500 — Displayed ELO: 245. Illustrative calibration step after second verified round.</li>
+                <li>Contest #3 (Example) · Backend Seed: 500 — Displayed ELO: 362. Backend expectation dynamically refines as match history builds.</li>
+                <li>Contest #4 (Example) · Backend Seed: 500 — Displayed ELO: 448. Rating converges smoothly toward true competitive performance.</li>
+                <li>Contest #6 (Example) · Backend Seed: Calibrated — Displayed ELO: 564. 5–6 contest calibration window completes; rating stabilizes.</li>
+              </ol>
             </div>
 
-            <!-- 5-Layer Anti-Cheat Contract -->
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-6">
+            <!-- 5-Layer Anti-Cheat Contract (Asymmetrical Bento Grid) -->
+            <div data-reveal class="ae-glass rounded-2xl p-6 sm:p-8 space-y-6">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                 <h3 class="font-display text-xl font-bold text-white">5-Layer Anti-Cheat Contract</h3>
                 <span class="font-mono text-xs text-slate-400">Enforced Across All 4 BdMO Warm-Up Divisions</span>
               </div>
-              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2 ae-glass-hover">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                <div data-reveal data-reveal-delay="30" class="lg:col-span-7 rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2 ae-tilt-card">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Layer 01</div>
                   <div class="font-display text-base font-bold text-white">Deterministic @handle Shuffling</div>
                   <p class="text-sm leading-relaxed text-slate-400">Problem sequence and MCQ option permutations are seeded uniquely per @handle so no two nearby competitors share identical option keys.</p>
                 </div>
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2 ae-glass-hover">
+                <div data-reveal data-reveal-delay="70" class="lg:col-span-5 rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2 ae-tilt-card ae-tilt-violet">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Layer 02</div>
                   <div class="font-display text-base font-bold text-white">Hidden Problem Codes (P4A, 7B)</div>
                   <p class="text-sm leading-relaxed text-slate-400">Internal archive &amp; competition codes such as P4A or 7B stay concealed throughout live and virtual play, unlocking only in public Standings.</p>
                 </div>
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2 ae-glass-hover">
+                <div data-reveal data-reveal-delay="110" class="lg:col-span-4 rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2 ae-tilt-card">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Layer 03</div>
                   <div class="font-display text-base font-bold text-white">Copy-Paste &amp; Tab-Switch Telemetry</div>
                   <p class="text-sm leading-relaxed text-slate-400">Arena editor logs clipboard paste attempts and focus-loss tab transitions, issuing instant in-arena warnings to preserve round integrity.</p>
                 </div>
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2 ae-glass-hover">
+                <div data-reveal data-reveal-delay="150" class="lg:col-span-4 rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2 ae-tilt-card ae-tilt-amber">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Layer 04</div>
                   <div class="font-display text-base font-bold text-white">Handwritten @handle Watermark</div>
                   <p class="text-sm leading-relaxed text-slate-400">Every uploaded Secondary and Higher Secondary proof photo must display the solver’s @handle written clearly in ink at the top of the sheet.</p>
                 </div>
-                <div class="md:col-span-2 rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2 ae-glass-hover">
+                <div data-reveal data-reveal-delay="190" class="lg:col-span-4 rounded-2xl border border-cyan-400/25 bg-[#03050C]/80 p-6 space-y-2 ae-tilt-card">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Layer 05</div>
                   <div class="font-display text-base font-bold text-white">Community Hacking + 2-Tier Appeals</div>
                   <p class="text-sm leading-relaxed text-slate-400">Post-contest peer hacking flags flawed proofs, backed by a Tier-1 Appeal and a binding Prime Sovereign Escalation (Re-Appeal) review.</p>
@@ -841,14 +1011,14 @@
           </section>
 
           <!-- 4. COMPETITOR PRE-CONTEST CHECKLIST & INTEGRITY CONTRACT -->
-          <section class="space-y-8">
+          <section data-reveal class="space-y-8">
             <div class="space-y-1.5">
               <div class="font-mono text-xs font-medium text-[#F59E0B]">04. Matchday Readiness &amp; Verified Standings</div>
               <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Competitor Pre-Contest Checklist &amp; Contract</h2>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+              <div data-reveal data-reveal-delay="40" class="lg:col-span-5 ae-glass ae-tilt-card rounded-2xl p-6 sm:p-8 space-y-4">
                 <div class="font-mono text-xs font-semibold text-[#00F0FF]">Pre-Round Preparation Checklist</div>
                 <h3 class="font-display text-xl font-bold text-white">Before the Arena Clock Starts</h3>
                 <ul class="space-y-3 text-sm text-slate-300">
@@ -867,7 +1037,7 @@
                 </ul>
               </div>
 
-              <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-4">
+              <div data-reveal data-reveal-delay="100" class="lg:col-span-7 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-6 sm:p-8 space-y-4">
                 <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Integrity Telemetry &amp; Standings Settlement</div>
                 <h3 class="font-display text-xl font-bold text-white">Fair-Play Enforcement &amp; Official Ranks</h3>
                 <ul class="space-y-3 text-sm text-slate-300">

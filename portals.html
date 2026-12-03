@@ -315,43 +315,48 @@
             </ol>
           </nav>
 
-          <!-- Page Header -->
-          <section class="space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="space-y-2">
-                <div class="font-mono text-xs font-medium text-[#00F0FF]">
-                  V1.0 Architecture &amp; Interactive Portals Explorer
+          <!-- Page Header with 3D Ambient Geometry Canvas -->
+          <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#03050C]/35 p-6 sm:p-8 lg:p-10">
+            <canvas id="hero-3d-canvas" data-hero-3d="subpage" aria-hidden="true"></canvas>
+            <div class="ae-spotlight-orb-cyan -top-24 -right-24 h-80 w-80 opacity-65" aria-hidden="true"></div>
+            <div class="ae-spotlight-orb-violet -bottom-24 -left-24 h-80 w-80 opacity-60" aria-hidden="true"></div>
+            <div class="relative z-10 space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="font-mono text-xs font-medium text-[#00F0FF]">
+                    V1.0 Architecture &amp; Interactive Portals Explorer
+                  </div>
+                  <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
+                    Four Specialized Portals. One Unified @handle.
+                  </h1>
                 </div>
-                <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
-                  Four Specialized Portals. One Unified @handle.
-                </h1>
+                <a
+                  href="index.html"
+                  class="ae-btn-secondary inline-flex min-h-[44px] items-center self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 whitespace-nowrap"
+                >
+                  ← Back to Home
+                </a>
               </div>
-              <a
-                href="index.html"
-                class="ae-btn-secondary inline-flex min-h-[44px] items-center self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 whitespace-nowrap"
-              >
-                ← Back to Home
-              </a>
+              <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                Inspect the exact Dec 16, 2026 V1.0 Genesis rollout (<span class="font-mono text-[#00F0FF]">#00</span>,
+                <span class="font-mono text-[#00F0FF]">#06</span>, <span class="font-mono text-[#8B5CF6]">#07</span>)
+                and the Dec 20, 2026 V1.1 creator studio (<span class="font-mono text-[#F59E0B]">#10</span>).
+                Each portal runs as an isolated micro-frontend bound together by your permanent <span class="font-mono text-white">@handle</span>.
+              </p>
             </div>
-            <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Inspect the exact Dec 16, 2026 V1.0 Genesis rollout (<span class="font-mono text-[#00F0FF]">#00</span>,
-              <span class="font-mono text-[#00F0FF]">#06</span>, <span class="font-mono text-[#8B5CF6]">#07</span>)
-              and the Dec 20, 2026 V1.1 creator studio (<span class="font-mono text-[#F59E0B]">#10</span>).
-              Each portal runs as an isolated micro-frontend bound together by your permanent <span class="font-mono text-white">@handle</span>.
-            </p>
           </section>
 
           <!-- Compact Portal Selector Matrix -->
-          <nav aria-label="Portal Explorer Tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <nav aria-label="Portal Explorer Tabs" data-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <button
               type="button"
               data-portal-tab="portal-00"
               aria-pressed="true"
-              class="ae-glass ae-glass-hover text-left rounded-2xl p-5 min-h-[44px] cursor-pointer border-cyan-400/70 bg-cyan-400/12 shadow-[0_12px_36px_-12px_rgba(0,240,255,0.3)]"
+              class="ae-glass ae-glass-hover ae-tilt-card ae-tab-3d text-left rounded-2xl p-5 min-h-[44px] cursor-pointer border-cyan-400/70 bg-cyan-400/12 shadow-[0_12px_36px_-12px_rgba(0,240,255,0.3)]"
             >
               <div class="flex items-center justify-between font-mono text-xs">
                 <span class="text-[#00F0FF] font-semibold">Portal #00</span>
-                <span class="text-slate-400">Dec 16, 2026</span>
+                <span class="ae-bento-badge rounded-md border border-cyan-400/30 bg-[#03050C]/70 px-2 py-0.5 text-[11px] text-slate-300">Dec 16, 2026</span>
               </div>
               <div class="mt-2 font-display text-lg font-bold text-white">Genesis Core</div>
               <div class="mt-1 font-mono text-xs text-slate-400 truncate">arithmoedge.com · V1.0 Core</div>
@@ -361,11 +366,11 @@
               type="button"
               data-portal-tab="portal-06"
               aria-pressed="false"
-              class="ae-glass ae-glass-hover text-left rounded-2xl p-5 min-h-[44px] cursor-pointer"
+              class="ae-glass ae-glass-hover ae-tilt-card ae-tab-3d text-left rounded-2xl p-5 min-h-[44px] cursor-pointer"
             >
               <div class="flex items-center justify-between font-mono text-xs">
                 <span class="text-[#00F0FF] font-semibold">Portal #06</span>
-                <span class="text-slate-400">Dec 16, 2026</span>
+                <span class="ae-bento-badge rounded-md border border-white/10 bg-[#03050C]/70 px-2 py-0.5 text-[11px] text-slate-400">Dec 16, 2026</span>
               </div>
               <div class="mt-2 font-display text-lg font-bold text-white">Contest Portal</div>
               <div class="mt-1 font-mono text-xs text-slate-400 truncate">contests.arithmoedge.com · V1.0 Core</div>
@@ -375,11 +380,11 @@
               type="button"
               data-portal-tab="portal-07"
               aria-pressed="false"
-              class="ae-glass ae-glass-hover text-left rounded-2xl p-5 min-h-[44px] cursor-pointer"
+              class="ae-glass ae-glass-hover ae-tilt-card ae-tilt-violet ae-tab-3d text-left rounded-2xl p-5 min-h-[44px] cursor-pointer"
             >
               <div class="flex items-center justify-between font-mono text-xs">
                 <span class="text-[#8B5CF6] font-semibold">Portal #07</span>
-                <span class="text-slate-400">Dec 16, 2026</span>
+                <span class="ae-bento-badge rounded-md border border-white/10 bg-[#03050C]/70 px-2 py-0.5 text-[11px] text-slate-400">Dec 16, 2026</span>
               </div>
               <div class="mt-2 font-display text-lg font-bold text-white">Public Standings</div>
               <div class="mt-1 font-mono text-xs text-slate-400 truncate">standings.arithmoedge.com · V1.0 Core</div>
@@ -389,11 +394,11 @@
               type="button"
               data-portal-tab="portal-10"
               aria-pressed="false"
-              class="ae-glass ae-glass-hover text-left rounded-2xl p-5 min-h-[44px] cursor-pointer"
+              class="ae-glass ae-glass-hover ae-tilt-card ae-tilt-amber ae-tab-3d text-left rounded-2xl p-5 min-h-[44px] cursor-pointer"
             >
               <div class="flex items-center justify-between font-mono text-xs">
                 <span class="text-[#F59E0B] font-semibold">Portal #10</span>
-                <span class="text-slate-400">Dec 20, 2026</span>
+                <span class="ae-bento-badge rounded-md border border-white/10 bg-[#03050C]/70 px-2 py-0.5 text-[11px] text-slate-400">Dec 20, 2026</span>
               </div>
               <div class="mt-2 font-display text-lg font-bold text-white">Forge Studio</div>
               <div class="mt-1 font-mono text-xs text-slate-400 truncate">forge.arithmoedge.com · V1.1 Expansion</div>
@@ -404,7 +409,8 @@
           <!-- PORTAL #00 · GENESIS CORE                                       -->
           <!-- =============================================================== -->
           <section id="portal-00" data-portal-panel="portal-00" class="ae-fade-up space-y-8">
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
+            <div class="relative ae-glass ae-spotlight-card rounded-2xl p-6 sm:p-8 space-y-8 border-cyan-400/20">
+              <div class="ae-spotlight-orb-cyan -top-24 left-1/3 h-80 w-80 opacity-45" aria-hidden="true"></div>
               <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-white/10 pb-6">
                 <div class="space-y-2">
                   <div class="font-mono text-xs text-[#00F0FF]">Portal #00 · arithmoedge.com · Launches Dec 16, 2026</div>
@@ -419,23 +425,23 @@
                 </div>
               </div>
 
-              <!-- Auth Flow + Handle Policy -->
-              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/75 p-6 sm:p-8 space-y-5">
+              <!-- Auth Flow + Handle Policy (Asymmetrical Bento) -->
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                <div class="lg:col-span-7 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/75 p-6 sm:p-8 space-y-5">
                   <div class="flex flex-wrap items-center justify-between gap-3">
                     <h3 class="font-display text-lg font-bold text-white">Dual-Stage Authentication</h3>
                     <div class="flex items-center gap-1 rounded-xl bg-slate-900/90 p-1 border border-white/10">
                       <button
                         type="button"
                         data-auth-stage="1"
-                        class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer bg-[#00F0FF] text-[#03050C]"
+                        class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer bg-[#00F0FF] text-[#03050C]"
                       >
                         Stage 1: Gmail Mint
                       </button>
                       <button
                         type="button"
                         data-auth-stage="2"
-                        class="min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer text-slate-300 hover:text-white"
+                        class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer text-slate-300 hover:text-white"
                       >
                         Stage 2: Portal Login
                       </button>
@@ -491,7 +497,7 @@
                   </div>
                 </div>
 
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/75 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                <div class="lg:col-span-5 ae-tilt-card ae-tilt-amber rounded-2xl border border-white/10 bg-[#03050C]/75 p-6 sm:p-8 flex flex-col justify-between space-y-5">
                   <div class="space-y-2.5">
                     <div class="font-mono text-xs font-semibold text-[#F59E0B]">Handle Governance Policy</div>
                     <h3 class="font-display text-lg font-bold text-white">Immutable at Launch · Predictable Windows</h3>
@@ -517,15 +523,15 @@
               </div>
 
               <!-- Interactive 5-Tab Core Navbar Preview -->
-              <div class="rounded-2xl border border-white/10 bg-[#03050C]/90 overflow-hidden">
+              <div class="relative ae-spotlight-card rounded-2xl border border-white/10 bg-[#03050C]/90 overflow-hidden">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4 bg-slate-950/80">
                   <div class="font-mono text-xs font-semibold text-white">Portal #00 Live Shell Preview</div>
                   <div class="flex flex-wrap items-center gap-1.5" role="tablist">
-                    <button type="button" data-core-nav="Home" class="min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-white">Home</button>
-                    <button type="button" data-core-nav="Active Portals" class="min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-white">Active Portals</button>
-                    <button type="button" data-core-nav="Changelog" class="min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-white">Changelog</button>
-                    <button type="button" data-core-nav="Profile" class="min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C] font-semibold">Profile</button>
-                    <button type="button" data-core-nav="Issue Report" class="min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-white">Issue Report</button>
+                    <button type="button" data-core-nav="Home" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-white">Home</button>
+                    <button type="button" data-core-nav="Active Portals" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-white">Active Portals</button>
+                    <button type="button" data-core-nav="Changelog" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-white">Changelog</button>
+                    <button type="button" data-core-nav="Profile" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C] font-semibold">Profile</button>
+                    <button type="button" data-core-nav="Issue Report" class="ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-white">Issue Report</button>
                   </div>
                 </div>
                 <div class="p-6 sm:p-8 ae-fade-up">
@@ -634,23 +640,23 @@
             </div>
 
             <!-- Deep Dive (#00) -->
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
+            <div data-reveal class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
               <div class="space-y-2 border-b border-white/10 pb-5">
                 <div class="font-mono text-xs text-[#00F0FF]">3-Step Competitor &amp; System Walkthrough</div>
                 <h3 class="font-display text-xl font-bold text-white sm:text-2xl">Portal #00 · 3-Step Identity &amp; SSO Journey</h3>
               </div>
-              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                <div class="lg:col-span-5 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 01</div>
                   <div class="font-display text-lg font-bold text-white">Gmail Verification &amp; Permanent @handle Mint</div>
                   <p class="text-sm leading-relaxed text-slate-300">New competitors onboard exclusively on arithmoedge.com by verifying Gmail, locking a permanent @handle, setting a hashed password, and binding their school or college.</p>
                 </div>
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+                <div class="lg:col-span-7 ae-tilt-card ae-tilt-violet rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 02</div>
                   <div class="font-display text-lg font-bold text-white">Cross-Portal @handle + Password SSO</div>
                   <p class="text-sm leading-relaxed text-slate-300">Once minted, every sibling subdomain (#06 Contests, #07 Standings, #10 Forge Studio) authenticates seamlessly via @handle + Password without repeat onboarding.</p>
                 </div>
-                <div class="md:col-span-2 rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+                <div class="lg:col-span-12 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 03</div>
                   <div class="font-display text-lg font-bold text-white">Unified Telemetry, Changelog &amp; Issue Diagnostics</div>
                   <p class="text-sm leading-relaxed text-slate-300">Inspect Championship ELO (starts at 0) alongside Overall All-Rounder (starts at 100), track daily engineering patches in Changelog, or file bug diagnostics.</p>
@@ -658,12 +664,12 @@
               </div>
               <div class="space-y-4 border-t border-white/10 pt-6">
                 <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Key Architectural Highlights (#00 Core)</div>
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                  <div class="rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                  <div class="lg:col-span-7 ae-tilt-card ae-tilt-amber rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
                     <h4 class="font-display text-base font-bold text-white">Immutable Launch Handle &amp; Scheduled Rename Windows</h4>
                     <p class="text-sm leading-relaxed text-slate-400">Handles lock at V1.0 launch to prevent leaderboard spoofing. Free changes open strictly for 7 days post-registration and annually Jan 1–7; off-window edits carry a $1 anti-spam fee.</p>
                   </div>
-                  <div class="rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
+                  <div class="lg:col-span-5 ae-tilt-card ae-tilt-violet rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
                     <h4 class="font-display text-base font-bold text-white">5-Tab Persistent Core Shell &amp; Dual-ELO Profile</h4>
                     <p class="text-sm leading-relaxed text-slate-400">Clean 5-tab navigation (Home, Active Portals, Changelog, Profile, Issue Report) surfaces verified cohort badges, 60-second Guest Duel access, and real-time ELO separation.</p>
                   </div>
@@ -692,11 +698,11 @@
                   </span>
                 </div>
 
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
                   <button
                     type="button"
                     data-contest-pick="bdmo-primary-2026"
-                    class="ae-glass-hover text-left rounded-2xl border p-6 transition-all cursor-pointer border-cyan-400/60 bg-cyan-400/10 shadow-[0_12px_36px_-10px_rgba(0,240,255,0.22)]"
+                    class="lg:col-span-5 ae-glass-hover ae-tilt-card ae-tab-3d text-left rounded-2xl border p-6 transition-all cursor-pointer border-cyan-400/60 bg-cyan-400/10 shadow-[0_12px_36px_-10px_rgba(0,240,255,0.22)]"
                   >
                     <div class="font-mono text-xs text-[#00F0FF]">Dec 21, 2026 · 60 Mins</div>
                     <div class="mt-1.5 font-display text-lg font-bold text-white">BdMO Warm-Up Contest : Primary Category</div>
@@ -706,7 +712,7 @@
                   <button
                     type="button"
                     data-contest-pick="bdmo-junior-2026"
-                    class="ae-glass-hover text-left rounded-2xl border p-6 transition-all cursor-pointer border-white/10 bg-[#03050C]/75 hover:border-cyan-400/40"
+                    class="lg:col-span-7 ae-glass-hover ae-tilt-card ae-tilt-violet ae-tab-3d text-left rounded-2xl border p-6 transition-all cursor-pointer border-white/10 bg-[#03050C]/75 hover:border-cyan-400/40"
                   >
                     <div class="font-mono text-xs text-[#00F0FF]">Dec 21, 2026 · 75 Mins</div>
                     <div class="mt-1.5 font-display text-lg font-bold text-white">BdMO Warm-Up Contest : Junior Category</div>
@@ -716,7 +722,7 @@
                   <button
                     type="button"
                     data-contest-pick="bdmo-secondary-2026"
-                    class="md:col-span-2 ae-glass-hover text-left rounded-2xl border p-6 transition-all cursor-pointer border-white/10 bg-[#03050C]/75 hover:border-cyan-400/40"
+                    class="lg:col-span-12 ae-glass-hover ae-tilt-card ae-tilt-amber ae-tab-3d text-left rounded-2xl border p-6 transition-all cursor-pointer border-white/10 bg-[#03050C]/75 hover:border-cyan-400/40"
                   >
                     <div class="font-mono text-xs text-[#00F0FF]">Dec 22, 2026 · 100m (Sec) / 120m (HS)</div>
                     <div class="mt-1.5 font-display text-lg font-bold text-white">BdMO Warm-Up Contest : Secondary &amp; HS Categories</div>
@@ -726,23 +732,24 @@
               </div>
 
               <!-- Spacious Toph-Style Arena Preview -->
-              <div class="ae-glass rounded-2xl overflow-hidden">
-                <div class="flex flex-col justify-between gap-4 border-b border-white/10 bg-slate-950/80 px-6 py-5 lg:flex-row lg:items-center">
+              <div class="relative ae-glass ae-spotlight-card rounded-2xl overflow-hidden border-cyan-400/20">
+                <div class="ae-spotlight-orb-cyan -top-20 right-1/4 h-72 w-72 opacity-40" aria-hidden="true"></div>
+                <div class="relative z-10 flex flex-col justify-between gap-4 border-b border-white/10 bg-slate-950/80 px-6 py-5 lg:flex-row lg:items-center">
                   <div>
                     <div id="arena-selected-contest-name" class="font-mono text-xs text-[#F59E0B]">Interactive Preview · BdMO Warm-Up Contest : Primary Category</div>
                     <h3 class="font-display text-xl font-bold text-white">Toph-Style Contest Contract &amp; Live Arena</h3>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5 rounded-xl bg-[#03050C] p-1 border border-white/10">
-                    <button type="button" data-arena-mode="contract" class="min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C]">1. Contract</button>
-                    <button type="button" data-arena-mode="arena" class="min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">2. Live Arena</button>
-                    <button type="button" data-arena-mode="hacking" class="min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">3. Hacking &amp; Appeals</button>
+                    <button type="button" data-arena-mode="contract" class="ae-tab-3d min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C]">1. Contract</button>
+                    <button type="button" data-arena-mode="arena" class="ae-tab-3d min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">2. Live Arena</button>
+                    <button type="button" data-arena-mode="hacking" class="ae-tab-3d min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">3. Hacking &amp; Appeals</button>
                   </div>
                 </div>
 
-                <div class="p-6 sm:p-8 ae-fade-up">
+                <div class="relative z-10 p-6 sm:p-8 ae-fade-up">
                   <!-- Mode 1: Contract -->
-                  <div data-arena-panel="contract" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                    <div class="space-y-4">
+                  <div data-arena-panel="contract" class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                    <div class="lg:col-span-7 space-y-4">
                       <div class="font-mono text-xs text-[#00F0FF]">Contest Landing &amp; Integrity Contract</div>
                       <h4 id="contract-contest-title" class="font-display text-2xl font-bold text-white">BdMO Warm-Up Contest : Primary Category</h4>
                       <p id="contract-contest-meta" class="text-sm text-slate-300">Dec 21, 2026 · 60 Mins · Grades 3–5 · 8 Problems</p>
@@ -753,7 +760,7 @@
                         <p>3. A 2-minute chess-style grace window opens after main time strictly for proof photo uploads.</p>
                       </div>
                     </div>
-                    <div class="rounded-2xl border border-white/10 bg-[#03050C]/85 p-6 flex flex-col justify-between space-y-6">
+                    <div class="lg:col-span-5 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/85 p-6 flex flex-col justify-between space-y-6">
                       <div class="space-y-2">
                         <div class="font-mono text-xs text-slate-400">Instant @handle Eligibility Check</div>
                         <div class="font-mono text-lg font-bold text-white">@rayaan_ae</div>
@@ -774,8 +781,8 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#03050C] px-4 py-3 text-xs">
                       <div class="flex flex-wrap items-center gap-2 font-mono">
                         <span class="text-slate-400">Shuffled for:</span>
-                        <button type="button" data-shuffle-handle="@euler_2026" class="min-h-[34px] rounded-lg px-2.5 py-1 cursor-pointer bg-cyan-400/20 text-[#00F0FF]">@euler_2026</button>
-                        <button type="button" data-shuffle-handle="@gauss_bd" class="min-h-[34px] rounded-lg px-2.5 py-1 cursor-pointer text-slate-400 hover:text-white">@gauss_bd</button>
+                        <button type="button" data-shuffle-handle="@euler_2026" class="ae-tab-3d min-h-[34px] rounded-lg px-2.5 py-1 cursor-pointer bg-cyan-400/20 text-[#00F0FF]">@euler_2026</button>
+                        <button type="button" data-shuffle-handle="@gauss_bd" class="ae-tab-3d min-h-[34px] rounded-lg px-2.5 py-1 cursor-pointer text-slate-400 hover:text-white">@gauss_bd</button>
                       </div>
                       <div class="flex flex-wrap items-center gap-3 font-mono">
                         <span class="text-slate-400">2-Min Upload Grace:</span>
@@ -783,7 +790,7 @@
                         <button
                           type="button"
                           id="toggle-grace-demo"
-                          class="min-h-[34px] rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-3 py-1 text-[#F59E0B] cursor-pointer"
+                          class="ae-tab-3d min-h-[34px] rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-3 py-1 text-[#F59E0B] cursor-pointer"
                         >
                           Simulate 2m Grace
                         </button>
@@ -807,28 +814,28 @@
                         </div>
 
                         <div class="flex flex-wrap gap-1.5 border-b border-white/10 pb-3 font-mono text-xs">
-                          <button type="button" data-left-tab="problems" class="min-h-[34px] px-2.5 py-1 rounded-lg capitalize cursor-pointer bg-[#00F0FF] text-[#03050C] font-semibold">problems</button>
-                          <button type="button" data-left-tab="clarifications" class="min-h-[34px] px-2.5 py-1 rounded-lg capitalize cursor-pointer text-slate-400 hover:text-white">clarifications</button>
-                          <button type="button" data-left-tab="standings" class="min-h-[34px] px-2.5 py-1 rounded-lg capitalize cursor-pointer text-slate-400 hover:text-white">standings</button>
-                          <button type="button" data-left-tab="announcements" class="min-h-[34px] px-2.5 py-1 rounded-lg capitalize cursor-pointer text-slate-400 hover:text-white">announcements</button>
+                          <button type="button" data-left-tab="problems" class="ae-tab-3d min-h-[34px] px-2.5 py-1 rounded-lg capitalize cursor-pointer bg-[#00F0FF] text-[#03050C] font-semibold">problems</button>
+                          <button type="button" data-left-tab="clarifications" class="ae-tab-3d min-h-[34px] px-2.5 py-1 rounded-lg capitalize cursor-pointer text-slate-400 hover:text-white">clarifications</button>
+                          <button type="button" data-left-tab="standings" class="ae-tab-3d min-h-[34px] px-2.5 py-1 rounded-lg capitalize cursor-pointer text-slate-400 hover:text-white">standings</button>
+                          <button type="button" data-left-tab="announcements" class="ae-tab-3d min-h-[34px] px-2.5 py-1 rounded-lg capitalize cursor-pointer text-slate-400 hover:text-white">announcements</button>
                         </div>
 
                         <div data-left-panel="problems" class="space-y-2.5">
-                          <button type="button" data-arena-prob="0" class="w-full text-left rounded-xl border p-3.5 text-xs cursor-pointer transition-all border-cyan-400/60 bg-cyan-400/10 text-white">
+                          <button type="button" data-arena-prob="0" class="ae-tab-3d w-full text-left rounded-xl border p-3.5 text-xs cursor-pointer transition-all border-cyan-400/60 bg-cyan-400/10 text-white">
                             <div class="flex justify-between font-mono text-[11px]">
                               <span data-prob-slot class="font-bold text-[#00F0FF]">P1 · 100 pts</span>
                               <span class="text-slate-500">[CODE HIDDEN]</span>
                             </div>
                             <div data-prob-domain class="mt-1 font-medium text-sm">Number Theory</div>
                           </button>
-                          <button type="button" data-arena-prob="1" class="w-full text-left rounded-xl border p-3.5 text-xs cursor-pointer transition-all border-white/10 bg-slate-950/70 text-slate-300 hover:border-white/25">
+                          <button type="button" data-arena-prob="1" class="ae-tab-3d w-full text-left rounded-xl border p-3.5 text-xs cursor-pointer transition-all border-white/10 bg-slate-950/70 text-slate-300 hover:border-white/25">
                             <div class="flex justify-between font-mono text-[11px]">
                               <span data-prob-slot class="font-bold text-[#00F0FF]">P2 · 150 pts</span>
                               <span class="text-slate-500">[CODE HIDDEN]</span>
                             </div>
                             <div data-prob-domain class="mt-1 font-medium text-sm">Combinatorics</div>
                           </button>
-                          <button type="button" data-arena-prob="2" class="w-full text-left rounded-xl border p-3.5 text-xs cursor-pointer transition-all border-white/10 bg-slate-950/70 text-slate-300 hover:border-white/25">
+                          <button type="button" data-arena-prob="2" class="ae-tab-3d w-full text-left rounded-xl border p-3.5 text-xs cursor-pointer transition-all border-white/10 bg-slate-950/70 text-slate-300 hover:border-white/25">
                             <div class="flex justify-between font-mono text-[11px]">
                               <span data-prob-slot class="font-bold text-[#00F0FF]">P3 · 200 pts</span>
                               <span class="text-slate-500">[CODE HIDDEN]</span>
@@ -921,8 +928,8 @@
                   </div>
 
                   <!-- Mode 3: Hacking & Appeals -->
-                  <div data-arena-panel="hacking" class="hidden grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                    <div class="rounded-2xl border border-white/10 bg-[#03050C] p-6 space-y-4">
+                  <div data-arena-panel="hacking" class="hidden grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                    <div class="lg:col-span-7 ae-tilt-card ae-tilt-violet rounded-2xl border border-white/10 bg-[#03050C] p-6 space-y-4">
                       <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                         <span class="text-[#8B5CF6] font-semibold">Post-Contest Peer Hacking Room</span>
                         <span class="text-slate-400">Sample Proof · @sample_solver</span>
@@ -932,19 +939,19 @@
                         <p>"Since 6 divides ab, we immediately conclude 6 divides a without checking gcd(6, b) = 1..."</p>
                       </div>
                       <div class="flex flex-wrap gap-2.5">
-                        <button type="button" data-hack-action="flagged" class="min-h-[40px] rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-4 py-2 font-mono text-xs font-semibold text-[#F59E0B] cursor-pointer">
+                        <button type="button" data-hack-action="flagged" class="ae-tab-3d min-h-[40px] rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-4 py-2 font-mono text-xs font-semibold text-[#F59E0B] cursor-pointer">
                           1. Flag Flawed Proof
                         </button>
-                        <button type="button" data-hack-action="appealed" class="min-h-[40px] rounded-xl border border-[#8B5CF6]/50 bg-[#8B5CF6]/10 px-4 py-2 font-mono text-xs font-semibold text-[#8B5CF6] cursor-pointer">
+                        <button type="button" data-hack-action="appealed" class="ae-tab-3d min-h-[40px] rounded-xl border border-[#8B5CF6]/50 bg-[#8B5CF6]/10 px-4 py-2 font-mono text-xs font-semibold text-[#8B5CF6] cursor-pointer">
                           2. Appeal (5-Tier HQ)
                         </button>
-                        <button type="button" data-hack-action="escalated" class="min-h-[40px] rounded-xl border border-[#00F0FF]/50 bg-[#00F0FF]/10 px-4 py-2 font-mono text-xs font-semibold text-[#00F0FF] cursor-pointer">
+                        <button type="button" data-hack-action="escalated" class="ae-tab-3d min-h-[40px] rounded-xl border border-[#00F0FF]/50 bg-[#00F0FF]/10 px-4 py-2 font-mono text-xs font-semibold text-[#00F0FF] cursor-pointer">
                           3. Re-Appeal (Escalate)
                         </button>
                       </div>
                     </div>
 
-                    <div class="rounded-2xl border border-white/10 bg-[#03050C] p-6 space-y-3 flex flex-col justify-center">
+                    <div class="lg:col-span-5 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C] p-6 space-y-3 flex flex-col justify-center">
                       <div class="font-mono text-xs text-slate-400">2-Tier Appeal Resolution Ledger</div>
                       <div class="font-display text-xl font-bold text-white">
                         Current State: <span id="hack-status-label" class="text-[#00F0FF] capitalize">open</span>
@@ -959,23 +966,23 @@
             </div>
 
             <!-- Deep Dive (#06) -->
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
+            <div data-reveal class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
               <div class="space-y-2 border-b border-white/10 pb-5">
                 <div class="font-mono text-xs text-[#00F0FF]">3-Step Competitor &amp; System Walkthrough</div>
                 <h3 class="font-display text-xl font-bold text-white sm:text-2xl">Portal #06 · 3-Step Live Contest Journey</h3>
               </div>
-              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                <div class="lg:col-span-5 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 01</div>
                   <div class="font-display text-lg font-bold text-white">Login-Free Discovery &amp; Integrity Contract</div>
                   <p class="text-sm leading-relaxed text-slate-300">Inspect upcoming national schedules and problem formats with zero login friction. Authenticate via @handle + Password only when entering a contest.</p>
                 </div>
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+                <div class="lg:col-span-7 ae-tilt-card ae-tilt-violet rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 02</div>
                   <div class="font-display text-lg font-bold text-white">Shuffled Live Arena &amp; 2-Minute Upload Grace</div>
                   <p class="text-sm leading-relaxed text-slate-300">Solve deterministically shuffled problems with hidden codes (P4A) during live &amp; virtual play. At main cutoff, a 120-second chess-style grace clock opens strictly for proof photo uploads.</p>
                 </div>
-                <div class="md:col-span-2 rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+                <div class="lg:col-span-12 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 03</div>
                   <div class="font-display text-lg font-bold text-white">Crowdsourced Hacking &amp; 2-Tier Appeal Resolution</div>
                   <p class="text-sm leading-relaxed text-slate-300">After round close, Community Hacking flags flawed proofs. Owners can Appeal to any non-competing HQ member across all 5 tiers, and Re-Appeal (Escalate) to top arbiters.</p>
@@ -983,12 +990,12 @@
               </div>
               <div class="space-y-4 border-t border-white/10 pt-6">
                 <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Key Architectural Highlights (#06 Contest Portal)</div>
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                  <div class="rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                  <div class="lg:col-span-7 ae-tilt-card ae-tilt-amber rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
                     <h4 class="font-display text-base font-bold text-white">Unsolved Time Penalty &amp; Hidden Problem Codes</h4>
                     <p class="text-sm leading-relaxed text-slate-400">Wrong attempts never subtract raw points (0 minimum) but attach a Time Penalty to break ties even if the problem remains unsolved. Source codes (P4A) stay hidden during live &amp; virtual play, appearing only in Standings.</p>
                   </div>
-                  <div class="rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
+                  <div class="lg:col-span-5 ae-tilt-card rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
                     <h4 class="font-display text-base font-bold text-white">Toph-Style Contract &amp; Multi-Pane Workspace</h4>
                     <p class="text-sm leading-relaxed text-slate-400">Dedicated pre-round Integrity Contract gate flows cleanly into a responsive workspace combining problem switcher, KaTeX renderer, clarifications, and announcements.</p>
                   </div>
@@ -1001,8 +1008,9 @@
           <!-- PORTAL #07 · PUBLIC STANDINGS                                   -->
           <!-- =============================================================== -->
           <section id="portal-07" data-portal-panel="portal-07" class="hidden ae-fade-up space-y-8">
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-6">
-              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-white/10 pb-6">
+            <div class="relative ae-glass ae-spotlight-card rounded-2xl p-6 sm:p-8 space-y-6 border-[#8B5CF6]/25">
+              <div class="ae-spotlight-orb-violet -top-24 right-1/4 h-80 w-80 opacity-45" aria-hidden="true"></div>
+              <div class="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-white/10 pb-6">
                 <div class="space-y-1.5">
                   <div class="font-mono text-xs text-[#8B5CF6]">Portal #07 · standings.arithmoedge.com · Launches Dec 16, 2026</div>
                   <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">100% Public No-Login Championship Standings</h2>
@@ -1012,7 +1020,7 @@
                     <span class="font-mono text-white">All Papers Passed</span>).
                   </p>
                 </div>
-                <div class="rounded-xl border border-white/10 bg-[#03050C] px-4 py-3 font-mono text-xs space-y-1 shrink-0">
+                <div class="ae-tilt-card ae-tilt-violet rounded-xl border border-white/10 bg-[#03050C] px-4 py-3 font-mono text-xs space-y-1 shrink-0">
                   <div class="text-slate-400">System Expectation Seed</div>
                   <div class="text-lg font-bold text-[#8B5CF6] tabular-nums">500 Baseline</div>
                 </div>
@@ -1051,7 +1059,7 @@
                   <button
                     type="button"
                     id="st-friends-toggle"
-                    class="min-h-[44px] w-full rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer transition-colors border-white/15 bg-slate-900/80 text-slate-300 hover:text-white"
+                    class="ae-tab-3d min-h-[44px] w-full rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer transition-colors border-white/15 bg-slate-900/80 text-slate-300 hover:text-white"
                   >
                     Filter: Friends Only
                   </button>
@@ -1136,23 +1144,23 @@
             </div>
 
             <!-- Deep Dive (#07) -->
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
+            <div data-reveal class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
               <div class="space-y-2 border-b border-white/10 pb-5">
                 <div class="font-mono text-xs text-[#00F0FF]">3-Step Competitor &amp; System Walkthrough</div>
                 <h3 class="font-display text-xl font-bold text-white sm:text-2xl">Portal #07 · 3-Step Public Standings Journey</h3>
               </div>
-              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                <div class="lg:col-span-7 ae-tilt-card ae-tilt-violet rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 01</div>
                   <div class="font-display text-lg font-bold text-white">Zero-Login Open Spectator &amp; Rank Access</div>
                   <p class="text-sm leading-relaxed text-slate-300">Parents, coaches, and competitors open standings.arithmoedge.com directly with no account gate to inspect provisional ranks, settled tables, and revealed problem codes (P4A).</p>
                 </div>
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+                <div class="lg:col-span-5 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 02</div>
                   <div class="font-display text-lg font-bold text-white">Multi-Axis Category, Institution &amp; Friends Filtering</div>
                   <p class="text-sm leading-relaxed text-slate-300">Slice results simultaneously by Olympiad category, institution name, @handle search query, or your Friends filter.</p>
                 </div>
-                <div class="md:col-span-2 rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+                <div class="lg:col-span-12 ae-tilt-card ae-tilt-amber rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 03</div>
                   <div class="font-display text-lg font-bold text-white">All Papers Passed Gate &amp; ELO Settlement</div>
                   <p class="text-sm leading-relaxed text-slate-300">Track paper verification status in real time: Championship ELO updates strictly only after All Papers Passed clears.</p>
@@ -1160,12 +1168,12 @@
               </div>
               <div class="space-y-4 border-t border-white/10 pt-6">
                 <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Key Architectural Highlights (#07 Public Standings)</div>
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                  <div class="rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                  <div class="lg:col-span-5 ae-tilt-card ae-tilt-violet rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
                     <h4 class="font-display text-base font-bold text-white">500 System Expectation Seed Calibration</h4>
                     <p class="text-sm leading-relaxed text-slate-400">Championship ELO is a single unified track (not split into General/Expert). It displays 0 at start while the backend calibrates expectation against a 500 seed over the first 5–6 contests.</p>
                   </div>
-                  <div class="rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
+                  <div class="lg:col-span-7 ae-tilt-card rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
                     <h4 class="font-display text-base font-bold text-white">Cryptographic Paper-Gate Transparency</h4>
                     <p class="text-sm leading-relaxed text-slate-400">Every scoreboard row surfaces explicit Paper Gate status (Provisional vs. All Papers Passed) and reveals hidden problem codes only after contest completion.</p>
                   </div>
@@ -1178,8 +1186,9 @@
           <!-- PORTAL #10 · FORGE STUDIO                                       -->
           <!-- =============================================================== -->
           <section id="portal-10" data-portal-panel="portal-10" class="hidden ae-fade-up space-y-8">
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
-              <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 border-b border-white/10 pb-6">
+            <div class="relative ae-glass ae-spotlight-card rounded-2xl p-6 sm:p-8 space-y-8 border-[#F59E0B]/25">
+              <div class="ae-spotlight-orb-amber -top-24 left-1/4 h-80 w-80 opacity-45" aria-hidden="true"></div>
+              <div class="relative z-10 flex flex-col lg:flex-row lg:items-start justify-between gap-4 border-b border-white/10 pb-6">
                 <div class="space-y-1.5">
                   <div class="font-mono text-xs text-[#F59E0B]">Portal #10 · forge.arithmoedge.com · Launches Dec 20, 2026 (V1.1)</div>
                   <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Forge Studio — Authoring &amp; Ratification Engine</h2>
@@ -1189,13 +1198,13 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1 rounded-xl bg-[#03050C] p-1 border border-white/10 self-start">
-                  <button type="button" data-forge-mode="default" class="min-h-[38px] rounded-lg px-3.5 py-1.5 font-mono text-xs font-semibold cursor-pointer text-slate-300 hover:text-white">Default 4-Segment</button>
-                  <button type="button" data-forge-mode="custom" class="min-h-[38px] rounded-lg px-3.5 py-1.5 font-mono text-xs font-semibold cursor-pointer bg-[#F59E0B] text-[#03050C]">Custom Builder</button>
+                  <button type="button" data-forge-mode="default" class="ae-tab-3d min-h-[38px] rounded-lg px-3.5 py-1.5 font-mono text-xs font-semibold cursor-pointer text-slate-300 hover:text-white">Default 4-Segment</button>
+                  <button type="button" data-forge-mode="custom" class="ae-tab-3d min-h-[38px] rounded-lg px-3.5 py-1.5 font-mono text-xs font-semibold cursor-pointer bg-[#F59E0B] text-[#03050C]">Custom Builder</button>
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/85 p-6 space-y-5">
+              <div class="relative z-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                <div class="lg:col-span-7 ae-tilt-card ae-tilt-amber rounded-2xl border border-white/10 bg-[#03050C]/85 p-6 space-y-5">
                   <div id="forge-mode-default" class="hidden space-y-5">
                     <div class="font-mono text-xs text-[#F59E0B]">Preset Template · Standard Championship Round</div>
                     <h3 class="font-display text-lg font-bold text-white">Default 4-Segment Olympiad Format</h3>
@@ -1219,9 +1228,9 @@
                       <div class="rounded-xl border border-white/10 bg-slate-950 p-4 space-y-2">
                         <div class="text-slate-400 font-mono">Max Submissions / Problem</div>
                         <div class="flex items-center gap-2">
-                          <button type="button" data-forge-subs="1" class="min-h-[34px] min-w-[34px] rounded-lg px-2.5 py-1 font-mono cursor-pointer bg-slate-900 text-slate-300">1</button>
-                          <button type="button" data-forge-subs="3" class="min-h-[34px] min-w-[34px] rounded-lg px-2.5 py-1 font-mono cursor-pointer bg-[#00F0FF] text-[#03050C] font-bold">3</button>
-                          <button type="button" data-forge-subs="5" class="min-h-[34px] min-w-[34px] rounded-lg px-2.5 py-1 font-mono cursor-pointer bg-slate-900 text-slate-300">5</button>
+                          <button type="button" data-forge-subs="1" class="ae-tab-3d min-h-[34px] min-w-[34px] rounded-lg px-2.5 py-1 font-mono cursor-pointer bg-slate-900 text-slate-300">1</button>
+                          <button type="button" data-forge-subs="3" class="ae-tab-3d min-h-[34px] min-w-[34px] rounded-lg px-2.5 py-1 font-mono cursor-pointer bg-[#00F0FF] text-[#03050C] font-bold">3</button>
+                          <button type="button" data-forge-subs="5" class="ae-tab-3d min-h-[34px] min-w-[34px] rounded-lg px-2.5 py-1 font-mono cursor-pointer bg-slate-900 text-slate-300">5</button>
                         </div>
                       </div>
                       <div class="rounded-xl border border-white/10 bg-slate-950 p-4 space-y-2">
@@ -1229,7 +1238,7 @@
                         <button
                           type="button"
                           id="forge-hack-toggle"
-                          class="min-h-[34px] rounded-lg px-3 py-1 font-mono font-semibold cursor-pointer bg-[#8B5CF6]/20 text-[#8B5CF6] border border-[#8B5CF6]/50"
+                          class="ae-tab-3d min-h-[34px] rounded-lg px-3 py-1 font-mono font-semibold cursor-pointer bg-[#8B5CF6]/20 text-[#8B5CF6] border border-[#8B5CF6]/50"
                         >
                           Enabled (Custom Hacking Window)
                         </button>
@@ -1241,26 +1250,26 @@
                         Multi-Select Answer Modes (2+ auto-configures <span class="text-[#00F0FF]">Hybrid</span>):
                       </div>
                       <div class="flex flex-wrap gap-2">
-                        <button type="button" data-answer-mode="Integer" class="min-h-[40px] rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer border-[#00F0FF] bg-cyan-400/15 text-[#00F0FF]">✓ Integer</button>
-                        <button type="button" data-answer-mode="Proof Upload" class="min-h-[40px] rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer border-[#00F0FF] bg-cyan-400/15 text-[#00F0FF]">✓ Proof Upload</button>
-                        <button type="button" data-answer-mode="MCQ" class="min-h-[40px] rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer border-white/10 bg-slate-950 text-slate-400 hover:text-white">MCQ</button>
+                        <button type="button" data-answer-mode="Integer" class="ae-tab-3d min-h-[40px] rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer border-[#00F0FF] bg-cyan-400/15 text-[#00F0FF]">✓ Integer</button>
+                        <button type="button" data-answer-mode="Proof Upload" class="ae-tab-3d min-h-[40px] rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer border-[#00F0FF] bg-cyan-400/15 text-[#00F0FF]">✓ Proof Upload</button>
+                        <button type="button" data-answer-mode="MCQ" class="ae-tab-3d min-h-[40px] rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer border-white/10 bg-slate-950 text-slate-400 hover:text-white">MCQ</button>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/85 p-6 space-y-4">
+                <div class="lg:col-span-5 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/85 p-6 space-y-4">
                   <div class="font-mono text-xs font-semibold text-white">3-Stage Approval Pipeline</div>
                   <div class="space-y-2.5">
-                    <button type="button" data-pipeline-step="1" class="w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer border-[#F59E0B]/60 bg-[#F59E0B]/10">
+                    <button type="button" data-pipeline-step="1" class="ae-tab-3d w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer border-[#F59E0B]/60 bg-[#F59E0B]/10">
                       <div data-pipeline-label class="font-mono text-xs font-semibold text-[#F59E0B]">Stage 01 · Authoring Team Final Submit</div>
                       <div class="mt-0.5 text-xs text-slate-400">LaTeX, difficulty points, and official proof locked.</div>
                     </button>
-                    <button type="button" data-pipeline-step="2" class="w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer border-white/10 bg-slate-950/70 hover:border-white/25">
+                    <button type="button" data-pipeline-step="2" class="ae-tab-3d w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer border-white/10 bg-slate-950/70 hover:border-white/25">
                       <div data-pipeline-label class="font-mono text-xs font-semibold text-slate-300">Stage 02 · Test &amp; Audit Team Verification</div>
                       <div class="mt-0.5 text-xs text-slate-400">Independent test-solve verifies edge cases and ambiguity.</div>
                     </button>
-                    <button type="button" data-pipeline-step="3" class="w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer border-white/10 bg-slate-950/70 hover:border-white/25">
+                    <button type="button" data-pipeline-step="3" class="ae-tab-3d w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer border-white/10 bg-slate-950/70 hover:border-white/25">
                       <div data-pipeline-label class="font-mono text-xs font-semibold text-slate-300">Stage 03 · Prime Sovereign Final Ratification</div>
                       <div class="mt-0.5 text-xs text-slate-400">Cryptographic sign-off publishes round to Portal #06.</div>
                     </button>
@@ -1275,23 +1284,23 @@
             </div>
 
             <!-- Deep Dive (#10) -->
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
+            <div data-reveal class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
               <div class="space-y-2 border-b border-white/10 pb-5">
                 <div class="font-mono text-xs text-[#00F0FF]">3-Step Competitor &amp; System Walkthrough</div>
                 <h3 class="font-display text-xl font-bold text-white sm:text-2xl">Portal #10 · 3-Step Forge Authoring Journey</h3>
               </div>
-              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                <div class="lg:col-span-5 ae-tilt-card ae-tilt-amber rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 01</div>
                   <div class="font-display text-lg font-bold text-white">Select Default 4-Segment or Custom Builder Mode</div>
                   <p class="text-sm leading-relaxed text-slate-300">Choose Default 4-Segment presets or configure custom contests with per-problem difficulty points, custom max submissions, and post-round hacking duration.</p>
                 </div>
-                <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+                <div class="lg:col-span-7 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 02</div>
                   <div class="font-display text-lg font-bold text-white">Toggle Multi-Select Hybrid &amp; Difficulty Points</div>
                   <p class="text-sm leading-relaxed text-slate-300">Enable any combination of MCQ, Numeric, and Proof Upload per round—selecting 2+ answer modes automatically configures Hybrid contest behavior.</p>
                 </div>
-                <div class="md:col-span-2 rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
+                <div class="lg:col-span-12 ae-tilt-card ae-tilt-violet rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-2.5 ae-glass-hover">
                   <div class="font-mono text-xs font-bold text-[#00F0FF]">Step 03</div>
                   <div class="font-display text-lg font-bold text-white">Clear the 3-Stage Ratification &amp; COI Pipeline</div>
                   <p class="text-sm leading-relaxed text-slate-300">Drafts pass Authoring Team → Test &amp; Audit Team → Prime Sovereign 3-stage approval while COI locks bar any @handle who authored, tested, audited, or viewed problems beforehand.</p>
@@ -1299,12 +1308,12 @@
               </div>
               <div class="space-y-4 border-t border-white/10 pt-6">
                 <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Key Architectural Highlights (#10 Forge Studio)</div>
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                  <div class="rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+                  <div class="lg:col-span-7 ae-tilt-card ae-tilt-amber rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
                     <h4 class="font-display text-base font-bold text-white">Automatic Hybrid Detection &amp; Per-Problem Weights</h4>
                     <p class="text-sm leading-relaxed text-slate-400">Builders calibrate per-problem difficulty points, custom maximum submission caps, and post-contest hacking windows without manual JSON authoring.</p>
                   </div>
-                  <div class="rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
+                  <div class="lg:col-span-5 ae-tilt-card ae-tilt-violet rounded-2xl border border-white/10 bg-slate-950/75 p-6 space-y-2">
                     <h4 class="font-display text-base font-bold text-white">Scoped Guest Invitations &amp; Zero-Leak COI Locks</h4>
                     <p class="text-sm leading-relaxed text-slate-400">Chief Arbiters can invite external guest setters scoped strictly to a single contest (earning Contribution ELO). Every HQ or guest @handle who viewed problems beforehand is barred from that round.</p>
                   </div>
@@ -1317,8 +1326,8 @@
 
       <!-- Global Launch Call-to-Action Banner & Footer -->
       <div class="relative z-10 mt-16 sm:mt-20 space-y-14">
-        <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <section data-reveal class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="ae-glass ae-spotlight-card ae-tilt-card rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center border-cyan-400/25">
             <div class="space-y-2.5 max-w-2xl">
               <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#00F0FF]">
                 <span class="relative flex h-2 w-2">

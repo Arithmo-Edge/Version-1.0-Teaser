@@ -138,7 +138,7 @@ function initPortal00() {
       const stage = btn.getAttribute('data-auth-stage');
       authBtns.forEach((b) => {
         const active = b.getAttribute('data-auth-stage') === stage;
-        b.className = `min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
+        b.className = `ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
           active ? 'bg-[#00F0FF] text-[#03050C]' : 'text-slate-300 hover:text-white'
         }`;
       });
@@ -155,7 +155,7 @@ function initPortal00() {
       const tab = btn.getAttribute('data-core-nav');
       coreBtns.forEach((b) => {
         const active = b.getAttribute('data-core-nav') === tab;
-        b.className = `min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+        b.className = `ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
           active ? 'bg-[#00F0FF] text-[#03050C] font-semibold' : 'text-slate-300 hover:bg-white/10 hover:text-white'
         }`;
       });
@@ -215,7 +215,7 @@ function initPortal06() {
     modeBtns.forEach((b) => {
       const m = b.getAttribute('data-arena-mode');
       const active = m === mode;
-      let cls = 'min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ';
+      let cls = 'ae-tab-3d min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ';
       if (active) {
         cls += m === 'hacking' ? 'bg-[#8B5CF6] text-white' : 'bg-[#00F0FF] text-[#03050C]';
       } else {
@@ -241,7 +241,7 @@ function initPortal06() {
       const t = btn.getAttribute('data-left-tab');
       leftBtns.forEach((b) => {
         const active = b.getAttribute('data-left-tab') === t;
-        b.className = `min-h-[34px] px-2.5 py-1 rounded-lg capitalize cursor-pointer ${
+        b.className = `ae-tab-3d min-h-[34px] px-2.5 py-1 rounded-lg capitalize cursor-pointer ${
           active ? 'bg-[#00F0FF] text-[#03050C] font-semibold' : 'text-slate-400 hover:text-white'
         }`;
       });
@@ -273,7 +273,7 @@ function initPortal06() {
       const p = set[idx];
       if (!p) return;
       const active = idx === arenaProblemIdx;
-      btn.className = `w-full text-left rounded-xl border p-3.5 text-xs cursor-pointer transition-all ${
+      btn.className = `ae-tab-3d w-full text-left rounded-xl border p-3.5 text-xs cursor-pointer transition-all ${
         active
           ? 'border-cyan-400/60 bg-cyan-400/10 text-white'
           : 'border-white/10 bg-slate-950/70 text-slate-300 hover:border-white/25'
@@ -298,7 +298,7 @@ function initPortal06() {
       submitMsgEl?.classList.add('hidden');
       handleBtns.forEach((b) => {
         const active = b.getAttribute('data-shuffle-handle') === arenaHandle;
-        b.className = `min-h-[34px] rounded-lg px-2.5 py-1 cursor-pointer ${
+        b.className = `ae-tab-3d min-h-[34px] rounded-lg px-2.5 py-1 cursor-pointer ${
           active ? 'bg-cyan-400/20 text-[#00F0FF]' : 'text-slate-400 hover:text-white'
         }`;
       });
@@ -435,7 +435,7 @@ function initPortal07() {
   friendsBtn.addEventListener('click', () => {
     friendsOnly = !friendsOnly;
     friendsBtn.textContent = friendsOnly ? 'Friends Filter: ON' : 'Filter: Friends Only';
-    friendsBtn.className = `min-h-[44px] w-full rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer transition-colors ${
+    friendsBtn.className = `ae-tab-3d min-h-[44px] w-full rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer transition-colors ${
       friendsOnly
         ? 'border-[#00F0FF] bg-cyan-400/15 text-[#00F0FF]'
         : 'border-white/15 bg-slate-900/80 text-slate-300 hover:text-white'
@@ -453,7 +453,7 @@ function initPortal10() {
       const mode = btn.getAttribute('data-forge-mode');
       modeBtns.forEach((b) => {
         const active = b.getAttribute('data-forge-mode') === mode;
-        b.className = `min-h-[38px] rounded-lg px-3.5 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
+        b.className = `ae-tab-3d min-h-[38px] rounded-lg px-3.5 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
           active ? 'bg-[#F59E0B] text-[#03050C]' : 'text-slate-300 hover:text-white'
         }`;
       });
@@ -468,7 +468,7 @@ function initPortal10() {
       const val = btn.getAttribute('data-forge-subs');
       subsBtns.forEach((b) => {
         const active = b.getAttribute('data-forge-subs') === val;
-        b.className = `min-h-[34px] min-w-[34px] rounded-lg px-2.5 py-1 font-mono cursor-pointer ${
+        b.className = `ae-tab-3d min-h-[34px] min-w-[34px] rounded-lg px-2.5 py-1 font-mono cursor-pointer ${
           active ? 'bg-[#00F0FF] text-[#03050C] font-bold' : 'bg-slate-900 text-slate-300'
         }`;
       });
@@ -480,7 +480,7 @@ function initPortal10() {
   hackToggle?.addEventListener('click', () => {
     hackingEnabled = !hackingEnabled;
     hackToggle.textContent = hackingEnabled ? 'Enabled (Custom Hacking Window)' : 'Disabled';
-    hackToggle.className = `min-h-[34px] rounded-lg px-3 py-1 font-mono font-semibold cursor-pointer ${
+    hackToggle.className = `ae-tab-3d min-h-[34px] rounded-lg px-3 py-1 font-mono font-semibold cursor-pointer ${
       hackingEnabled
         ? 'bg-[#8B5CF6]/20 text-[#8B5CF6] border border-[#8B5CF6]/50'
         : 'bg-slate-900 text-slate-400 border border-white/10'
@@ -511,7 +511,7 @@ function initPortal10() {
         const name = b.getAttribute('data-answer-mode');
         const on = answerModes.has(name);
         b.textContent = `${on ? '✓ ' : ''}${name}`;
-        b.className = `min-h-[40px] rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer ${
+        b.className = `ae-tab-3d min-h-[40px] rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer ${
           on
             ? 'border-[#00F0FF] bg-cyan-400/15 text-[#00F0FF]'
             : 'border-white/10 bg-slate-950 text-slate-400 hover:text-white'
@@ -526,7 +526,7 @@ function initPortal10() {
       const step = btn.getAttribute('data-pipeline-step');
       pipelineBtns.forEach((b) => {
         const active = b.getAttribute('data-pipeline-step') === step;
-        b.className = `w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
+        b.className = `ae-tab-3d w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
           active ? 'border-[#F59E0B]/60 bg-[#F59E0B]/10' : 'border-white/10 bg-slate-950/70 hover:border-white/25'
         }`;
         const label = b.querySelector('[data-pipeline-label]');

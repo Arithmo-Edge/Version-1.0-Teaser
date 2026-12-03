@@ -360,35 +360,41 @@
             </ol>
           </nav>
 
-          <!-- Page Header -->
-          <section class="space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="space-y-2">
-                <div class="font-mono text-xs font-medium text-[#00F0FF]">
-                  Olympiad Edge Charter · Meritocratic Governance &amp; QPRT-4 Shield
+          <!-- Page Header with 3D Ambient Geometry Canvas -->
+          <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#03050C]/35 p-6 sm:p-8 lg:p-10">
+            <canvas id="hero-3d-canvas" data-hero-3d="subpage" aria-hidden="true"></canvas>
+            <div class="ae-spotlight-orb-cyan -top-24 -right-24 h-80 w-80 opacity-65" aria-hidden="true"></div>
+            <div class="ae-spotlight-orb-violet -bottom-24 -left-24 h-80 w-80 opacity-60" aria-hidden="true"></div>
+            <div class="relative z-10 space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="font-mono text-xs font-medium text-[#00F0FF]">
+                    Olympiad Edge Charter · Meritocratic Governance &amp; QPRT-4 Shield
+                  </div>
+                  <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
+                    Founders, 5-Tier Governance &amp; Integrity Shield
+                  </h1>
                 </div>
-                <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
-                  Founders, 5-Tier Governance &amp; Integrity Shield
-                </h1>
+                <a
+                  href="index.html"
+                  class="ae-btn-secondary inline-flex min-h-[44px] items-center self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 whitespace-nowrap"
+                >
+                  ← Back to Home
+                </a>
               </div>
-              <a
-                href="index.html"
-                class="ae-btn-secondary inline-flex min-h-[44px] items-center self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 whitespace-nowrap"
-              >
-                ← Back to Home
-              </a>
+              <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                Arithmo-Edge is governed by transparent meritocracy: earn <span class="font-mono text-[#00F0FF]">HQ ELO</span>
+                (starting at 100), pass strict Conflict-of-Interest isolation in Forge Studio (#10), and trust every verdict
+                through Community Hacking and 2-Tier Appeals.
+              </p>
             </div>
-            <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Arithmo-Edge is governed by transparent meritocracy: earn <span class="font-mono text-[#00F0FF]">HQ ELO</span>
-              (starting at 100), pass strict Conflict-of-Interest isolation in Forge Studio (#10), and trust every verdict
-              through Community Hacking and 2-Tier Appeals.
-            </p>
           </section>
 
           <!-- =============================================================== -->
           <!-- SECTION 01: CO-FOUNDERS & PRIME SOVEREIGNS                      -->
           <!-- =============================================================== -->
-          <section class="space-y-8">
+          <section data-reveal class="relative space-y-8">
+            <div class="ae-spotlight-orb-cyan top-16 left-1/4 h-80 w-80 opacity-40" aria-hidden="true"></div>
             <div class="space-y-2">
               <div class="font-mono text-xs font-medium text-[#00F0FF]">
                 Section 01 · Co-Founders &amp; Prime Sovereigns
@@ -398,9 +404,9 @@
               </h2>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
               <!-- Rayaan Tasnim -->
-              <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <article data-reveal data-reveal-delay="40" class="lg:col-span-6 ae-glass ae-glass-hover ae-spotlight-card ae-tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6 border-cyan-400/20">
                 <div class="space-y-4">
                   <div class="flex items-start justify-between gap-4">
                     <div>
@@ -408,7 +414,7 @@
                       <h3 class="mt-1 font-display text-2xl font-bold text-white">Rayaan Tasnim</h3>
                       <div class="mt-0.5 text-sm font-medium text-slate-300">Co-Founder &amp; Core System Architect</div>
                     </div>
-                    <span class="font-mono text-xs text-slate-400 border border-white/10 rounded-xl px-3 py-1.5 bg-[#03050C]">
+                    <span class="ae-bento-badge font-mono text-xs text-slate-200 border border-cyan-400/35 rounded-xl px-3 py-1.5 bg-[#03050C]/90">
                       @rayaantasnim
                     </span>
                   </div>
@@ -430,7 +436,7 @@
               </article>
 
               <!-- Jalees Habib -->
-              <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <article data-reveal data-reveal-delay="100" class="lg:col-span-6 ae-glass ae-glass-hover ae-spotlight-card ae-tilt-card ae-tilt-violet rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6 border-[#8B5CF6]/20">
                 <div class="space-y-4">
                   <div class="flex items-start justify-between gap-4">
                     <div>
@@ -438,7 +444,7 @@
                       <h3 class="mt-1 font-display text-2xl font-bold text-white">Jalees Habib</h3>
                       <div class="mt-0.5 text-sm font-medium text-slate-300">Co-Founder &amp; Chief Mathematical Architect</div>
                     </div>
-                    <span class="font-mono text-xs text-slate-400 border border-white/10 rounded-xl px-3 py-1.5 bg-[#03050C]">
+                    <span class="ae-bento-badge font-mono text-xs text-slate-200 border border-[#8B5CF6]/35 rounded-xl px-3 py-1.5 bg-[#03050C]/90">
                       @jaleeshabib
                     </span>
                   </div>
@@ -464,7 +470,8 @@
           <!-- =============================================================== -->
           <!-- SECTION 02: 5-TIER HQ MERIT LADDER & 3-GATE INDUCTION           -->
           <!-- =============================================================== -->
-          <section class="space-y-8">
+          <section data-reveal class="relative space-y-8">
+            <div class="ae-spotlight-orb-violet top-20 right-1/4 h-80 w-80 opacity-45" aria-hidden="true"></div>
             <div class="space-y-2">
               <div class="font-mono text-xs font-medium text-[#8B5CF6]">
                 Section 02 · 5-Tier HQ Merit Ladder &amp; 3-Gate Induction
@@ -481,7 +488,7 @@
                   type="button"
                   data-hq-tier="1"
                   aria-pressed="true"
-                  class="ae-glass ae-glass-hover w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-cyan-400/65 bg-slate-900/85 shadow-[0_12px_36px_-12px_rgba(0,240,255,0.22)]"
+                  class="ae-glass ae-glass-hover ae-tab-3d w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-cyan-400/65 bg-slate-900/85 shadow-[0_12px_36px_-12px_rgba(0,240,255,0.22)]"
                 >
                   <div class="flex items-center justify-between font-mono text-xs">
                     <span class="font-bold text-[#00F0FF]">Tier 1 · Starts at 100 HQ ELO</span>
@@ -494,7 +501,7 @@
                   type="button"
                   data-hq-tier="2"
                   aria-pressed="false"
-                  class="ae-glass ae-glass-hover w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
+                  class="ae-glass ae-glass-hover ae-tab-3d w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
                 >
                   <div class="flex items-center justify-between font-mono text-xs">
                     <span class="font-bold text-[#00F0FF]">Tier 2 · Merit Promotion</span>
@@ -507,7 +514,7 @@
                   type="button"
                   data-hq-tier="3"
                   aria-pressed="false"
-                  class="ae-glass ae-glass-hover w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
+                  class="ae-glass ae-glass-hover ae-tab-3d w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
                 >
                   <div class="flex items-center justify-between font-mono text-xs">
                     <span class="font-bold text-[#8B5CF6]">Tier 3 · Merit Promotion</span>
@@ -520,7 +527,7 @@
                   type="button"
                   data-hq-tier="4"
                   aria-pressed="false"
-                  class="ae-glass ae-glass-hover w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
+                  class="ae-glass ae-glass-hover ae-tab-3d w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
                 >
                   <div class="flex items-center justify-between font-mono text-xs">
                     <span class="font-bold text-[#F59E0B]">Tier 4 · Top Arbiter</span>
@@ -533,7 +540,7 @@
                   type="button"
                   data-hq-tier="5"
                   aria-pressed="false"
-                  class="ae-glass ae-glass-hover w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
+                  class="ae-glass ae-glass-hover ae-tab-3d w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
                 >
                   <div class="flex items-center justify-between font-mono text-xs">
                     <span class="font-bold text-[#00F0FF]">Tier 5 · Co-Founders &amp; Sovereign Council</span>
@@ -543,7 +550,7 @@
                 </button>
               </div>
 
-              <div class="lg:col-span-7 ae-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div class="lg:col-span-7 ae-glass ae-spotlight-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6 border-[#8B5CF6]/20">
                 <!-- Tier 1 Detail (Visible Default) -->
                 <div data-hq-tier-detail="1" class="ae-fade-up space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
@@ -670,17 +677,17 @@
                     3-Gate Induction Pipeline (Entry to Core Sentinel · 100 HQ ELO)
                   </div>
                   <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs">
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-3.5 space-y-1">
+                    <div class="ae-tilt-card rounded-xl border border-white/10 bg-[#03050C]/80 p-3.5 space-y-1">
                       <div class="font-mono font-bold text-[#00F0FF]">Gate 01</div>
                       <div class="font-semibold text-white">Proven Domain Rating</div>
                       <p class="text-slate-400 leading-relaxed">Sustained Olympiad performance across verified rounds.</p>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-3.5 space-y-1">
+                    <div class="ae-tilt-card ae-tilt-violet rounded-xl border border-white/10 bg-[#03050C]/80 p-3.5 space-y-1">
                       <div class="font-mono font-bold text-[#8B5CF6]">Gate 02</div>
                       <div class="font-semibold text-white">Mock Grading Audit</div>
                       <p class="text-slate-400 leading-relaxed">Blind proof-grading &amp; ambiguity-detection calibration.</p>
                     </div>
-                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-3.5 space-y-1">
+                    <div class="ae-tilt-card ae-tilt-amber rounded-xl border border-white/10 bg-[#03050C]/80 p-3.5 space-y-1">
                       <div class="font-mono font-bold text-[#F59E0B]">Gate 03</div>
                       <div class="font-semibold text-white">Sovereign Ratification</div>
                       <p class="text-slate-400 leading-relaxed">Final vetting &amp; COI oath before minting 100 HQ ELO.</p>
@@ -694,7 +701,8 @@
           <!-- =============================================================== -->
           <!-- SECTION 03: 3-STAGE APPROVAL PIPELINE & COI LOCK SIMULATOR      -->
           <!-- =============================================================== -->
-          <section class="space-y-8">
+          <section data-reveal class="relative space-y-8">
+            <div class="ae-spotlight-orb-amber top-16 left-1/3 h-80 w-80 opacity-40" aria-hidden="true"></div>
             <div class="space-y-2">
               <div class="font-mono text-xs font-medium text-[#F59E0B]">
                 Section 03 · 3-Stage Forge #10 Pipeline &amp; Conflict-of-Interest Shield
@@ -706,7 +714,7 @@
 
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
               <!-- Pipeline Walkthrough -->
-              <div class="lg:col-span-7 ae-glass rounded-2xl p-6 sm:p-8 space-y-6">
+              <div class="lg:col-span-7 ae-glass ae-spotlight-card rounded-2xl p-6 sm:p-8 space-y-6 border-[#F59E0B]/20">
                 <div class="font-mono text-xs font-semibold text-white">
                   3-Stage Forge #10 Approval Pipeline
                 </div>
@@ -714,7 +722,7 @@
                   <button
                     type="button"
                     data-gov-stage="1"
-                    class="w-full text-left rounded-xl border p-4 transition-all cursor-pointer border-[#F59E0B]/70 bg-[#F59E0B]/10"
+                    class="ae-tab-3d w-full text-left rounded-xl border p-4 transition-all cursor-pointer border-[#F59E0B]/70 bg-[#F59E0B]/10"
                   >
                     <div data-gov-stage-actor class="font-mono text-[11px] font-bold text-[#F59E0B]">
                       Problem Architects / Invited Guest Setters
@@ -725,7 +733,7 @@
                   <button
                     type="button"
                     data-gov-stage="2"
-                    class="w-full text-left rounded-xl border p-4 transition-all cursor-pointer border-white/10 bg-[#03050C] hover:border-white/25"
+                    class="ae-tab-3d w-full text-left rounded-xl border p-4 transition-all cursor-pointer border-white/10 bg-[#03050C] hover:border-white/25"
                   >
                     <div data-gov-stage-actor class="font-mono text-[11px] font-bold text-slate-400">
                       Independent Core Sentinels &amp; Coordinators
@@ -736,7 +744,7 @@
                   <button
                     type="button"
                     data-gov-stage="3"
-                    class="w-full text-left rounded-xl border p-4 transition-all cursor-pointer border-white/10 bg-[#03050C] hover:border-white/25"
+                    class="ae-tab-3d w-full text-left rounded-xl border p-4 transition-all cursor-pointer border-white/10 bg-[#03050C] hover:border-white/25"
                   >
                     <div data-gov-stage-actor class="font-mono text-[11px] font-bold text-slate-400">
                       Rayaan Tasnim &amp; Jalees Habib
@@ -780,7 +788,7 @@
               </div>
 
               <!-- COI Lock Interactive Simulator & Scoped Guest Rules -->
-              <div class="lg:col-span-5 ae-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div class="lg:col-span-5 ae-glass ae-spotlight-card ae-tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6 border-cyan-400/20">
                 <div class="space-y-4">
                   <div class="font-mono text-xs font-semibold text-[#00F0FF]">
                     Interactive @handle COI Eligibility Check
@@ -796,14 +804,14 @@
                     <button
                       type="button"
                       data-coi-state="clean"
-                      class="min-h-[44px] flex-1 rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer border-[#00F0FF] bg-cyan-400/15 text-[#00F0FF]"
+                      class="ae-tab-3d min-h-[44px] flex-1 rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer border-[#00F0FF] bg-cyan-400/15 text-[#00F0FF]"
                     >
                       Uninvolved Round
                     </button>
                     <button
                       type="button"
                       data-coi-state="touched"
-                      class="min-h-[44px] flex-1 rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer border-white/10 bg-[#03050C] text-slate-400"
+                      class="ae-tab-3d min-h-[44px] flex-1 rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer border-white/10 bg-[#03050C] text-slate-400"
                     >
                       Authored / Audited
                     </button>
@@ -837,8 +845,9 @@
           <!-- =============================================================== -->
           <!-- SECTION 04: COMMUNITY HACKING, 2-TIER APPEALS & QPRT-4          -->
           <!-- =============================================================== -->
-          <section class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
-            <div class="flex flex-col gap-4 md:flex-row md:items-center justify-between border-b border-white/10 pb-6">
+          <section data-reveal class="relative ae-glass ae-spotlight-card rounded-2xl p-6 sm:p-8 space-y-8 border-cyan-400/20">
+            <div class="ae-spotlight-orb-cyan -top-24 right-1/4 h-80 w-80 opacity-45" aria-hidden="true"></div>
+            <div class="relative z-10 flex flex-col gap-4 md:flex-row md:items-center justify-between border-b border-white/10 pb-6">
               <div class="space-y-1.5">
                 <div class="font-mono text-xs font-medium text-[#00F0FF]">
                   Section 04 · Post-Contest Rigor &amp; QPRT-4 Shield
@@ -849,15 +858,15 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-1.5 rounded-xl bg-[#03050C] p-1 border border-white/10 self-start">
-                <button type="button" data-integrity-tab="hacking" class="min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C]">Community Hacking</button>
-                <button type="button" data-integrity-tab="appeals" class="min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">2-Tier Appeals</button>
-                <button type="button" data-integrity-tab="qprt4" class="min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">QPRT-4 Anti-Cheat</button>
+                <button type="button" data-integrity-tab="hacking" class="ae-tab-3d min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C]">Community Hacking</button>
+                <button type="button" data-integrity-tab="appeals" class="ae-tab-3d min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">2-Tier Appeals</button>
+                <button type="button" data-integrity-tab="qprt4" class="ae-tab-3d min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">QPRT-4 Anti-Cheat</button>
               </div>
             </div>
 
-            <!-- Panel: Community Hacking (Visible Default) -->
-            <div data-integrity-panel="hacking" class="ae-fade-up grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
+            <!-- Panel: Community Hacking (Visible Default - Asymmetrical Bento) -->
+            <div data-integrity-panel="hacking" class="relative z-10 ae-fade-up grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+              <div class="lg:col-span-7 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
                 <div class="font-mono text-xs font-semibold text-[#00F0FF]">Peer Verification Window</div>
                 <h3 class="font-display text-xl font-bold text-white">Contestant-Driven Proof Auditing</h3>
                 <p class="text-sm leading-relaxed text-slate-300">
@@ -865,7 +874,7 @@
                   Competitors pinpoint fatal edge-case gaps, invalid algebraic divisions, or unproven geometric assumptions.
                 </p>
               </div>
-              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
+              <div class="lg:col-span-5 ae-tilt-card ae-tilt-violet rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
                 <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Consequences &amp; Rewards</div>
                 <ul class="space-y-2.5 text-sm text-slate-300">
                   <li><span class="font-mono text-[#00F0FF]">✓ Valid Hack:</span> Reverts flawed proof credit prior to All Papers Passed and awards <span class="text-white font-semibold">Contribution ELO</span>.</li>
@@ -874,9 +883,9 @@
               </div>
             </div>
 
-            <!-- Panel: 2-Tier Appeals -->
-            <div data-integrity-panel="appeals" class="hidden ae-fade-up grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
+            <!-- Panel: 2-Tier Appeals (Asymmetrical Bento) -->
+            <div data-integrity-panel="appeals" class="relative z-10 hidden ae-fade-up grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+              <div class="lg:col-span-5 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
                 <div class="font-mono text-xs font-semibold text-[#00F0FF]">Tier 1 · Standard Proof Appeal</div>
                 <h3 class="font-display text-xl font-bold text-white">Line-by-Line Rubric Audit</h3>
                 <p class="text-sm leading-relaxed text-slate-300">
@@ -884,7 +893,7 @@
                   referencing exact handwritten lines for an uninvolved Sentinel panel review.
                 </p>
               </div>
-              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
+              <div class="lg:col-span-7 ae-tilt-card ae-tilt-amber rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
                 <div class="font-mono text-xs font-semibold text-[#F59E0B]">Tier 2 · Escalated Re-Appeal</div>
                 <h3 class="font-display text-xl font-bold text-white">Chief Arbiter &amp; Sovereign Final Ruling</h3>
                 <p class="text-sm leading-relaxed text-slate-300">
@@ -894,33 +903,33 @@
               </div>
             </div>
 
-            <!-- Panel: QPRT-4 Anti-Cheat -->
-            <div data-integrity-panel="qprt4" class="hidden ae-fade-up grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
+            <!-- Panel: QPRT-4 Anti-Cheat (Asymmetrical Bento) -->
+            <div data-integrity-panel="qprt4" class="relative z-10 hidden ae-fade-up grid grid-cols-1 gap-4 lg:grid-cols-12">
+              <div class="lg:col-span-5 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
                 <div class="font-mono text-xs font-semibold text-[#00F0FF]">QPRT-4 Control</div>
                 <h3 class="font-display text-base font-bold text-white">Deterministic @handle Shuffling</h3>
                 <p class="text-xs leading-relaxed text-slate-300">Each competitor receives a uniquely permuted problem order seeded cryptographically from their @handle.</p>
               </div>
 
-              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
+              <div class="lg:col-span-7 ae-tilt-card ae-tilt-violet rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
                 <div class="font-mono text-xs font-semibold text-[#00F0FF]">QPRT-4 Control</div>
                 <h3 class="font-display text-base font-bold text-white">Hidden Problem Codes (P4A)</h3>
                 <p class="text-xs leading-relaxed text-slate-300">Problem identifiers remain obfuscated during active/virtual rounds to block external answer sharing.</p>
               </div>
 
-              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
+              <div class="lg:col-span-4 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
                 <div class="font-mono text-xs font-semibold text-[#00F0FF]">QPRT-4 Control</div>
                 <h3 class="font-display text-base font-bold text-white">3-Competitor Quorum Seal</h3>
                 <p class="text-xs leading-relaxed text-slate-300">Minimum 3 verified active competitors required to validate rated status and live standings telemetry.</p>
               </div>
 
-              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
+              <div class="lg:col-span-4 ae-tilt-card ae-tilt-amber rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
                 <div class="font-mono text-xs font-semibold text-[#00F0FF]">QPRT-4 Control</div>
                 <h3 class="font-display text-base font-bold text-white">Tab-Switch &amp; Copy-Paste Lockdown</h3>
                 <p class="text-xs leading-relaxed text-slate-300">Strict focus telemetry and clipboard restrictions deter LLM exfiltration during live contests.</p>
               </div>
 
-              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2 md:col-span-2 lg:col-span-2">
+              <div class="lg:col-span-4 ae-tilt-card rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
                 <div class="font-mono text-xs font-semibold text-[#00F0FF]">QPRT-4 Control</div>
                 <h3 class="font-display text-base font-bold text-white">Handwritten @handle Watermarks</h3>
                 <p class="text-xs leading-relaxed text-slate-300">Physical paper proofs require the competitor's handwritten @handle + date inside the camera frame.</p>
@@ -932,8 +941,8 @@
 
       <!-- Global Launch Call-to-Action Banner & Footer -->
       <div class="relative z-10 mt-16 sm:mt-20 space-y-14">
-        <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <section data-reveal class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="ae-glass ae-spotlight-card ae-tilt-card rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center border-cyan-400/25">
             <div class="space-y-2.5 max-w-2xl">
               <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#00F0FF]">
                 <span class="relative flex h-2 w-2">

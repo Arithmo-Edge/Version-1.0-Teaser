@@ -5,6 +5,8 @@
  */
 
 import { initMathCanvas } from './mathCanvas.js';
+import { initThreeHero } from './threeHero.js';
+import { init3DCardTilt, initScrollChoreography } from './effects3d.js';
 import { hydrateAllKatex } from './katexHelper.js';
 import { initHomePage } from './modules/home.js';
 import { initPortalsPage } from './modules/portals.js';
@@ -80,6 +82,7 @@ function initNavbar() {
 
 function bootstrap() {
   initMathCanvas('math-canvas');
+  initThreeHero('hero-3d-canvas');
   initNavbar();
   hydrateAllKatex(document);
 
@@ -88,6 +91,9 @@ function bootstrap() {
   initBdmoPage();
   initRoadmapPage();
   initGovernancePage();
+
+  init3DCardTilt();
+  initScrollChoreography();
 }
 
 if (document.readyState === 'loading') {

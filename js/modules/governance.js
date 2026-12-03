@@ -46,7 +46,7 @@ export function initGovernancePage() {
       const step = btn.getAttribute('data-gov-stage');
       stageBtns.forEach((b) => {
         const active = b.getAttribute('data-gov-stage') === step;
-        b.className = `w-full text-left rounded-xl border p-4 transition-all cursor-pointer ${
+        b.className = `ae-tab-3d w-full text-left rounded-xl border p-4 transition-all cursor-pointer ${
           active
             ? 'border-[#F59E0B]/70 bg-[#F59E0B]/10'
             : 'border-white/10 bg-[#03050C] hover:border-white/25'
@@ -74,7 +74,7 @@ export function initGovernancePage() {
       coiBtns.forEach((b) => {
         const bState = b.getAttribute('data-coi-state');
         const active = bState === state;
-        let cls = 'min-h-[44px] flex-1 rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer ';
+        let cls = 'ae-tab-3d min-h-[44px] flex-1 rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer ';
         if (active) {
           cls +=
             bState === 'clean'
@@ -106,7 +106,7 @@ export function initGovernancePage() {
       const tab = btn.getAttribute('data-integrity-tab');
       integrityBtns.forEach((b) => {
         const active = b.getAttribute('data-integrity-tab') === tab;
-        b.className = `min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
+        b.className = `ae-tab-3d min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
           active ? 'bg-[#00F0FF] text-[#03050C]' : 'text-slate-300 hover:text-white'
         }`;
       });

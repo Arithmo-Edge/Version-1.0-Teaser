@@ -40,7 +40,7 @@ export function initRoadmapPage() {
       const group = btn.getAttribute('data-elo-filter');
       eloFilterBtns.forEach((b) => {
         const active = b.getAttribute('data-elo-filter') === group;
-        b.className = `min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
+        b.className = `ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
           active ? 'bg-[#00F0FF] text-[#03050C]' : 'text-slate-300 hover:text-white'
         }`;
       });
@@ -58,7 +58,7 @@ export function initRoadmapPage() {
       const phase = btn.getAttribute('data-matrix-filter');
       matrixFilterBtns.forEach((b) => {
         const active = b.getAttribute('data-matrix-filter') === phase;
-        b.className = `min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
+        b.className = `ae-tab-3d min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap ${
           active ? 'bg-[#8B5CF6] text-white' : 'text-slate-300 hover:text-white'
         }`;
       });

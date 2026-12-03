@@ -491,134 +491,145 @@
       <!-- Main Page Content -->
       <main id="main-content" class="flex-1 pt-16">
         <div class="ae-fade-up mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-16 sm:space-y-20">
-          <!-- 1. HERO SECTION + BALANCED LIVE COUNTDOWN CLOCK -->
-          <section class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-            <div class="lg:col-span-7 flex flex-col justify-between space-y-8 py-1">
-              <div class="space-y-5">
-                <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400">
-                  <span class="font-mono text-[#00F0FF] font-semibold">Olympiad Edge Ecosystem</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Genesis Launch Dec 16, 2026</span>
-                  <span aria-hidden="true">·</span>
-                  <span class="font-mono text-slate-200">arithmoedge.com</span>
-                </div>
+          <!-- 1. HERO SECTION + 3D GEOMETRY + BALANCED LIVE COUNTDOWN CLOCK -->
+          <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#03050C]/35 p-6 sm:p-8 lg:p-10 shadow-[0_30px_90px_-30px_rgba(0,0,0,0.88)]">
+            <canvas
+              id="hero-3d-canvas"
+              data-hero-3d="home"
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 h-full w-full z-0"
+            ></canvas>
+            <div class="ae-spotlight-orb-violet -top-24 -left-20 h-80 w-80 opacity-65" aria-hidden="true"></div>
+            <div class="ae-spotlight-orb-cyan -bottom-24 -right-12 h-96 w-96 opacity-75" aria-hidden="true"></div>
 
-                <h1 class="font-display text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[42px] ae-text-balance">
-                  The World's First Real-Time ELO-Rated Competitive Mathematics &amp; Olympiad Ecosystem
-                </h1>
-
-                <p class="max-w-2xl text-base leading-relaxed text-slate-300">
-                  Engineered for serious problem solvers. On <strong class="font-semibold text-white">December 16, 2026</strong>,
-                  <span class="font-mono font-semibold text-[#00F0FF]">arithmoedge.com</span> launches V1.0 with
-                  Portal #00 Core, Portal #06 Contests, and Portal #07 Public Standings—followed by Forge Studio (#10) on Dec 20 and the BdMO Warm-Up on Dec 21–22.
-                </p>
-              </div>
-
-              <div class="space-y-6">
-                <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-                  <a
-                    href="portals.html"
-                    id="hero-claim-cta"
-                    class="ae-btn-primary inline-flex min-h-[44px] items-center justify-center rounded-xl px-6 py-3.5 text-sm font-bold whitespace-nowrap"
-                  >
-                    Explore V1.0 Launch Blueprint
-                  </a>
-                  <a
-                    href="#guest-math-preview"
-                    id="hero-preview-cta"
-                    class="ae-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3.5 text-sm font-semibold text-slate-200 whitespace-nowrap"
-                  >
-                    Try 60s Guest Math Preview
-                  </a>
-                </div>
-
-                <div class="grid grid-cols-3 gap-4 border-t border-white/10 pt-5 max-w-xl">
-                  <div>
-                    <div class="font-mono text-lg sm:text-xl font-bold text-white tabular-nums">150</div>
-                    <div class="text-xs text-slate-400">Founding Slots</div>
+            <div class="relative z-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+              <div class="lg:col-span-7 flex flex-col justify-between space-y-8 py-1">
+                <div class="space-y-5">
+                  <div class="inline-flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-[#03050C]/70 backdrop-blur-md px-3.5 py-1.5 text-xs font-medium text-slate-400">
+                    <span class="font-mono text-[#00F0FF] font-semibold">Olympiad Edge Ecosystem</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Genesis Launch Dec 16, 2026</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="font-mono text-slate-200">arithmoedge.com</span>
                   </div>
-                  <div>
-                    <div class="font-mono text-lg sm:text-xl font-bold text-[#00F0FF] tabular-nums">4 Portals</div>
-                    <div class="text-xs text-slate-400">Dec 16–20 Rollout</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-lg sm:text-xl font-bold text-[#F59E0B] tabular-nums">Dec 21–22</div>
-                    <div class="text-xs text-slate-400">BdMO Warm-Up</div>
-                  </div>
-                </div>
-              </div>
-            </div>
 
-            <!-- Right Column: Real-Time Genesis Launch Countdown Clock -->
-            <div class="lg:col-span-5 flex">
-              <div class="ae-glass ae-glass-hover flex w-full flex-col justify-between rounded-2xl p-6 sm:p-8">
-                <div class="space-y-2 border-b border-white/10 pb-5">
-                  <div class="flex items-center justify-between gap-3">
-                    <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#00F0FF]">
-                      <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00F0FF] opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00F0FF]"></span>
-                      </span>
-                      V1.0 Genesis Countdown
-                    </span>
-                    <span class="font-mono text-xs text-slate-400">GMT+0600 (BST)</span>
-                  </div>
-                  <h2 class="font-display text-xl font-semibold text-white">
-                    December 16, 2026 · 00:00:00
-                  </h2>
-                  <p class="text-xs leading-relaxed text-slate-400">
-                    Synchronized launch clock for <span class="font-mono text-slate-200">arithmoedge.com</span>
-                    opening Portal #00 Core, Portal #06 Contests, and Portal #07 Standings.
+                  <h1 class="font-display text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[42px] ae-text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+                    The World's First Real-Time ELO-Rated Competitive Mathematics &amp; Olympiad Ecosystem
+                  </h1>
+
+                  <p class="max-w-2xl text-base leading-relaxed text-slate-200">
+                    Engineered for serious problem solvers. On <strong class="font-semibold text-white">December 16, 2026</strong>,
+                    <span class="font-mono font-semibold text-[#00F0FF]">arithmoedge.com</span> launches V1.0 with
+                    Portal #00 Core, Portal #06 Contests, and Portal #07 Public Standings—followed by Forge Studio (#10) on Dec 20 and the BdMO Warm-Up on Dec 21–22.
                   </p>
                 </div>
 
-                <div class="my-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3" role="timer" aria-live="off">
-                  <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                    <div id="cd-days" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
-                      00
-                    </div>
-                    <div class="mt-1.5 font-mono text-[11px] text-slate-400">Days</div>
+                <div class="space-y-6">
+                  <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+                    <a
+                      href="portals.html"
+                      id="hero-claim-cta"
+                      class="ae-btn-primary inline-flex min-h-[44px] items-center justify-center rounded-xl px-6 py-3.5 text-sm font-bold whitespace-nowrap"
+                    >
+                      Explore V1.0 Launch Blueprint
+                    </a>
+                    <a
+                      href="#guest-math-preview"
+                      id="hero-preview-cta"
+                      class="ae-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3.5 text-sm font-semibold text-slate-200 whitespace-nowrap"
+                    >
+                      Try 60s Guest Math Preview
+                    </a>
                   </div>
-                  <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                    <div id="cd-hours" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
-                      00
+
+                  <div class="grid grid-cols-3 gap-4 border-t border-white/10 pt-5 max-w-xl">
+                    <div>
+                      <div class="font-mono text-lg sm:text-xl font-bold text-white tabular-nums">150</div>
+                      <div class="text-xs text-slate-400">Founding Slots</div>
                     </div>
-                    <div class="mt-1.5 font-mono text-[11px] text-[#00F0FF]">Hours</div>
-                  </div>
-                  <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                    <div id="cd-minutes" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
-                      00
+                    <div>
+                      <div class="font-mono text-lg sm:text-xl font-bold text-[#00F0FF] tabular-nums">4 Portals</div>
+                      <div class="text-xs text-slate-400">Dec 16–20 Rollout</div>
                     </div>
-                    <div class="mt-1.5 font-mono text-[11px] text-[#8B5CF6]">Mins</div>
-                  </div>
-                  <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                    <div id="cd-seconds" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
-                      00
+                    <div>
+                      <div class="font-mono text-lg sm:text-xl font-bold text-[#F59E0B] tabular-nums">Dec 21–22</div>
+                      <div class="text-xs text-slate-400">BdMO Warm-Up</div>
                     </div>
-                    <div class="mt-1.5 font-mono text-[11px] text-[#F59E0B]">Secs</div>
                   </div>
                 </div>
+              </div>
 
-                <div id="cd-status-line" class="space-y-3 border-t border-white/10 pt-5 text-xs text-slate-300">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-slate-400">Official Launch Domain</span>
-                    <span class="font-mono font-semibold text-[#00F0FF]">https://arithmoedge.com</span>
+              <!-- Right Column: Real-Time Genesis Launch Countdown Clock -->
+              <div class="lg:col-span-5 flex relative">
+                <div class="ae-glass ae-tilt-card flex w-full flex-col justify-between rounded-2xl p-6 sm:p-8 border-cyan-400/25">
+                  <div class="space-y-2 border-b border-white/10 pb-5">
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="ae-bento-badge inline-flex items-center gap-2 rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-2.5 py-1 font-mono text-xs font-semibold text-[#00F0FF]">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00F0FF] opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00F0FF]"></span>
+                        </span>
+                        V1.0 Genesis Countdown
+                      </span>
+                      <span class="font-mono text-xs text-slate-400">GMT+0600 (BST)</span>
+                    </div>
+                    <h2 class="font-display text-xl font-semibold text-white pt-1">
+                      December 16, 2026 · 00:00:00
+                    </h2>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                      Synchronized launch clock for <span class="font-mono text-slate-200">arithmoedge.com</span>
+                      opening Portal #00 Core, Portal #06 Contests, and Portal #07 Standings.
+                    </p>
                   </div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-slate-400">Forge Studio Unlock (#10)</span>
-                    <span class="font-mono text-slate-200">Dec 20, 2026</span>
+
+                  <div class="my-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3" role="timer" aria-live="off">
+                    <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_25px_-10px_rgba(0,0,0,0.85)]">
+                      <div id="cd-days" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
+                        00
+                      </div>
+                      <div class="mt-1.5 font-mono text-[11px] text-slate-400">Days</div>
+                    </div>
+                    <div class="rounded-xl border border-cyan-400/25 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(0,240,255,0.18),0_10px_25px_-10px_rgba(0,240,255,0.2)]">
+                      <div id="cd-hours" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
+                        00
+                      </div>
+                      <div class="mt-1.5 font-mono text-[11px] text-[#00F0FF]">Hours</div>
+                    </div>
+                    <div class="rounded-xl border border-violet-400/25 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(139,92,246,0.18),0_10px_25px_-10px_rgba(139,92,246,0.2)]">
+                      <div id="cd-minutes" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
+                        00
+                      </div>
+                      <div class="mt-1.5 font-mono text-[11px] text-[#8B5CF6]">Mins</div>
+                    </div>
+                    <div class="rounded-xl border border-amber-400/25 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(245,158,11,0.18),0_10px_25px_-10px_rgba(245,158,11,0.2)]">
+                      <div id="cd-seconds" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
+                        00
+                      </div>
+                      <div class="mt-1.5 font-mono text-[11px] text-[#F59E0B]">Secs</div>
+                    </div>
                   </div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-slate-400">BdMO Warm-Up Championship</span>
-                    <span class="font-mono text-[#F59E0B]">Dec 21–22, 2026</span>
+
+                  <div id="cd-status-line" class="space-y-3 border-t border-white/10 pt-5 text-xs text-slate-300">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-slate-400">Official Launch Domain</span>
+                      <span class="font-mono font-semibold text-[#00F0FF]">https://arithmoedge.com</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-slate-400">Forge Studio Unlock (#10)</span>
+                      <span class="font-mono text-slate-200">Dec 20, 2026</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-slate-400">BdMO Warm-Up Championship</span>
+                      <span class="font-mono text-[#F59E0B]">Dec 21–22, 2026</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- 2. GENESIS EARLY-BIRD COHORT INTERACTIVE TRACKER (Authentic 0/150) -->
-          <section id="early-bird" class="space-y-8 scroll-mt-24">
+          <!-- 2. GENESIS EARLY-BIRD COHORT INTERACTIVE TRACKER (Authentic 0/150 Bento Grid) -->
+          <section id="early-bird" data-reveal class="relative space-y-8 scroll-mt-24">
             <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
               <div class="space-y-2">
                 <div class="font-mono text-xs font-medium text-[#00F0FF]">
@@ -648,22 +659,23 @@
               <span class="font-mono text-xs font-semibold text-[#F59E0B] shrink-0">Pre-Launch Teaser</span>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              <!-- Tier 1: First 50 Founding Singularity -->
-              <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 relative">
+              <div class="ae-spotlight-orb-cyan -top-10 left-1/4 h-72 w-72 opacity-40" aria-hidden="true"></div>
+              <!-- Tier 1: First 50 Founding Singularity (Featured Wide Bento) -->
+              <div data-reveal data-reveal-delay="40" class="lg:col-span-7 ae-glass ae-tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6 border-cyan-400/25">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-3">
                     <span class="font-mono text-xs font-semibold text-[#00F0FF]">
                       Tier 01 · First 50 @handles (#01–#50)
                     </span>
-                    <span class="rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#00F0FF] tabular-nums">
+                    <span class="ae-bento-badge rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#00F0FF] tabular-nums">
                       Opens Dec 16
                     </span>
                   </div>
-                  <h3 class="font-display text-xl font-bold text-white">
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
                     Founding Singularity
                   </h3>
-                  <p class="text-sm text-slate-400 leading-relaxed">
+                  <p class="text-sm text-slate-300 leading-relaxed">
                     Automatically awarded to the first 50 verified <span class="font-mono text-slate-200">@handle</span> signups on
                     <span class="font-mono text-slate-200">arithmoedge.com</span>. Delivers instant Dec 16 identity prestige, early beta access across upcoming rollouts, and a deferred 90-day Singularity subscription.
                   </p>
@@ -703,13 +715,13 @@
               </div>
 
               <!-- Tier 2: Next 100 Founding Pro -->
-              <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div data-reveal data-reveal-delay="120" class="lg:col-span-5 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-3">
                     <span class="font-mono text-xs font-semibold text-[#8B5CF6]">
                       Tier 02 · Signups #51–#150
                     </span>
-                    <span class="rounded-lg border border-violet-400/35 bg-violet-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#8B5CF6] tabular-nums">
+                    <span class="ae-bento-badge rounded-lg border border-violet-400/35 bg-violet-400/12 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#8B5CF6] tabular-nums">
                       Queues After #50
                     </span>
                   </div>
@@ -756,12 +768,12 @@
             </div>
 
             <!-- Read-Only @handle Syntax Checker (No Live Claim/Reserve Action) -->
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-4">
+            <div data-reveal data-reveal-delay="160" class="ae-glass ae-spotlight-card rounded-2xl p-6 sm:p-8 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div class="font-display text-base font-semibold text-white">
                   @handle Format Checker
                 </div>
-                <span class="rounded-lg border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#00F0FF]">
+                <span class="ae-bento-badge rounded-lg border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#00F0FF]">
                   Interactive Format Preview Only · Live Minting Opens Dec 16 on arithmoedge.com
                 </span>
               </div>
@@ -801,8 +813,9 @@
             </div>
           </section>
 
-          <!-- 3. WHY ARITHMO-EDGE CHANGES COMPETITIVE MATH (2-Column Deep-Dive) -->
-          <section class="space-y-8">
+          <!-- 3. WHY ARITHMO-EDGE CHANGES COMPETITIVE MATH (Asymmetrical Bento Deep-Dive) -->
+          <section data-reveal class="relative space-y-8">
+            <div class="ae-spotlight-orb-violet top-10 right-0 h-80 w-80 opacity-45" aria-hidden="true"></div>
             <div class="space-y-2">
               <div class="font-mono text-xs font-medium text-[#8B5CF6]">
                 02. Paradigm Shift in Olympiad Training
@@ -815,8 +828,8 @@
               </p>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+              <div data-reveal data-reveal-delay="50" class="lg:col-span-5 ae-glass ae-tilt-card rounded-2xl p-6 sm:p-8 space-y-5 opacity-95">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="text-slate-400 font-semibold">Legacy Workflow</span>
                   <span class="text-slate-500">Static PDFs &amp; Forms</span>
@@ -844,10 +857,10 @@
                 </ul>
               </div>
 
-              <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 space-y-5 border-cyan-400/30">
+              <div data-reveal data-reveal-delay="120" class="lg:col-span-7 ae-glass ae-tilt-card rounded-2xl p-6 sm:p-8 space-y-5 border-cyan-400/35">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="text-[#00F0FF] font-semibold">Arithmo-Edge Standard</span>
-                  <span class="text-[#F59E0B]">Real-Time ELO + Hybrid Proof</span>
+                  <span class="ae-bento-badge rounded-lg border border-amber-400/35 bg-amber-400/10 px-2.5 py-1 text-[#F59E0B]">Real-Time ELO + Hybrid Proof</span>
                 </div>
                 <h3 class="font-display text-xl font-bold text-white">
                   Arithmo-Edge Real-Time ELO &amp; Hybrid Ecosystem
@@ -874,8 +887,9 @@
             </div>
           </section>
 
-          <!-- 4. V1.0 AT-A-GLANCE GRID (Spacious Max 2-Column Content Grid) -->
-          <section class="space-y-8">
+          <!-- 4. V1.0 AT-A-GLANCE GRID (Asymmetrical Bento Grid Architecture) -->
+          <section data-reveal class="relative space-y-8">
+            <div class="ae-spotlight-orb-cyan top-28 -left-16 h-80 w-80 opacity-45" aria-hidden="true"></div>
             <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div class="space-y-2">
                 <div class="font-mono text-xs font-medium text-[#8B5CF6]">
@@ -893,20 +907,22 @@
               </a>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              <!-- Card 1: Portal #00 -->
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+              <!-- Card 1: Portal #00 (Featured Spotlight Span 7) -->
               <button
                 type="button"
                 data-portal-card="portal-00"
                 aria-pressed="true"
-                class="ae-glass ae-glass-hover text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer border-cyan-400/60 bg-slate-900/80 shadow-[0_12px_40px_-10px_rgba(0,240,255,0.22)]"
+                data-reveal
+                data-reveal-delay="30"
+                class="lg:col-span-7 ae-glass ae-tilt-card text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer border-cyan-400/60 bg-slate-900/80 shadow-[0_12px_40px_-10px_rgba(0,240,255,0.22)]"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2 font-mono text-xs">
-                    <span class="text-[#00F0FF] font-semibold">Portal #00</span>
+                    <span class="ae-bento-badge rounded-lg border border-cyan-400/40 bg-cyan-400/12 px-2.5 py-1 text-[#00F0FF] font-semibold">Portal #00 · Primary Entry</span>
                     <span class="text-slate-400">Dec 16, 2026</span>
                   </div>
-                  <h3 class="font-display text-xl font-bold text-white">
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
                     Genesis Core &amp; Identity Ledger
                   </h3>
                   <p class="text-sm leading-relaxed text-slate-300">
@@ -919,12 +935,14 @@
                 </div>
               </button>
 
-              <!-- Card 2: Portal #06 -->
+              <!-- Card 2: Portal #06 (Span 5) -->
               <button
                 type="button"
                 data-portal-card="portal-06"
                 aria-pressed="false"
-                class="ae-glass ae-glass-hover text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer"
+                data-reveal
+                data-reveal-delay="80"
+                class="lg:col-span-5 ae-glass ae-tilt-card text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2 font-mono text-xs">
@@ -944,12 +962,14 @@
                 </div>
               </button>
 
-              <!-- Card 3: Portal #07 -->
+              <!-- Card 3: Portal #07 (Span 4) -->
               <button
                 type="button"
                 data-portal-card="portal-07"
                 aria-pressed="false"
-                class="ae-glass ae-glass-hover text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer"
+                data-reveal
+                data-reveal-delay="120"
+                class="lg:col-span-4 ae-glass ae-tilt-card ae-tilt-violet text-left rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5 cursor-pointer"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2 font-mono text-xs">
@@ -969,12 +989,14 @@
                 </div>
               </button>
 
-              <!-- Card 4: Portal #10 -->
+              <!-- Card 4: Portal #10 (Span 4) -->
               <button
                 type="button"
                 data-portal-card="portal-10"
                 aria-pressed="false"
-                class="ae-glass ae-glass-hover text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer"
+                data-reveal
+                data-reveal-delay="160"
+                class="lg:col-span-4 ae-glass ae-tilt-card ae-tilt-amber text-left rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5 cursor-pointer"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2 font-mono text-xs">
@@ -994,16 +1016,18 @@
                 </div>
               </button>
 
-              <!-- Card 5: BdMO Warm-Up -->
+              <!-- Card 5: BdMO Warm-Up (Span 4) -->
               <button
                 type="button"
                 data-portal-card="bdmo-warmup"
                 aria-pressed="false"
-                class="md:col-span-2 ae-glass ae-glass-hover text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer"
+                data-reveal
+                data-reveal-delay="200"
+                class="lg:col-span-4 ae-glass ae-tilt-card ae-tilt-amber text-left rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5 cursor-pointer"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2 font-mono text-xs">
-                    <span class="text-[#F59E0B] font-semibold">Inaugural Event</span>
+                    <span class="ae-bento-badge rounded-lg border border-amber-400/35 bg-amber-400/12 px-2 py-0.5 text-[#F59E0B] font-semibold">Inaugural Event</span>
                     <span class="text-slate-400">Dec 21–22, 2026</span>
                   </div>
                   <h3 class="font-display text-xl font-bold text-white">
@@ -1021,7 +1045,7 @@
             </div>
 
             <!-- Interactive Specification Inspector (All 5 statically rendered for crawlers) -->
-            <div class="ae-glass rounded-2xl p-6 sm:p-8">
+            <div data-reveal class="ae-glass ae-spotlight-card rounded-2xl p-6 sm:p-8">
               <!-- Inspector: Portal #00 -->
               <div data-portal-inspector="portal-00" class="ae-fade-up grid grid-cols-1 gap-8 lg:grid-cols-12">
                 <div class="lg:col-span-5 space-y-3">
@@ -1255,8 +1279,11 @@
           </section>
 
           <!-- 5. INTERACTIVE MINI-WIDGET (60s GUEST MATH PREVIEW) -->
-          <section id="guest-math-preview" class="space-y-8 scroll-mt-24">
-            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <section id="guest-math-preview" data-reveal class="relative space-y-8 scroll-mt-24">
+            <div class="ae-spotlight-orb-cyan top-12 left-1/3 h-96 w-96 opacity-60" aria-hidden="true"></div>
+            <div class="ae-spotlight-orb-amber -bottom-10 right-8 h-72 w-72 opacity-40" aria-hidden="true"></div>
+
+            <div class="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div class="space-y-2">
                 <div class="font-mono text-xs font-medium text-[#F59E0B]">
                   04. 60s Guest Math Preview
@@ -1265,13 +1292,13 @@
                   Interactive Olympiad Calculation &amp; ELO Simulator
                 </h2>
               </div>
-              <div class="ae-glass flex items-center justify-between sm:justify-start gap-4 rounded-xl px-4 py-3">
+              <div class="ae-glass ae-bento-badge flex items-center justify-between sm:justify-start gap-4 rounded-xl px-4 py-3 border-cyan-400/25">
                 <div class="text-xs text-slate-400">Simulated Guest ELO</div>
                 <div id="guest-elo-readout" class="font-mono text-lg font-bold text-[#00F0FF] tabular-nums">1420</div>
               </div>
             </div>
 
-            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-6">
+            <div class="relative z-10 ae-glass ae-spotlight-card rounded-2xl p-6 sm:p-8 space-y-6 border-cyan-400/20">
               <div class="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 lg:flex-row lg:items-center">
                 <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Sample Olympiad Problems">
                   <button
@@ -1279,7 +1306,7 @@
                     role="tab"
                     aria-selected="true"
                     data-problem-tab="0"
-                    class="min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C] shadow-[0_0_20px_-6px_rgba(0,240,255,0.6)]"
+                    class="ae-tab-3d min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C] shadow-[0_0_20px_-6px_rgba(0,240,255,0.6)]"
                   >
                     Number Theory · 1480
                   </button>
@@ -1288,7 +1315,7 @@
                     role="tab"
                     aria-selected="false"
                     data-problem-tab="1"
-                    class="min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap border border-white/10 bg-slate-950/70 text-slate-300 hover:border-cyan-400/40 hover:text-white"
+                    class="ae-tab-3d min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap border border-white/10 bg-slate-950/70 text-slate-300 hover:border-cyan-400/40 hover:text-white"
                   >
                     Combinatorics · 1560
                   </button>
@@ -1297,7 +1324,7 @@
                     role="tab"
                     aria-selected="false"
                     data-problem-tab="2"
-                    class="min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap border border-white/10 bg-slate-950/70 text-slate-300 hover:border-cyan-400/40 hover:text-white"
+                    class="ae-tab-3d min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap border border-white/10 bg-slate-950/70 text-slate-300 hover:border-cyan-400/40 hover:text-white"
                   >
                     Algebra · 1640
                   </button>
@@ -1321,7 +1348,7 @@
                   <button
                     type="button"
                     id="reset-sprint-btn"
-                    class="min-h-[40px] rounded-xl border border-white/10 bg-slate-900/70 px-3 py-2 font-mono text-xs text-slate-300 hover:text-white cursor-pointer whitespace-nowrap"
+                    class="ae-tab-3d min-h-[40px] rounded-xl border border-white/10 bg-slate-900/70 px-3 py-2 font-mono text-xs text-slate-300 hover:text-white cursor-pointer whitespace-nowrap"
                   >
                     Reset
                   </button>
@@ -1451,8 +1478,8 @@
             </div>
           </section>
 
-          <!-- 6. INTERACTIVE LAUNCH FAQ ACCORDION (All 4 answers rendered statically for crawlers) -->
-          <section class="space-y-8">
+          <!-- 6. INTERACTIVE LAUNCH FAQ ACCORDION (Asymmetrical Bento Grid) -->
+          <section data-reveal class="space-y-8">
             <div class="space-y-2">
               <div class="font-mono text-xs font-medium text-[#00F0FF]">
                 05. Launch &amp; Architecture FAQ
@@ -1462,8 +1489,8 @@
               </h2>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              <div data-faq-card class="ae-glass ae-glass-hover rounded-2xl overflow-hidden border-cyan-400/50 bg-slate-900/75">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+              <div data-faq-card data-reveal data-reveal-delay="30" class="lg:col-span-7 ae-glass ae-tilt-card rounded-2xl overflow-hidden border-cyan-400/50 bg-slate-900/75">
                 <button
                   type="button"
                   data-faq-toggle="faq-three-portals"
@@ -1485,7 +1512,7 @@
                 </div>
               </div>
 
-              <div data-faq-card class="ae-glass ae-glass-hover rounded-2xl overflow-hidden">
+              <div data-faq-card data-reveal data-reveal-delay="80" class="lg:col-span-5 ae-glass ae-tilt-card ae-tilt-violet rounded-2xl overflow-hidden">
                 <button
                   type="button"
                   data-faq-toggle="faq-domain-transition"
@@ -1507,7 +1534,7 @@
                 </div>
               </div>
 
-              <div data-faq-card class="ae-glass ae-glass-hover rounded-2xl overflow-hidden">
+              <div data-faq-card data-reveal data-reveal-delay="120" class="lg:col-span-5 ae-glass ae-tilt-card ae-tilt-amber rounded-2xl overflow-hidden">
                 <button
                   type="button"
                   data-faq-toggle="faq-bdmo-warmup"
@@ -1529,7 +1556,7 @@
                 </div>
               </div>
 
-              <div data-faq-card class="ae-glass ae-glass-hover rounded-2xl overflow-hidden">
+              <div data-faq-card data-reveal data-reveal-delay="160" class="lg:col-span-7 ae-glass ae-tilt-card rounded-2xl overflow-hidden">
                 <button
                   type="button"
                   data-faq-toggle="faq-deferred-perks"
@@ -1557,8 +1584,9 @@
 
       <!-- Global Launch Call-to-Action Banner & Footer -->
       <div class="relative z-10 mt-16 sm:mt-20 space-y-14">
-        <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <section data-reveal class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="ae-spotlight-orb-cyan -top-10 right-1/4 h-72 w-72 opacity-50" aria-hidden="true"></div>
+          <div class="ae-glass ae-spotlight-card ae-glass-hover rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div class="space-y-2.5 max-w-2xl">
               <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#00F0FF]">
                 <span class="relative flex h-2 w-2">

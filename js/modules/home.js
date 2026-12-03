@@ -168,7 +168,7 @@ function initGuestMathPreview() {
       const solved = st.solvedProblemIds.includes(p.id);
       tab.setAttribute('aria-selected', active ? 'true' : 'false');
       tab.textContent = `${p.domain} · ${p.difficultyElo}${solved ? ' ✓' : ''}`;
-      tab.className = `min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+      tab.className = `ae-tab-3d min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
         active
           ? 'bg-[#00F0FF] text-[#03050C] shadow-[0_0_20px_-6px_rgba(0,240,255,0.6)]'
           : 'border border-white/10 bg-slate-950/70 text-slate-300 hover:border-cyan-400/40 hover:text-white'
