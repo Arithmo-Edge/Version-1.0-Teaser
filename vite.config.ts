@@ -41,7 +41,21 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          portals: path.resolve(__dirname, 'portals.html'),
+          bdmo: path.resolve(__dirname, 'bdmo.html'),
+          roadmap: path.resolve(__dirname, 'roadmap.html'),
+          governance: path.resolve(__dirname, 'governance.html'),
+        },
+      },
+    },
     server: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true as const,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

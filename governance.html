@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Governance, Integrity &amp; Founders — Arithmo-Edge</title>
+    <link rel="shortcut icon" href="./favicon.jpg" type="image/jpeg" />
+    <meta
+      name="description"
+      content="Olympiad Edge governance charter, competitive anti-cheat integrity standards, and co-founders Rayaan Tasnim & Jalees Habib."
+    />
+    <meta
+      name="keywords"
+      content="Arithmo-Edge Governance, Olympiad Edge, Rayaan Tasnim, Jalees Habib, 5-Tier HQ Merit Ladder, QPRT-4 Shield, Community Hacking, 2-Tier Appeals"
+    />
+    <meta name="author" content="Arithmo-Edge (Olympiad Edge) — Rayaan Tasnim & Jalees Habib" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#03050C" />
+
+    <!-- Open Graph / Social Discovery -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Arithmo-Edge" />
+    <meta property="og:title" content="Governance, Integrity &amp; Founders — Arithmo-Edge" />
+    <meta
+      property="og:description"
+      content="Olympiad Edge governance charter, competitive anti-cheat integrity standards, and co-founders Rayaan Tasnim & Jalees Habib."
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X Summary Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Governance, Integrity &amp; Founders — Arithmo-Edge" />
+    <meta
+      name="twitter:description"
+      content="Olympiad Edge governance charter, competitive anti-cheat integrity standards, and co-founders Rayaan Tasnim & Jalees Habib."
+    />
+
+    <!-- Typography: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- KaTeX CDN for LaTeX Olympiad Notation -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Tailwind CSS v4 Browser Runtime + Shared Custom Stylesheet -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="math-canvas" aria-hidden="true"></canvas>
+
+    <div id="app" class="relative z-10 flex min-h-screen flex-col">
+      <!-- Persistent Global Navbar -->
+      <header
+        id="site-navbar"
+        class="fixed top-0 left-0 right-0 z-40 w-full border-b border-white/10 bg-[#03050C]/80 backdrop-blur-2xl transition-shadow duration-300"
+      >
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:gap-8 lg:px-8">
+          <a
+            href="index.html"
+            class="font-display group flex items-center gap-2.5 text-sm sm:text-base font-bold tracking-tight text-slate-100 transition-colors duration-200 hover:text-[#00F0FF] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00F0FF]"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              class="shrink-0 text-[#00F0FF] transition-transform duration-300 group-hover:rotate-12"
+            >
+              <polygon
+                points="12,2 21,7.2 21,16.8 12,22 3,16.8 3,7.2"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="rgba(0,240,255,0.1)"
+              />
+              <path
+                d="M8.5 15.5L12 7.5L15.5 15.5M9.8 13H14.2"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Arithmo-Edge · V1.0 Teaser</span>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
+            <a href="index.html" data-nav-page="index.html" data-nav-desktop aria-current="false" class="relative rounded-xl px-3 py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 text-slate-300 border border-transparent hover:text-white hover:bg-white/5">Home</a>
+            <a href="portals.html" data-nav-page="portals.html" data-nav-desktop aria-current="false" class="relative rounded-xl px-3 py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 text-slate-300 border border-transparent hover:text-white hover:bg-white/5">V1.0 Portals</a>
+            <a href="bdmo.html" data-nav-page="bdmo.html" data-nav-desktop aria-current="false" class="relative rounded-xl px-3 py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 text-slate-300 border border-transparent hover:text-white hover:bg-white/5">BdMO Warm-Up</a>
+            <a href="roadmap.html" data-nav-page="roadmap.html" data-nav-desktop aria-current="false" class="relative rounded-xl px-3 py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 text-slate-300 border border-transparent hover:text-white hover:bg-white/5">Roadmap</a>
+            <a href="governance.html" data-nav-page="governance.html" data-nav-desktop aria-current="page" class="relative rounded-xl px-3 py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 bg-cyan-400/12 text-[#00F0FF] border border-cyan-400/35 shadow-[0_0_20px_-6px_rgba(0,240,255,0.5)]">Governance</a>
+          </nav>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <a
+              href="index.html#early-bird"
+              id="nav-launch-badge"
+              class="hidden lg:inline-flex items-center gap-2 rounded-xl border border-cyan-400/45 bg-cyan-400/10 px-3.5 py-2 font-mono text-xs font-semibold text-[#00F0FF] shadow-[0_0_24px_-6px_rgba(0,240,255,0.45)] transition-all duration-200 hover:scale-[1.03] hover:border-cyan-300 hover:bg-cyan-400/20 active:scale-[0.98] whitespace-nowrap shrink-0"
+            >
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00F0FF] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00F0FF]"></span>
+              </span>
+              <span>V1.0 Launches Dec 16, 2026</span>
+            </a>
+
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              aria-expanded="false"
+              aria-label="Toggle navigation menu"
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/15 bg-slate-900/70 text-slate-100 transition-all duration-200 hover:border-cyan-400/50 hover:text-[#00F0FF] active:scale-95 md:hidden cursor-pointer"
+            >
+              <svg id="mobile-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+              <svg id="mobile-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div
+          id="mobile-nav-drawer"
+          class="hidden ae-drawer-open border-t border-white/10 bg-[#03050C]/95 backdrop-blur-2xl px-4 py-4 md:hidden"
+        >
+          <nav aria-label="Mobile Navigation" class="flex flex-col gap-2">
+            <a href="index.html" data-nav-page="index.html" data-nav-mobile class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 border border-white/5 bg-slate-900/40"><span>Home</span><span class="font-mono text-xs text-slate-400">index.html</span></a>
+            <a href="portals.html" data-nav-page="portals.html" data-nav-mobile class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 border border-white/5 bg-slate-900/40"><span>V1.0 Portals</span><span class="font-mono text-xs text-slate-400">portals.html</span></a>
+            <a href="bdmo.html" data-nav-page="bdmo.html" data-nav-mobile class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 border border-white/5 bg-slate-900/40"><span>BdMO Warm-Up</span><span class="font-mono text-xs text-slate-400">bdmo.html</span></a>
+            <a href="roadmap.html" data-nav-page="roadmap.html" data-nav-mobile class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 border border-white/5 bg-slate-900/40"><span>Roadmap</span><span class="font-mono text-xs text-slate-400">roadmap.html</span></a>
+            <a href="governance.html" data-nav-page="governance.html" data-nav-mobile class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold bg-cyan-400/15 text-[#00F0FF] border border-cyan-400/40"><span>Governance</span><span class="font-mono text-xs text-slate-400">governance.html</span></a>
+          </nav>
+          <div class="mt-3 pt-3 border-t border-white/10">
+            <a href="index.html#early-bird" id="mobile-launch-badge" class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/45 bg-cyan-400/12 px-4 py-2.5 font-mono text-xs font-semibold text-[#00F0FF] ae-glow-cyan">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00F0FF] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00F0FF]"></span>
+              </span>
+              <span>V1.0 Launches Dec 16, 2026</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Page Content -->
+      <main id="main-content" class="flex-1 pt-16">
+        <div class="ae-fade-up mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-14 sm:space-y-20">
+          <!-- Page Header -->
+          <section class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-xs font-medium text-[#00F0FF]">
+                  Olympiad Edge Charter · Meritocratic Governance &amp; QPRT-4 Shield
+                </div>
+                <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl ae-text-balance">
+                  Founders, 5-Tier Governance &amp; Integrity Shield
+                </h1>
+              </div>
+              <a
+                href="index.html"
+                class="ae-btn-secondary inline-flex min-h-[44px] items-center self-start rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 whitespace-nowrap"
+              >
+                ← Back to Home
+              </a>
+            </div>
+            <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              Arithmo-Edge is governed by transparent meritocracy: earn <span class="font-mono text-[#00F0FF]">HQ ELO</span>
+              (starting at 100), pass strict Conflict-of-Interest isolation in Forge Studio (#10), and trust every verdict
+              through Community Hacking and 2-Tier Appeals.
+            </p>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- SECTION 01: CO-FOUNDERS & PRIME SOVEREIGNS                      -->
+          <!-- =============================================================== -->
+          <section class="space-y-8">
+            <div class="space-y-2">
+              <div class="font-mono text-xs font-medium text-[#00F0FF]">
+                Section 01 · Co-Founders &amp; Prime Sovereigns
+              </div>
+              <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">
+                Leadership &amp; Sovereign Final Ratification
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+              <!-- Rayaan Tasnim -->
+              <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <div class="font-mono text-xs font-semibold text-[#00F0FF]">Tier 5 · Prime Sovereign</div>
+                      <h3 class="mt-1 font-display text-2xl font-bold text-white">Rayaan Tasnim</h3>
+                      <div class="mt-0.5 text-sm font-medium text-slate-300">Co-Founder &amp; Core System Architect</div>
+                    </div>
+                    <span class="font-mono text-xs text-slate-400 border border-white/10 rounded-xl px-3 py-1.5 bg-[#03050C]">
+                      @rayaantasnim
+                    </span>
+                  </div>
+
+                  <p class="text-sm leading-relaxed text-slate-200">
+                    Architect of the 14-Portal Federated Micro-Frontend Ecosystem, Arithmo-Core-SDK, QPRT-4 Integrity Stack, and Dynamic ELO Engines.
+                  </p>
+                  <p class="rounded-xl border border-white/10 bg-[#03050C]/75 p-4 text-xs leading-relaxed text-slate-300">
+                    <span class="font-mono font-semibold text-white">Architectural Focus:</span> Real-time rated math infrastructure with login-free spectator discovery, deterministic per-@handle shuffling, and 14 isolated ELO ledgers.
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 font-mono text-[11px] text-slate-300">
+                  <div class="rounded-lg border border-white/10 bg-slate-950/75 px-3 py-2">Federated 14-Portal Routing &amp; SSO</div>
+                  <div class="rounded-lg border border-white/10 bg-slate-950/75 px-3 py-2">QPRT-4 Anti-Cheat &amp; Deterministic Shuffling</div>
+                  <div class="rounded-lg border border-white/10 bg-slate-950/75 px-3 py-2">500-Seed Championship ELO Calibration</div>
+                  <div class="rounded-lg border border-white/10 bg-slate-950/75 px-3 py-2">Prime Sovereign Final Ratification</div>
+                </div>
+              </article>
+
+              <!-- Jalees Habib -->
+              <article class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Tier 5 · Prime Sovereign</div>
+                      <h3 class="mt-1 font-display text-2xl font-bold text-white">Jalees Habib</h3>
+                      <div class="mt-0.5 text-sm font-medium text-slate-300">Co-Founder &amp; Chief Mathematical Architect</div>
+                    </div>
+                    <span class="font-mono text-xs text-slate-400 border border-white/10 rounded-xl px-3 py-1.5 bg-[#03050C]">
+                      @jaleeshabib
+                    </span>
+                  </div>
+
+                  <p class="text-sm leading-relaxed text-slate-200">
+                    Architect of the Olympiad Curriculum, Problem Calibration Standards, Dual-Mode &amp; Hybrid Proof Rubrics, and Academic Rigor.
+                  </p>
+                  <p class="rounded-xl border border-white/10 bg-[#03050C]/75 p-4 text-xs leading-relaxed text-slate-300">
+                    <span class="font-mono font-semibold text-white">Architectural Focus:</span> Human-authored Olympiad curation combining Dual-Mode risk-reward scoring, Hybrid Checkpoints, handwritten proof verification, and transparent peer hacking.
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 font-mono text-[11px] text-slate-300">
+                  <div class="rounded-lg border border-white/10 bg-slate-950/75 px-3 py-2">4-Category BdMO Warm-Up Syllabi</div>
+                  <div class="rounded-lg border border-white/10 bg-slate-950/75 px-3 py-2">Dual-Mode &amp; Hybrid Proof Rubrics</div>
+                  <div class="rounded-lg border border-white/10 bg-slate-950/75 px-3 py-2">3-Stage Test &amp; Audit Standards</div>
+                  <div class="rounded-lg border border-white/10 bg-slate-950/75 px-3 py-2">Prime Sovereign Final Ratification</div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- SECTION 02: 5-TIER HQ MERIT LADDER & 3-GATE INDUCTION           -->
+          <!-- =============================================================== -->
+          <section class="space-y-8">
+            <div class="space-y-2">
+              <div class="font-mono text-xs font-medium text-[#8B5CF6]">
+                Section 02 · 5-Tier HQ Merit Ladder &amp; 3-Gate Induction
+              </div>
+              <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">
+                Earned Governance via HQ ELO (Starts at 100)
+              </h2>
+            </div>
+
+            <!-- Interactive Tier Ladder Selector -->
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+              <div class="lg:col-span-5 space-y-2.5">
+                <button
+                  type="button"
+                  data-hq-tier="1"
+                  aria-pressed="true"
+                  class="ae-glass ae-glass-hover w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-cyan-400/65 bg-slate-900/85 shadow-[0_12px_36px_-12px_rgba(0,240,255,0.22)]"
+                >
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="font-bold text-[#00F0FF]">Tier 1 · Starts at 100 HQ ELO</span>
+                    <span data-hq-tier-label class="text-[#00F0FF]">Selected →</span>
+                  </div>
+                  <div class="mt-1 font-display text-base font-bold text-white">Core Sentinel</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-hq-tier="2"
+                  aria-pressed="false"
+                  class="ae-glass ae-glass-hover w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
+                >
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="font-bold text-[#00F0FF]">Tier 2 · Merit Promotion</span>
+                    <span data-hq-tier-label class="text-slate-500">Inspect</span>
+                  </div>
+                  <div class="mt-1 font-display text-base font-bold text-white">Problem Architect</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-hq-tier="3"
+                  aria-pressed="false"
+                  class="ae-glass ae-glass-hover w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
+                >
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="font-bold text-[#8B5CF6]">Tier 3 · Merit Promotion</span>
+                    <span data-hq-tier-label class="text-slate-500">Inspect</span>
+                  </div>
+                  <div class="mt-1 font-display text-base font-bold text-white">Round Coordinator</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-hq-tier="4"
+                  aria-pressed="false"
+                  class="ae-glass ae-glass-hover w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
+                >
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="font-bold text-[#F59E0B]">Tier 4 · Top Arbiter</span>
+                    <span data-hq-tier-label class="text-slate-500">Inspect</span>
+                  </div>
+                  <div class="mt-1 font-display text-base font-bold text-white">Chief Arbiter</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-hq-tier="5"
+                  aria-pressed="false"
+                  class="ae-glass ae-glass-hover w-full text-left rounded-2xl border p-4 transition-all cursor-pointer border-white/10"
+                >
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="font-bold text-[#00F0FF]">Tier 5 · Co-Founders &amp; Sovereign Council</span>
+                    <span data-hq-tier-label class="text-slate-500">Inspect</span>
+                  </div>
+                  <div class="mt-1 font-display text-base font-bold text-white">Prime Sovereign</div>
+                </button>
+              </div>
+
+              <div class="lg:col-span-7 ae-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <!-- Tier 1 Detail (Visible Default) -->
+                <div data-hq-tier-detail="1" class="ae-fade-up space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                    <div>
+                      <div class="font-mono text-xs font-semibold text-[#00F0FF]">Tier 01 · Starts at 100 HQ ELO</div>
+                      <h3 class="mt-1 font-display text-2xl font-bold text-white">Core Sentinel</h3>
+                    </div>
+                    <span class="rounded-xl border border-white/10 bg-[#03050C] px-3 py-1.5 font-mono text-xs text-slate-300">
+                      Portal #12 HQ Track
+                    </span>
+                  </div>
+                  <p class="text-sm leading-relaxed text-slate-200">
+                    Entry HQ tier achieved strictly after clearing the 3-Gate Induction Pipeline. Sentinels inspect Tier-1 Proof Appeals, audit handwritten watermarks, and moderate community hack evidence.
+                  </p>
+                  <div class="space-y-2.5 pt-1">
+                    <div class="font-mono text-xs font-semibold text-slate-400">Scope &amp; Permissions</div>
+                    <ul class="space-y-2 text-xs leading-relaxed text-slate-200">
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Grade Tier-1 proof re-appeals on uninvolved contests</li>
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Verify @handle watermarks on Secondary/HS proof uploads</li>
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Earn or lose HQ ELO based on grading consistency audits</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Tier 2 Detail -->
+                <div data-hq-tier-detail="2" class="hidden ae-fade-up space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                    <div>
+                      <div class="font-mono text-xs font-semibold text-[#00F0FF]">Tier 02 · Merit Promotion</div>
+                      <h3 class="mt-1 font-display text-2xl font-bold text-white">Problem Architect</h3>
+                    </div>
+                    <span class="rounded-xl border border-white/10 bg-[#03050C] px-3 py-1.5 font-mono text-xs text-slate-300">
+                      Portal #12 HQ Track
+                    </span>
+                  </div>
+                  <p class="text-sm leading-relaxed text-slate-200">
+                    Promoted after proven judging rigor and problem-design calibration. Architects draft LaTeX problems, difficulty point weights, and official solutions inside Forge Studio (#10).
+                  </p>
+                  <div class="space-y-2.5 pt-1">
+                    <div class="font-mono text-xs font-semibold text-slate-400">Scope &amp; Permissions</div>
+                    <ul class="space-y-2 text-xs leading-relaxed text-slate-200">
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Author Olympiad problems &amp; official proofs in Forge #10</li>
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Configure Dual-Mode MCQ distractors &amp; Hybrid checkpoints</li>
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Serve on independent Test &amp; Audit test-solve panels</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Tier 3 Detail -->
+                <div data-hq-tier-detail="3" class="hidden ae-fade-up space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                    <div>
+                      <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Tier 03 · Merit Promotion</div>
+                      <h3 class="mt-1 font-display text-2xl font-bold text-white">Round Coordinator</h3>
+                    </div>
+                    <span class="rounded-xl border border-white/10 bg-[#03050C] px-3 py-1.5 font-mono text-xs text-slate-300">
+                      Portal #12 HQ Track
+                    </span>
+                  </div>
+                  <p class="text-sm leading-relaxed text-slate-200">
+                    Coordinates entire contest slates across the 4-Segment Official Calendar and seasonal championships, balancing problem curves and hacking timers.
+                  </p>
+                  <div class="space-y-2.5 pt-1">
+                    <div class="font-mono text-xs font-semibold text-slate-400">Scope &amp; Permissions</div>
+                    <ul class="space-y-2 text-xs leading-relaxed text-slate-200">
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Assemble Default 4-Segment &amp; Custom Contest slates</li>
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Schedule Test &amp; Audit assignments with COI separation</li>
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Manage live round clarifications &amp; 2-Min Grace telemetry</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Tier 4 Detail -->
+                <div data-hq-tier-detail="4" class="hidden ae-fade-up space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                    <div>
+                      <div class="font-mono text-xs font-semibold text-[#F59E0B]">Tier 04 · Top Arbiter</div>
+                      <h3 class="mt-1 font-display text-2xl font-bold text-white">Chief Arbiter</h3>
+                    </div>
+                    <span class="rounded-xl border border-white/10 bg-[#03050C] px-3 py-1.5 font-mono text-xs text-slate-300">
+                      Portal #12 HQ Track
+                    </span>
+                  </div>
+                  <p class="text-sm leading-relaxed text-slate-200">
+                    Senior academic authority overseeing disputed rulings, guest setter invitations, and escalated Tier-2 Re-Appeals.
+                  </p>
+                  <div class="space-y-2.5 pt-1">
+                    <div class="font-mono text-xs font-semibold text-slate-400">Scope &amp; Permissions</div>
+                    <ul class="space-y-2 text-xs leading-relaxed text-slate-200">
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Invite external Guest Problemsetters scoped strictly to a single contest</li>
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Adjudicate escalated Tier-2 Proof Re-Appeals</li>
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Enforce QPRT-4 anti-cheat sanctions and score reversals</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Tier 5 Detail -->
+                <div data-hq-tier-detail="5" class="hidden ae-fade-up space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                    <div>
+                      <div class="font-mono text-xs font-semibold text-[#00F0FF]">Tier 05 · Co-Founders &amp; Sovereign Council</div>
+                      <h3 class="mt-1 font-display text-2xl font-bold text-white">Prime Sovereign</h3>
+                    </div>
+                    <span class="rounded-xl border border-white/10 bg-[#03050C] px-3 py-1.5 font-mono text-xs text-slate-300">
+                      Portal #12 HQ Track
+                    </span>
+                  </div>
+                  <p class="text-sm leading-relaxed text-slate-200">
+                    Final constitutional and cryptographic authority of Arithmo-Edge. No contest publishes to Portal #06 and no ELO calibration settles without Sovereign ratification.
+                  </p>
+                  <div class="space-y-2.5 pt-1">
+                    <div class="font-mono text-xs font-semibold text-slate-400">Scope &amp; Permissions</div>
+                    <ul class="space-y-2 text-xs leading-relaxed text-slate-200">
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Stage-3 Final Ratification on all Forge #10 contests</li>
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Final ruling on All Papers Passed Championship ELO settlement</li>
+                      <li class="rounded-xl border border-white/10 bg-[#03050C]/75 px-4 py-3">✓ Constitutional charter custody &amp; COI ledger auditing</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- 3-Gate Induction Pipeline -->
+                <div class="border-t border-white/10 pt-5 space-y-3">
+                  <div class="font-mono text-xs font-semibold text-[#F59E0B]">
+                    3-Gate Induction Pipeline (Entry to Core Sentinel · 100 HQ ELO)
+                  </div>
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs">
+                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-3.5 space-y-1">
+                      <div class="font-mono font-bold text-[#00F0FF]">Gate 01</div>
+                      <div class="font-semibold text-white">Proven Domain Rating</div>
+                      <p class="text-slate-400 leading-relaxed">Sustained Olympiad performance across verified rounds.</p>
+                    </div>
+                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-3.5 space-y-1">
+                      <div class="font-mono font-bold text-[#8B5CF6]">Gate 02</div>
+                      <div class="font-semibold text-white">Mock Grading Audit</div>
+                      <p class="text-slate-400 leading-relaxed">Blind proof-grading &amp; ambiguity-detection calibration.</p>
+                    </div>
+                    <div class="rounded-xl border border-white/10 bg-[#03050C]/80 p-3.5 space-y-1">
+                      <div class="font-mono font-bold text-[#F59E0B]">Gate 03</div>
+                      <div class="font-semibold text-white">Sovereign Ratification</div>
+                      <p class="text-slate-400 leading-relaxed">Final vetting &amp; COI oath before minting 100 HQ ELO.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- SECTION 03: 3-STAGE APPROVAL PIPELINE & COI LOCK SIMULATOR      -->
+          <!-- =============================================================== -->
+          <section class="space-y-8">
+            <div class="space-y-2">
+              <div class="font-mono text-xs font-medium text-[#F59E0B]">
+                Section 03 · 3-Stage Forge #10 Pipeline &amp; Conflict-of-Interest Shield
+              </div>
+              <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">
+                Strict Isolation: Zero Leaks, Zero Privilege Loops
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+              <!-- Pipeline Walkthrough -->
+              <div class="lg:col-span-7 ae-glass rounded-2xl p-6 sm:p-8 space-y-6">
+                <div class="font-mono text-xs font-semibold text-white">
+                  3-Stage Forge #10 Approval Pipeline
+                </div>
+                <div class="space-y-3">
+                  <button
+                    type="button"
+                    data-gov-stage="1"
+                    class="w-full text-left rounded-xl border p-4 transition-all cursor-pointer border-[#F59E0B]/70 bg-[#F59E0B]/10"
+                  >
+                    <div data-gov-stage-actor class="font-mono text-[11px] font-bold text-[#F59E0B]">
+                      Problem Architects / Invited Guest Setters
+                    </div>
+                    <div class="mt-0.5 font-display text-base font-bold text-white">Stage 01 · Authoring Team Final Submit</div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-gov-stage="2"
+                    class="w-full text-left rounded-xl border p-4 transition-all cursor-pointer border-white/10 bg-[#03050C] hover:border-white/25"
+                  >
+                    <div data-gov-stage-actor class="font-mono text-[11px] font-bold text-slate-400">
+                      Independent Core Sentinels &amp; Coordinators
+                    </div>
+                    <div class="mt-0.5 font-display text-base font-bold text-white">Stage 02 · Test &amp; Audit Team Verification</div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-gov-stage="3"
+                    class="w-full text-left rounded-xl border p-4 transition-all cursor-pointer border-white/10 bg-[#03050C] hover:border-white/25"
+                  >
+                    <div data-gov-stage-actor class="font-mono text-[11px] font-bold text-slate-400">
+                      Rayaan Tasnim &amp; Jalees Habib
+                    </div>
+                    <div class="mt-0.5 font-display text-base font-bold text-white">Stage 03 · Prime Sovereign Final Ratification</div>
+                  </button>
+                </div>
+
+                <!-- Stage 1 Detail -->
+                <div data-gov-stage-detail="1" class="rounded-xl border border-white/10 bg-[#03050C]/85 p-5 space-y-3">
+                  <div class="font-mono text-xs font-semibold text-[#00F0FF]">
+                    Active Stage Requirement · Stage 01
+                  </div>
+                  <p class="text-sm leading-relaxed text-slate-200">Authors freeze KaTeX problem statements, assign difficulty point weights, and submit official reference proofs.</p>
+                  <div class="font-mono text-xs text-slate-400">
+                    Gate Output: <span class="text-white">Frozen Problem Hash + Author COI Logged</span>
+                  </div>
+                </div>
+
+                <!-- Stage 2 Detail -->
+                <div data-gov-stage-detail="2" class="hidden rounded-xl border border-white/10 bg-[#03050C]/85 p-5 space-y-3">
+                  <div class="font-mono text-xs font-semibold text-[#00F0FF]">
+                    Active Stage Requirement · Stage 02
+                  </div>
+                  <p class="text-sm leading-relaxed text-slate-200">Testers solve the round under blind time conditions, stress-test MCQ distractors, and audit rubric edge cases.</p>
+                  <div class="font-mono text-xs text-slate-400">
+                    Gate Output: <span class="text-white">Zero-Ambiguity Sign-Off + Tester/Auditor COI Logged</span>
+                  </div>
+                </div>
+
+                <!-- Stage 3 Detail -->
+                <div data-gov-stage-detail="3" class="hidden rounded-xl border border-white/10 bg-[#03050C]/85 p-5 space-y-3">
+                  <div class="font-mono text-xs font-semibold text-[#00F0FF]">
+                    Active Stage Requirement · Stage 03
+                  </div>
+                  <p class="text-sm leading-relaxed text-slate-200">Prime Sovereigns verify fairness, COI separation, and release scheduling before pushing the round to Portal #06.</p>
+                  <div class="font-mono text-xs text-slate-400">
+                    Gate Output: <span class="text-white">Encrypted Round Published to contests.arithmoedge.com</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COI Lock Interactive Simulator & Scoped Guest Rules -->
+              <div class="lg:col-span-5 ae-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                  <div class="font-mono text-xs font-semibold text-[#00F0FF]">
+                    Interactive @handle COI Eligibility Check
+                  </div>
+                  <div class="space-y-2 text-xs text-slate-300">
+                    <p>
+                      Simulate an HQ member (<span class="font-mono text-white">@sentinel_member</span>) attempting to register
+                      for a rated round:
+                    </p>
+                  </div>
+
+                  <div class="flex gap-2">
+                    <button
+                      type="button"
+                      data-coi-state="clean"
+                      class="min-h-[44px] flex-1 rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer border-[#00F0FF] bg-cyan-400/15 text-[#00F0FF]"
+                    >
+                      Uninvolved Round
+                    </button>
+                    <button
+                      type="button"
+                      data-coi-state="touched"
+                      class="min-h-[44px] flex-1 rounded-xl border px-3 py-2 font-mono text-xs font-semibold cursor-pointer border-white/10 bg-[#03050C] text-slate-400"
+                    >
+                      Authored / Audited
+                    </button>
+                  </div>
+
+                  <div id="coi-status-box" class="rounded-xl border border-cyan-400/45 bg-cyan-400/10 p-5 font-mono text-xs space-y-1.5">
+                    <div class="text-slate-400">Access Inspection: <span class="text-white">@sentinel_member</span></div>
+                    <div id="coi-status-message" class="text-[#00F0FF]">
+                      ELIGIBLE: HQ Competitor Privilege Active — Rated Entry Permitted.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Fair-Play Case Study Box -->
+                <div class="rounded-xl border border-white/10 bg-slate-950/85 p-5 space-y-2.5 text-xs leading-relaxed text-slate-300">
+                  <div class="font-mono font-semibold text-[#8B5CF6]">Fair-Play &amp; COI Case Study</div>
+                  <p>
+                    <strong class="text-white">Scenario A · Uninvolved HQ Member Competes:</strong> HQ members retain full rights
+                    to compete for ELO on contests they did not author, test, audit, or inspect beforehand.
+                  </p>
+                  <p>
+                    <strong class="text-white">Scenario B · Strict COI Exclusion Lock:</strong> Any HQ member or scoped guest
+                    setter (invited by Chief Arbiter for Contribution ELO) who authored, tested, audited, or viewed drafts is
+                    cryptographically locked out of competing in that round.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- SECTION 04: COMMUNITY HACKING, 2-TIER APPEALS & QPRT-4          -->
+          <!-- =============================================================== -->
+          <section class="ae-glass rounded-2xl p-6 sm:p-8 space-y-8">
+            <div class="flex flex-col gap-4 md:flex-row md:items-center justify-between border-b border-white/10 pb-6">
+              <div class="space-y-1.5">
+                <div class="font-mono text-xs font-medium text-[#00F0FF]">
+                  Section 04 · Post-Contest Rigor &amp; QPRT-4 Shield
+                </div>
+                <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">
+                  Community Hacking, 2-Tier Appeals &amp; QPRT-4 Controls
+                </h2>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 rounded-xl bg-[#03050C] p-1 border border-white/10 self-start">
+                <button type="button" data-integrity-tab="hacking" class="min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C]">Community Hacking</button>
+                <button type="button" data-integrity-tab="appeals" class="min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">2-Tier Appeals</button>
+                <button type="button" data-integrity-tab="qprt4" class="min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer whitespace-nowrap text-slate-300 hover:text-white">QPRT-4 Anti-Cheat</button>
+              </div>
+            </div>
+
+            <!-- Panel: Community Hacking (Visible Default) -->
+            <div data-integrity-panel="hacking" class="ae-fade-up grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
+                <div class="font-mono text-xs font-semibold text-[#00F0FF]">Peer Verification Window</div>
+                <h3 class="font-display text-xl font-bold text-white">Contestant-Driven Proof Auditing</h3>
+                <p class="text-sm leading-relaxed text-slate-300">
+                  After main time closes, submitted proofs and final solutions enter a timed Community Hacking phase.
+                  Competitors pinpoint fatal edge-case gaps, invalid algebraic divisions, or unproven geometric assumptions.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
+                <div class="font-mono text-xs font-semibold text-[#8B5CF6]">Consequences &amp; Rewards</div>
+                <ul class="space-y-2.5 text-sm text-slate-300">
+                  <li><span class="font-mono text-[#00F0FF]">✓ Valid Hack:</span> Reverts flawed proof credit prior to All Papers Passed and awards <span class="text-white font-semibold">Contribution ELO</span>.</li>
+                  <li><span class="font-mono text-[#F59E0B]">✕ False Hack:</span> Discourages frivolous spam filings with point / reputation penalties.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Panel: 2-Tier Appeals -->
+            <div data-integrity-panel="appeals" class="hidden ae-fade-up grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
+                <div class="font-mono text-xs font-semibold text-[#00F0FF]">Tier 1 · Standard Proof Appeal</div>
+                <h3 class="font-display text-xl font-bold text-white">Line-by-Line Rubric Audit</h3>
+                <p class="text-sm leading-relaxed text-slate-300">
+                  Competitors who believe a valid alternative proof or lemma was under-scored submit a structured Tier-1 Appeal
+                  referencing exact handwritten lines for an uninvolved Sentinel panel review.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-6 space-y-3">
+                <div class="font-mono text-xs font-semibold text-[#F59E0B]">Tier 2 · Escalated Re-Appeal</div>
+                <h3 class="font-display text-xl font-bold text-white">Chief Arbiter &amp; Sovereign Final Ruling</h3>
+                <p class="text-sm leading-relaxed text-slate-300">
+                  If a mathematical dispute persists after Tier 1, competitors escalate to a binding Tier-2 Re-Appeal resolved
+                  by Chief Arbiters and Prime Sovereigns prior to marking the contest <span class="font-mono text-white">All Papers Passed</span>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Panel: QPRT-4 Anti-Cheat -->
+            <div data-integrity-panel="qprt4" class="hidden ae-fade-up grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
+                <div class="font-mono text-xs font-semibold text-[#00F0FF]">QPRT-4 Control</div>
+                <h3 class="font-display text-base font-bold text-white">Deterministic @handle Shuffling</h3>
+                <p class="text-xs leading-relaxed text-slate-300">Each competitor receives a uniquely permuted problem order seeded cryptographically from their @handle.</p>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
+                <div class="font-mono text-xs font-semibold text-[#00F0FF]">QPRT-4 Control</div>
+                <h3 class="font-display text-base font-bold text-white">Hidden Problem Codes (P4A)</h3>
+                <p class="text-xs leading-relaxed text-slate-300">Problem identifiers remain obfuscated during active/virtual rounds to block external answer sharing.</p>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
+                <div class="font-mono text-xs font-semibold text-[#00F0FF]">QPRT-4 Control</div>
+                <h3 class="font-display text-base font-bold text-white">3-Competitor Quorum Seal</h3>
+                <p class="text-xs leading-relaxed text-slate-300">Minimum 3 verified active competitors required to validate rated status and live standings telemetry.</p>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2">
+                <div class="font-mono text-xs font-semibold text-[#00F0FF]">QPRT-4 Control</div>
+                <h3 class="font-display text-base font-bold text-white">Tab-Switch &amp; Copy-Paste Lockdown</h3>
+                <p class="text-xs leading-relaxed text-slate-300">Strict focus telemetry and clipboard restrictions deter LLM exfiltration during live contests.</p>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-[#03050C]/80 p-5 space-y-2 md:col-span-2 lg:col-span-2">
+                <div class="font-mono text-xs font-semibold text-[#00F0FF]">QPRT-4 Control</div>
+                <h3 class="font-display text-base font-bold text-white">Handwritten @handle Watermarks</h3>
+                <p class="text-xs leading-relaxed text-slate-300">Physical paper proofs require the competitor's handwritten @handle + date inside the camera frame.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Global Launch Call-to-Action Banner & Footer -->
+      <div class="relative z-10 mt-16 sm:mt-20 space-y-14">
+        <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div class="space-y-2.5 max-w-2xl">
+              <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#00F0FF]">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00F0FF] opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00F0FF]"></span>
+                </span>
+                <span>December 16, 2026 · Official V1.0 Genesis Launch on arithmoedge.com</span>
+              </div>
+              <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl ae-text-balance">
+                First 150 Founding Pioneer Slots Open Dec 16, 2026
+              </h2>
+              <p class="text-sm leading-relaxed text-slate-300">
+                Registrations are currently closed. First 150 verified signups on Dec 16, 2026 automatically unlock Genesis Pioneer status
+                (<span class="font-mono text-[#00F0FF]">Founding Singularity #01–#50</span> or
+                <span class="font-mono text-[#8B5CF6]">Founding Pro #51–#150</span> badges, Closed Beta access, and 3 months free starting Feb 2027).
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
+              <a href="index.html#early-bird" class="ae-btn-primary inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm font-bold whitespace-nowrap">View Early-Bird Rules →</a>
+              <a href="roadmap.html" class="ae-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold text-slate-200 whitespace-nowrap">View Rollout Roadmap</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="border-t border-white/10 bg-[#03050C]/90 backdrop-blur-xl">
+          <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+              <div class="md:col-span-5 space-y-3">
+                <div class="font-display text-lg font-bold tracking-tight text-white">Arithmo-Edge</div>
+                <p class="max-w-md text-sm leading-relaxed text-slate-400">
+                  The world's first real-time ELO-rated competitive mathematics and Olympiad ecosystem.
+                  Powered by Olympiad Edge and built for rigorous problem solvers worldwide.
+                </p>
+                <div class="pt-1 font-mono text-xs text-slate-400">
+                  Launch Domain: <span class="text-[#00F0FF]">arithmoedge.com</span> · Co-Founders: Rayaan Tasnim &amp; Jalees Habib
+                </div>
+              </div>
+              <div class="md:col-span-3 space-y-3">
+                <div class="font-mono text-xs font-semibold text-slate-300">Ecosystem Routes</div>
+                <ul class="space-y-2 text-sm">
+                  <li><a href="index.html" class="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#00F0FF]">Home</a></li>
+                  <li><a href="portals.html" class="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#00F0FF]">V1.0 Portals</a></li>
+                  <li><a href="bdmo.html" class="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#00F0FF]">BdMO Warm-Up</a></li>
+                  <li><a href="roadmap.html" class="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#00F0FF]">Roadmap</a></li>
+                  <li><a href="governance.html" class="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#00F0FF]">Governance</a></li>
+                </ul>
+              </div>
+              <div class="md:col-span-4 space-y-3">
+                <div class="font-mono text-xs font-semibold text-slate-300">V1.0 Rollout Windows (GMT+0600)</div>
+                <div class="space-y-2.5 text-xs text-slate-400">
+                  <div class="flex items-center justify-between border-b border-white/10 pb-2"><span class="text-slate-200">Genesis Core &amp; Contests (#00, #06, #07)</span><span class="font-mono text-[#00F0FF]">Dec 16, 2026</span></div>
+                  <div class="flex items-center justify-between border-b border-white/10 pb-2"><span class="text-slate-200">Forge Studio Authoring (#10)</span><span class="font-mono text-[#8B5CF6]">Dec 20, 2026</span></div>
+                  <div class="flex items-center justify-between pb-1"><span class="text-slate-200">BdMO Warm-Up Championship</span><span class="font-mono text-[#F59E0B]">Dec 21–22, 2026</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+              <div>© 2026 Arithmo-Edge · Powered by Olympiad Edge. All rights reserved.</div>
+              <div class="font-mono text-slate-400">V1.0 Pre-Launch Showcase · GMT+0600</div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

@@ -1,78 +1,93 @@
 /**
- * Arithmo-Edge V1.0 Teaser SPA Entrypoint
- * Dynamically mounts global layout shell, background canvas, navbar, active page view, and footer.
+ * Arithmo-Edge V1.0 Teaser MPA Entrypoint
+ * Initializes background math canvas, shared navbar/drawer behavior, KaTeX hydration,
+ * and page-specific interactive widgets with safe DOM checks.
  */
 
 import { initMathCanvas } from './mathCanvas.js';
-import { initRouter } from './router.js';
-import { store } from './store.js';
-import { createNavbar } from './components/navbar.js';
-import { createFooter } from './components/footer.js';
-import { renderHomePage } from './pages/home.js';
-import { renderPortalsPage } from './pages/portals.js';
-import { renderWarmupPage } from './pages/warmup.js';
-import { renderRoadmapPage } from './pages/roadmap.js';
-import { renderGovernancePage } from './pages/governance.js';
+import { hydrateAllKatex } from './katexHelper.js';
+import { initHomePage } from './modules/home.js';
+import { initPortalsPage } from './modules/portals.js';
+import { initBdmoPage } from './modules/bdmo.js';
+import { initRoadmapPage } from './modules/roadmap.js';
+import { initGovernancePage } from './modules/governance.js';
 
-function bootstrap() {
-  const appRoot = document.getElementById('app');
-  if (!appRoot) return;
+function getCurrentPageFile() {
+  const path = window.location.pathname || '/';
+  const last = path.split('/').filter(Boolean).pop() || 'index.html';
+  return last.endsWith('.html') ? last.toLowerCase() : 'index.html';
+}
 
-  // 1. Mount subtle mathematical grid/particle background canvas
-  initMathCanvas('math-canvas');
+function initNavbar() {
+  const header = document.getElementById('site-navbar');
+  if (!header) return;
 
-  // 2. Construct core SPA shell
-  appRoot.className = 'relative z-10 flex min-h-screen flex-col';
-
-  const navbar = createNavbar();
-  const main = document.createElement('main');
-  main.id = 'main-content';
-  main.className = 'flex-1 pt-16';
-  const footer = createFooter();
-
-  appRoot.innerHTML = '';
-  appRoot.appendChild(navbar);
-  appRoot.appendChild(main);
-  appRoot.appendChild(footer);
-
-  let currentView = null;
-  let lastRoute = null;
-
-  function renderCurrentRoute(route) {
-    if (route === lastRoute && currentView) return;
-    lastRoute = route;
-
-    if (currentView && typeof currentView._cleanup === 'function') {
-      currentView._cleanup();
-    }
-
-    main.innerHTML = '';
-    if (route === 'home') {
-      currentView = renderHomePage();
-    } else if (route === 'portals') {
-      currentView = renderPortalsPage();
-    } else if (route === 'bdmo') {
-      currentView = renderWarmupPage();
-    } else if (route === 'roadmap') {
-      currentView = renderRoadmapPage();
-    } else if (route === 'governance') {
-      currentView = renderGovernancePage();
+  function syncScrollShadow() {
+    if (window.scrollY > 12) {
+      header.classList.add('shadow-[0_10px_35px_-12px_rgba(0,240,255,0.22)]');
     } else {
-      currentView = renderHomePage();
-    }
-    if (currentView) {
-      currentView.classList.add('ae-fade-up');
-      main.appendChild(currentView);
+      header.classList.remove('shadow-[0_10px_35px_-12px_rgba(0,240,255,0.22)]');
     }
   }
+  window.addEventListener('scroll', syncScrollShadow, { passive: true });
+  syncScrollShadow();
 
-  // 3. Subscribe to route changes and initialize hash router
-  store.subscribe((state) => {
-    renderCurrentRoute(state.route);
+  // Highlight active desktop and mobile links matching current .html filename
+  const currentFile = getCurrentPageFile();
+
+  header.querySelectorAll('[data-nav-page]').forEach((link) => {
+    const page = link.getAttribute('data-nav-page');
+    const isActive = page === currentFile;
+    link.setAttribute('aria-current', isActive ? 'page' : 'false');
+
+    if (link.hasAttribute('data-nav-desktop')) {
+      link.className = `relative rounded-xl px-3 py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] ${
+        isActive
+          ? 'bg-cyan-400/12 text-[#00F0FF] border border-cyan-400/35 shadow-[0_0_20px_-6px_rgba(0,240,255,0.5)]'
+          : 'text-slate-300 border border-transparent hover:text-white hover:bg-white/5'
+      }`;
+    } else if (link.hasAttribute('data-nav-mobile')) {
+      link.className = `flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 ${
+        isActive
+          ? 'bg-cyan-400/15 text-[#00F0FF] border border-cyan-400/40 shadow-[0_0_20px_-8px_rgba(0,240,255,0.45)]'
+          : 'text-slate-200 border border-white/5 bg-slate-900/40 hover:bg-slate-800/70 hover:text-white'
+      }`;
+    }
   });
 
-  initRouter();
-  renderCurrentRoute(store.getState().route);
+  // Mobile hamburger menu drawer toggle
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('mobile-icon-open');
+  const iconClose = document.getElementById('mobile-icon-close');
+
+  if (toggleBtn && drawer) {
+    let mobileOpen = false;
+    const setOpen = (next) => {
+      mobileOpen = next;
+      toggleBtn.setAttribute('aria-expanded', mobileOpen ? 'true' : 'false');
+      drawer.classList.toggle('hidden', !mobileOpen);
+      iconOpen?.classList.toggle('hidden', mobileOpen);
+      iconClose?.classList.toggle('hidden', !mobileOpen);
+    };
+
+    toggleBtn.addEventListener('click', () => setOpen(!mobileOpen));
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setOpen(false));
+    });
+  }
+}
+
+function bootstrap() {
+  initMathCanvas('math-canvas');
+  initNavbar();
+  hydrateAllKatex(document);
+
+  initHomePage();
+  initPortalsPage();
+  initBdmoPage();
+  initRoadmapPage();
+  initGovernancePage();
 }
 
 if (document.readyState === 'loading') {

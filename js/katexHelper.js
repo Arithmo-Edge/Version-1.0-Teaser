@@ -76,3 +76,13 @@ export function renderMathInto(el, tex, displayMode = false) {
   pendingQueue.add({ el, tex, displayMode });
   ensureWatcher();
 }
+
+export function hydrateAllKatex(root = document) {
+  const nodes = root.querySelectorAll('[data-katex]');
+  nodes.forEach((el) => {
+    const tex = el.getAttribute('data-katex');
+    if (!tex) return;
+    const displayMode = el.getAttribute('data-katex-display') !== 'false';
+    renderMathInto(el, tex, displayMode);
+  });
+}

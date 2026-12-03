@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Arithmo-Edge · V1.0 Teaser — Real-Time ELO Competitive Mathematics</title>
-    <link rel="shortcut icon" href="./favicon.jpg" type="image/jpeg">
+    <link rel="shortcut icon" href="./favicon.jpg" type="image/jpeg" />
     <meta
       name="description"
       content="Official V1.0 pre-launch showcase for Arithmo-Edge, the real-time ELO-rated competitive mathematics and Olympiad ecosystem launching December 16, 2026."
@@ -58,9 +58,9 @@
       crossorigin="anonymous"
     ></script>
 
-    <!-- Tailwind CSS v4 Browser Runtime + Custom Stylesheet -->
+    <!-- Tailwind CSS v4 Browser Runtime + Shared Custom Stylesheet -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="./src/index.css" />
+    <link rel="stylesheet" href="./styles.css" />
 
     <!-- Structured Data Schemas (JSON-LD) -->
     <script type="application/ld+json">
@@ -147,7 +147,7 @@
             "eventStatus": "https://schema.org/EventScheduled",
             "location": {
               "@type": "VirtualLocation",
-              "url": "https://arithmoedge.com/#/bdmo"
+              "url": "https://arithmoedge.com/bdmo.html"
             },
             "organizer": {
               "@id": "https://arithmoedge.com/#organization"
@@ -160,7 +160,1363 @@
   </head>
   <body>
     <canvas id="math-canvas" aria-hidden="true"></canvas>
-    <div id="app"></div>
+
+    <div id="app" class="relative z-10 flex min-h-screen flex-col">
+      <!-- Persistent Global Navbar -->
+      <header
+        id="site-navbar"
+        class="fixed top-0 left-0 right-0 z-40 w-full border-b border-white/10 bg-[#03050C]/80 backdrop-blur-2xl transition-shadow duration-300"
+      >
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:gap-8 lg:px-8">
+          <a
+            href="index.html"
+            class="font-display group flex items-center gap-2.5 text-sm sm:text-base font-bold tracking-tight text-slate-100 transition-colors duration-200 hover:text-[#00F0FF] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00F0FF]"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              class="shrink-0 text-[#00F0FF] transition-transform duration-300 group-hover:rotate-12"
+            >
+              <polygon
+                points="12,2 21,7.2 21,16.8 12,22 3,16.8 3,7.2"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="rgba(0,240,255,0.1)"
+              />
+              <path
+                d="M8.5 15.5L12 7.5L15.5 15.5M9.8 13H14.2"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Arithmo-Edge · V1.0 Teaser</span>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
+            <a
+              href="index.html"
+              data-nav-page="index.html"
+              data-nav-desktop
+              aria-current="page"
+              class="relative rounded-xl px-3 py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] bg-cyan-400/12 text-[#00F0FF] border border-cyan-400/35 shadow-[0_0_20px_-6px_rgba(0,240,255,0.5)]"
+            >
+              Home
+            </a>
+            <a
+              href="portals.html"
+              data-nav-page="portals.html"
+              data-nav-desktop
+              aria-current="false"
+              class="relative rounded-xl px-3 py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] text-slate-300 border border-transparent hover:text-white hover:bg-white/5"
+            >
+              V1.0 Portals
+            </a>
+            <a
+              href="bdmo.html"
+              data-nav-page="bdmo.html"
+              data-nav-desktop
+              aria-current="false"
+              class="relative rounded-xl px-3 py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] text-slate-300 border border-transparent hover:text-white hover:bg-white/5"
+            >
+              BdMO Warm-Up
+            </a>
+            <a
+              href="roadmap.html"
+              data-nav-page="roadmap.html"
+              data-nav-desktop
+              aria-current="false"
+              class="relative rounded-xl px-3 py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] text-slate-300 border border-transparent hover:text-white hover:bg-white/5"
+            >
+              Roadmap
+            </a>
+            <a
+              href="governance.html"
+              data-nav-page="governance.html"
+              data-nav-desktop
+              aria-current="false"
+              class="relative rounded-xl px-3 py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] text-slate-300 border border-transparent hover:text-white hover:bg-white/5"
+            >
+              Governance
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <a
+              href="index.html#early-bird"
+              id="nav-launch-badge"
+              class="hidden lg:inline-flex items-center gap-2 rounded-xl border border-cyan-400/45 bg-cyan-400/10 px-3.5 py-2 font-mono text-xs font-semibold text-[#00F0FF] shadow-[0_0_24px_-6px_rgba(0,240,255,0.45)] transition-all duration-200 hover:scale-[1.03] hover:border-cyan-300 hover:bg-cyan-400/20 active:scale-[0.98] whitespace-nowrap shrink-0"
+            >
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00F0FF] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00F0FF]"></span>
+              </span>
+              <span>V1.0 Launches Dec 16, 2026</span>
+            </a>
+
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              aria-expanded="false"
+              aria-label="Toggle navigation menu"
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/15 bg-slate-900/70 text-slate-100 transition-all duration-200 hover:border-cyan-400/50 hover:text-[#00F0FF] active:scale-95 md:hidden cursor-pointer"
+            >
+              <svg id="mobile-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+              <svg id="mobile-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div
+          id="mobile-nav-drawer"
+          class="hidden ae-drawer-open border-t border-white/10 bg-[#03050C]/95 backdrop-blur-2xl px-4 py-4 md:hidden"
+        >
+          <nav aria-label="Mobile Navigation" class="flex flex-col gap-2">
+            <a
+              href="index.html"
+              data-nav-page="index.html"
+              data-nav-mobile
+              class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 bg-cyan-400/15 text-[#00F0FF] border border-cyan-400/40 shadow-[0_0_20px_-8px_rgba(0,240,255,0.45)]"
+            >
+              <span>Home</span>
+              <span class="font-mono text-xs text-slate-400">index.html</span>
+            </a>
+            <a
+              href="portals.html"
+              data-nav-page="portals.html"
+              data-nav-mobile
+              class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 text-slate-200 border border-white/5 bg-slate-900/40 hover:bg-slate-800/70 hover:text-white"
+            >
+              <span>V1.0 Portals</span>
+              <span class="font-mono text-xs text-slate-400">portals.html</span>
+            </a>
+            <a
+              href="bdmo.html"
+              data-nav-page="bdmo.html"
+              data-nav-mobile
+              class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 text-slate-200 border border-white/5 bg-slate-900/40 hover:bg-slate-800/70 hover:text-white"
+            >
+              <span>BdMO Warm-Up</span>
+              <span class="font-mono text-xs text-slate-400">bdmo.html</span>
+            </a>
+            <a
+              href="roadmap.html"
+              data-nav-page="roadmap.html"
+              data-nav-mobile
+              class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 text-slate-200 border border-white/5 bg-slate-900/40 hover:bg-slate-800/70 hover:text-white"
+            >
+              <span>Roadmap</span>
+              <span class="font-mono text-xs text-slate-400">roadmap.html</span>
+            </a>
+            <a
+              href="governance.html"
+              data-nav-page="governance.html"
+              data-nav-mobile
+              class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 text-slate-200 border border-white/5 bg-slate-900/40 hover:bg-slate-800/70 hover:text-white"
+            >
+              <span>Governance</span>
+              <span class="font-mono text-xs text-slate-400">governance.html</span>
+            </a>
+          </nav>
+          <div class="mt-3 pt-3 border-t border-white/10">
+            <a
+              href="index.html#early-bird"
+              id="mobile-launch-badge"
+              class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/45 bg-cyan-400/12 px-4 py-2.5 font-mono text-xs font-semibold text-[#00F0FF] ae-glow-cyan"
+            >
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00F0FF] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00F0FF]"></span>
+              </span>
+              <span>V1.0 Launches Dec 16, 2026</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Page Content -->
+      <main id="main-content" class="flex-1 pt-16">
+        <div class="ae-fade-up mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-16 sm:space-y-20">
+          <!-- 1. HERO SECTION + BALANCED LIVE COUNTDOWN CLOCK -->
+          <section class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+            <div class="lg:col-span-7 flex flex-col justify-between space-y-8 py-1">
+              <div class="space-y-5">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400">
+                  <span class="font-mono text-[#00F0FF] font-semibold">Olympiad Edge Ecosystem</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Genesis Launch Dec 16, 2026</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="font-mono text-slate-200">arithmoedge.com</span>
+                </div>
+
+                <h1 class="font-display text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[42px] ae-text-balance">
+                  The World's First Real-Time ELO-Rated Competitive Mathematics &amp; Olympiad Ecosystem
+                </h1>
+
+                <p class="max-w-2xl text-base leading-relaxed text-slate-300">
+                  Engineered for serious problem solvers. On <strong class="font-semibold text-white">December 16, 2026</strong>,
+                  <span class="font-mono font-semibold text-[#00F0FF]">arithmoedge.com</span> launches V1.0 with
+                  Portal #00 Core, Portal #06 Contests, and Portal #07 Public Standings—followed by Forge Studio (#10) on Dec 20 and the BdMO Warm-Up on Dec 21–22.
+                </p>
+              </div>
+
+              <div class="space-y-6">
+                <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+                  <a
+                    href="portals.html"
+                    id="hero-claim-cta"
+                    class="ae-btn-primary inline-flex min-h-[44px] items-center justify-center rounded-xl px-6 py-3.5 text-sm font-bold whitespace-nowrap"
+                  >
+                    Explore V1.0 Launch Blueprint
+                  </a>
+                  <a
+                    href="#guest-math-preview"
+                    id="hero-preview-cta"
+                    class="ae-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3.5 text-sm font-semibold text-slate-200 whitespace-nowrap"
+                  >
+                    Try 60s Guest Math Preview
+                  </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 border-t border-white/10 pt-5 max-w-xl">
+                  <div>
+                    <div class="font-mono text-lg sm:text-xl font-bold text-white tabular-nums">150</div>
+                    <div class="text-xs text-slate-400">Founding Slots</div>
+                  </div>
+                  <div>
+                    <div class="font-mono text-lg sm:text-xl font-bold text-[#00F0FF] tabular-nums">4 Portals</div>
+                    <div class="text-xs text-slate-400">Dec 16–20 Rollout</div>
+                  </div>
+                  <div>
+                    <div class="font-mono text-lg sm:text-xl font-bold text-[#F59E0B] tabular-nums">Dec 21–22</div>
+                    <div class="text-xs text-slate-400">BdMO Warm-Up</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Real-Time Genesis Launch Countdown Clock -->
+            <div class="lg:col-span-5 flex">
+              <div class="ae-glass ae-glass-hover flex w-full flex-col justify-between rounded-2xl p-6 sm:p-8">
+                <div class="space-y-2 border-b border-white/10 pb-5">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#00F0FF]">
+                      <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00F0FF] opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00F0FF]"></span>
+                      </span>
+                      V1.0 Genesis Countdown
+                    </span>
+                    <span class="font-mono text-xs text-slate-400">GMT+0600 (BST)</span>
+                  </div>
+                  <h2 class="font-display text-xl font-semibold text-white">
+                    December 16, 2026 · 00:00:00
+                  </h2>
+                  <p class="text-xs leading-relaxed text-slate-400">
+                    Synchronized launch clock for <span class="font-mono text-slate-200">arithmoedge.com</span>
+                    opening Portal #00 Core, Portal #06 Contests, and Portal #07 Standings.
+                  </p>
+                </div>
+
+                <div class="my-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3" role="timer" aria-live="off">
+                  <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                    <div id="cd-days" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
+                      00
+                    </div>
+                    <div class="mt-1.5 font-mono text-[11px] text-slate-400">Days</div>
+                  </div>
+                  <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                    <div id="cd-hours" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
+                      00
+                    </div>
+                    <div class="mt-1.5 font-mono text-[11px] text-[#00F0FF]">Hours</div>
+                  </div>
+                  <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                    <div id="cd-minutes" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
+                      00
+                    </div>
+                    <div class="mt-1.5 font-mono text-[11px] text-[#8B5CF6]">Mins</div>
+                  </div>
+                  <div class="rounded-xl border border-white/15 bg-[#03050C]/90 px-2 py-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                    <div id="cd-seconds" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
+                      00
+                    </div>
+                    <div class="mt-1.5 font-mono text-[11px] text-[#F59E0B]">Secs</div>
+                  </div>
+                </div>
+
+                <div id="cd-status-line" class="space-y-3 border-t border-white/10 pt-5 text-xs text-slate-300">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-400">Official Launch Domain</span>
+                    <span class="font-mono font-semibold text-[#00F0FF]">https://arithmoedge.com</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-400">Forge Studio Unlock (#10)</span>
+                    <span class="font-mono text-slate-200">Dec 20, 2026</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-400">BdMO Warm-Up Championship</span>
+                    <span class="font-mono text-[#F59E0B]">Dec 21–22, 2026</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. GENESIS EARLY-BIRD COHORT INTERACTIVE TRACKER (Authentic 0/150) -->
+          <section id="early-bird" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+              <div class="space-y-2">
+                <div class="font-mono text-xs font-medium text-[#00F0FF]">
+                  01. Genesis Early-Bird Cohort · Two-Stage Reward Structure
+                </div>
+                <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  Verified @handle Allocation Schedule
+                </h2>
+                <p class="max-w-2xl text-sm leading-relaxed text-slate-300">
+                  <strong class="text-white">Stage 1 (Instant Dec 16 Perks):</strong> Secure a clean <span class="font-mono text-white">@handle</span>, permanent rank badge, and priority Closed Beta Access.
+                  <strong class="text-white">Stage 2 (Deferred 90-Day Subscription):</strong> Because V1.0 portals are 100% free initially, the full 3-month (90-day) free Singularity / Pro clock starts <strong class="text-white">ONLY when the Paid Tier &amp; 42-Engine AI Core launch (Feb 2027)</strong>—ensuring zero wasted days.
+                </p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-[#03050C]/85 px-4 py-2.5 font-mono text-xs text-slate-200 tabular-nums shrink-0 self-start lg:self-auto">
+                <span class="font-bold text-[#00F0FF]">0 / 150 Spots</span> · Opens Dec 16, 2026 at 00:00 BST
+              </div>
+            </div>
+
+            <!-- Clear Pre-Launch Registration Status Notice -->
+            <div class="rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start sm:items-center gap-3 text-sm text-slate-200">
+                <span class="mt-1 sm:mt-0 h-2.5 w-2.5 shrink-0 rounded-full bg-[#F59E0B]"></span>
+                <span>
+                  <strong class="text-white">Registrations are currently closed.</strong> First 150 verified signups on Dec 16, 2026 automatically unlock Genesis Pioneer status on <span class="font-mono text-[#00F0FF]">arithmoedge.com</span>.
+                </span>
+              </div>
+              <span class="font-mono text-xs font-semibold text-[#F59E0B] shrink-0">Pre-Launch Teaser</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+              <!-- Tier 1: First 50 Founding Singularity -->
+              <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#00F0FF]">
+                      Tier 01 · First 50 @handles (#01–#50)
+                    </span>
+                    <span class="rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#00F0FF] tabular-nums">
+                      Opens Dec 16
+                    </span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-white">
+                    Founding Singularity
+                  </h3>
+                  <p class="text-sm text-slate-400 leading-relaxed">
+                    Automatically awarded to the first 50 verified <span class="font-mono text-slate-200">@handle</span> signups on
+                    <span class="font-mono text-slate-200">arithmoedge.com</span>. Delivers instant Dec 16 identity prestige, early beta access across upcoming rollouts, and a deferred 90-day Singularity subscription.
+                  </p>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between font-mono text-xs tabular-nums">
+                    <span class="text-slate-300">Live Launch Allocation</span>
+                    <span class="text-[#00F0FF] font-semibold">0 / 50 (0%)</span>
+                  </div>
+                  <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-950 border border-white/10">
+                    <div
+                      class="h-full rounded-full bg-gradient-to-r from-[#00F0FF] to-[#8B5CF6]"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+
+                <ul class="space-y-3 border-t border-white/10 pt-5 text-xs text-slate-300">
+                  <li class="flex items-center justify-between gap-3">
+                    <span>Preferred Clean @handle Verification</span>
+                    <span class="font-mono text-[#00F0FF] shrink-0">Dec 16</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-3">
+                    <span>Permanent Profile Rank Badge: Founding Singularity #01–#50</span>
+                    <span class="font-mono text-[#00F0FF] shrink-0">Dec 16</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-3">
+                    <span>Priority Closed Beta Access as New Portals Roll Out</span>
+                    <span class="font-mono text-[#00F0FF] shrink-0">Beta Wave</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-3">
+                    <span>Full 3-Month (90-Day) Free Singularity Subscription</span>
+                    <span class="font-mono text-[#F59E0B] shrink-0">Starts Feb 2027</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Tier 2: Next 100 Founding Pro -->
+              <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#8B5CF6]">
+                      Tier 02 · Signups #51–#150
+                    </span>
+                    <span class="rounded-lg border border-violet-400/35 bg-violet-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#8B5CF6] tabular-nums">
+                      Queues After #50
+                    </span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-white">
+                    Founding Pro
+                  </h3>
+                  <p class="text-sm text-slate-400 leading-relaxed">
+                    Automatically assigned to verified signups #51 through #150 once Tier 01 fills. Combines permanent Dec 16 profile recognition, priority Closed Beta access, and a deferred 90-day Pro subscription.
+                  </p>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between font-mono text-xs tabular-nums">
+                    <span class="text-slate-300">Live Launch Allocation</span>
+                    <span class="text-[#8B5CF6] font-semibold">0 / 100 (0%)</span>
+                  </div>
+                  <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-950 border border-white/10">
+                    <div
+                      class="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#F59E0B]"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+
+                <ul class="space-y-3 border-t border-white/10 pt-5 text-xs text-slate-300">
+                  <li class="flex items-center justify-between gap-3">
+                    <span>Preferred Clean @handle Verification</span>
+                    <span class="font-mono text-[#8B5CF6] shrink-0">Dec 16</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-3">
+                    <span>Permanent Profile Rank Badge: Founding Pro #51–#150</span>
+                    <span class="font-mono text-[#8B5CF6] shrink-0">Dec 16</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-3">
+                    <span>Priority Closed Beta Access as New Portals Roll Out</span>
+                    <span class="font-mono text-[#8B5CF6] shrink-0">Beta Wave</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-3">
+                    <span>Full 3-Month (90-Day) Free Pro Subscription</span>
+                    <span class="font-mono text-[#F59E0B] shrink-0">Starts Feb 2027</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Read-Only @handle Syntax Checker (No Live Claim/Reserve Action) -->
+            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div class="font-display text-base font-semibold text-white">
+                  @handle Format Checker
+                </div>
+                <span class="rounded-lg border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#00F0FF]">
+                  Interactive Format Preview Only · Live Minting Opens Dec 16 on arithmoedge.com
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div class="space-y-1">
+                  <label for="genesis-handle-input" class="text-xs text-slate-300 block">
+                    Check if your preferred handle meets platform syntax (3–20 letters, numbers, or underscores). No account or reservation is created here.
+                  </label>
+                  <div id="handle-syntax-feedback" class="font-mono text-xs text-slate-400">
+                    Type a handle to validate format...
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center shrink-0">
+                  <div class="relative flex items-center">
+                    <span class="pointer-events-none absolute left-3.5 font-mono text-sm text-[#00F0FF]">@</span>
+                    <input
+                      id="genesis-handle-input"
+                      type="text"
+                      maxlength="20"
+                      placeholder="euler_2026"
+                      aria-label="Preview Arithmo-Edge handle syntax"
+                      class="min-h-[44px] w-full sm:w-56 rounded-xl border border-white/15 bg-[#03050C] py-2.5 pl-8 pr-4 font-mono text-sm text-white placeholder-slate-500 focus:border-[#00F0FF] focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    class="min-h-[44px] rounded-xl border border-white/15 bg-slate-900/70 px-4 py-2.5 font-mono text-xs font-semibold text-slate-400 cursor-not-allowed whitespace-nowrap shrink-0"
+                  >
+                    Minting Closed · Opens Dec 16
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. WHY ARITHMO-EDGE CHANGES COMPETITIVE MATH (2-Column Deep-Dive) -->
+          <section class="space-y-8">
+            <div class="space-y-2">
+              <div class="font-mono text-xs font-medium text-[#8B5CF6]">
+                02. Paradigm Shift in Olympiad Training
+              </div>
+              <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Why Arithmo-Edge Changes Competitive Math
+              </h2>
+              <p class="max-w-3xl text-sm leading-relaxed text-slate-300">
+                Competitive mathematics has lacked the live rating telemetry, deterministic fairness, and structured contest infrastructure that competitive programming enjoys. Arithmo-Edge bridges that divide.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+              <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-5">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <span class="text-slate-400 font-semibold">Legacy Workflow</span>
+                  <span class="text-slate-500">Static PDFs &amp; Forms</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-slate-200">
+                  Traditional Static PDF / Form Contests
+                </h3>
+                <ul class="space-y-3.5 text-sm text-slate-400 leading-relaxed">
+                  <li class="border-b border-white/10 pb-3">
+                    <strong class="text-slate-200 block mb-0.5">No Unified Rating Telemetry</strong>
+                    Scores vanish into disconnected spreadsheets with zero longitudinal ELO progression across domains or seasons.
+                  </li>
+                  <li class="border-b border-white/10 pb-3">
+                    <strong class="text-slate-200 block mb-0.5">Unshuffled Papers &amp; Late Uploads</strong>
+                    Identical problem orders and manual email/Google Form deadlines invite sharing and awkward upload cutoffs.
+                  </li>
+                  <li class="border-b border-white/10 pb-3">
+                    <strong class="text-slate-200 block mb-0.5">All-or-Nothing Grading Friction</strong>
+                    Students either guess an MCQ or wait weeks for unappealable paper scores without intermediate checkpoints.
+                  </li>
+                  <li>
+                    <strong class="text-slate-200 block mb-0.5">Zero Peer Review or Transparency</strong>
+                    No post-contest hacking window, no structured 2-tier appeals, and no verifiable audit trail.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 space-y-5 border-cyan-400/30">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <span class="text-[#00F0FF] font-semibold">Arithmo-Edge Standard</span>
+                  <span class="text-[#F59E0B]">Real-Time ELO + Hybrid Proof</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white">
+                  Arithmo-Edge Real-Time ELO &amp; Hybrid Ecosystem
+                </h3>
+                <ul class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                  <li class="border-b border-white/10 pb-3">
+                    <strong class="text-[#00F0FF] block mb-0.5">14 Isolated ELO Tracks (No-Mixed Policy)</strong>
+                    V1.0 Dec 16 launches Championship ELO (<span class="font-mono text-white">0</span> + <span class="font-mono text-white">500</span> seed) alongside Core (<span class="font-mono text-white">100</span> All-Rounder). By V3.0, General Velocity (<span class="font-mono text-white">200</span>), Expert Proof (<span class="font-mono text-white">0</span>), Contribution (<span class="font-mono text-white">0</span>), and HQ (<span class="font-mono text-white">100</span>) ELOs remain strictly isolated.
+                  </li>
+                  <li class="border-b border-white/10 pb-3">
+                    <strong class="text-[#00F0FF] block mb-0.5">QPRT-4 Anti-Cheat &amp; 2-Min Upload Grace</strong>
+                    Deterministic <span class="font-mono text-white">@handle</span> shuffling, hidden problem codes (<span class="font-mono text-white">P4A</span>), handwritten <span class="font-mono text-white">@handle</span> watermarks, and a chess-style 2-minute proof upload window.
+                  </li>
+                  <li class="border-b border-white/10 pb-3">
+                    <strong class="text-[#00F0FF] block mb-0.5">Dual-Mode &amp; Multi-Checkpoint Hybrids</strong>
+                    Junior Dual-Mode (<span class="font-mono text-white">10 pts</span> numeric vs <span class="font-mono text-white">5 pts</span> MCQ) and Secondary/HS Hybrid Checkpoints (<span class="font-mono text-white">5/3 pts</span> + handwritten proof).
+                  </li>
+                  <li>
+                    <strong class="text-[#00F0FF] block mb-0.5">Community Hacking &amp; 2-Tier Appeals</strong>
+                    Post-contest peer hacking, Appeal to any non-competing HQ member across all 5 tiers, Re-Appeal (Escalate) to top arbiters, and final <span class="font-mono text-white">All Papers Passed</span> settlement.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. V1.0 AT-A-GLANCE GRID (Spacious Max 2-Column Content Grid) -->
+          <section class="space-y-8">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div class="space-y-2">
+                <div class="font-mono text-xs font-medium text-[#8B5CF6]">
+                  03. V1.0 At-a-Glance Architecture
+                </div>
+                <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  Five-Day Rollout Across Portals &amp; Championships
+                </h2>
+              </div>
+              <a
+                href="portals.html"
+                class="text-left sm:text-right font-mono text-xs font-semibold text-[#00F0FF] hover:underline min-h-[44px] inline-flex items-center"
+              >
+                Open Full V1.0 Portals Route →
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+              <!-- Card 1: Portal #00 -->
+              <button
+                type="button"
+                data-portal-card="portal-00"
+                aria-pressed="true"
+                class="ae-glass ae-glass-hover text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer border-cyan-400/60 bg-slate-900/80 shadow-[0_12px_40px_-10px_rgba(0,240,255,0.22)]"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                    <span class="text-[#00F0FF] font-semibold">Portal #00</span>
+                    <span class="text-slate-400">Dec 16, 2026</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-white">
+                    Genesis Core &amp; Identity Ledger
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-300">
+                    Dual-stage Gmail verification to mint a permanent @handle, set password &amp; institution, track Championship ELO &amp; Overall All-Rounder, and access Changelog &amp; Issue Reports.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between border-t border-white/10 pt-4 font-mono text-xs text-slate-300">
+                  <span>V1.0 Genesis Launch</span>
+                  <span data-inspect-label class="text-[#00F0FF]">Inspecting ↓</span>
+                </div>
+              </button>
+
+              <!-- Card 2: Portal #06 -->
+              <button
+                type="button"
+                data-portal-card="portal-06"
+                aria-pressed="false"
+                class="ae-glass ae-glass-hover text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                    <span class="text-[#00F0FF] font-semibold">Portal #06</span>
+                    <span class="text-slate-400">Dec 16, 2026</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-white">
+                    Login-Free Contest Portal &amp; Live Arena
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-300">
+                    100% login-free schedule browsing, @handle contract entry, shuffled problems with hidden codes (P4A), 2-Minute Upload Grace, and Community Hacking.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between border-t border-white/10 pt-4 font-mono text-xs text-slate-300">
+                  <span>V1.0 Genesis Launch</span>
+                  <span data-inspect-label class="text-slate-400">Inspect →</span>
+                </div>
+              </button>
+
+              <!-- Card 3: Portal #07 -->
+              <button
+                type="button"
+                data-portal-card="portal-07"
+                aria-pressed="false"
+                class="ae-glass ae-glass-hover text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                    <span class="text-[#8B5CF6] font-semibold">Portal #07</span>
+                    <span class="text-slate-400">Dec 16, 2026</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-white">
+                    Public Championship Standings
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-300">
+                    100% public no-login leaderboard dedicated strictly to Championship ELO, calibrated via 500 backend expectation seed and All Papers Passed gate.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between border-t border-white/10 pt-4 font-mono text-xs text-slate-300">
+                  <span>V1.0 Genesis Launch</span>
+                  <span data-inspect-label class="text-slate-400">Inspect →</span>
+                </div>
+              </button>
+
+              <!-- Card 4: Portal #10 -->
+              <button
+                type="button"
+                data-portal-card="portal-10"
+                aria-pressed="false"
+                class="ae-glass ae-glass-hover text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                    <span class="text-[#F59E0B] font-semibold">Portal #10</span>
+                    <span class="text-slate-400">Dec 20, 2026</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-white">
+                    Forge Studio Authoring Engine
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-300">
+                    Default 4-Segment &amp; Custom Contest builders with multi-select MCQ / Numeric / Proof hybrid auto-detection, difficulty points, and 3-stage Sovereign ratification.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between border-t border-white/10 pt-4 font-mono text-xs text-slate-300">
+                  <span>V1.1 Creator Expansion</span>
+                  <span data-inspect-label class="text-slate-400">Inspect →</span>
+                </div>
+              </button>
+
+              <!-- Card 5: BdMO Warm-Up -->
+              <button
+                type="button"
+                data-portal-card="bdmo-warmup"
+                aria-pressed="false"
+                class="md:col-span-2 ae-glass ae-glass-hover text-left rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-pointer"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                    <span class="text-[#F59E0B] font-semibold">Inaugural Event</span>
+                    <span class="text-slate-400">Dec 21–22, 2026</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-white">
+                    BdMO Warm-Up Championship
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-300">
+                    Human-authored 2-day national championship featuring 4 separate category contests on Dec 21 &amp; Dec 22—no dropdown selection required.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between border-t border-white/10 pt-4 font-mono text-xs text-slate-300">
+                  <span>2 Days · 4 Standalone Contests</span>
+                  <span data-inspect-label class="text-slate-400">Inspect →</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Interactive Specification Inspector (All 5 statically rendered for crawlers) -->
+            <div class="ae-glass rounded-2xl p-6 sm:p-8">
+              <!-- Inspector: Portal #00 -->
+              <div data-portal-inspector="portal-00" class="ae-fade-up grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-5 space-y-3">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
+                    <span class="text-[#00F0FF] font-semibold">Portal #00</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Dec 16, 2026</span>
+                    <span aria-hidden="true">·</span>
+                    <span>V1.0 Genesis Launch</span>
+                  </div>
+                  <h3 class="font-display text-2xl font-bold text-white">
+                    Genesis Core &amp; Identity Ledger
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-300">
+                    Dual-stage Gmail verification to mint a permanent @handle, set password &amp; institution, track Championship ELO &amp; Overall All-Rounder, and access Changelog &amp; Issue Reports.
+                  </p>
+                </div>
+                <div class="lg:col-span-7 space-y-4 lg:border-l lg:border-white/10 lg:pl-8">
+                  <div class="font-mono text-xs font-semibold text-slate-400">
+                    Key Technical Capabilities
+                  </div>
+                  <ul class="space-y-2.5 text-sm text-slate-300">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Initial Gmail verification on Core (#00) to mint @handle, password, and school/institution</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Subsequent logins across sibling portals use @handle + Password SSO</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Handle immutable at launch (later free first 7 days &amp; Jan 1–7 annually; $1 fee otherwise)</span>
+                    </li>
+                  </ul>
+                  <div class="pt-2">
+                    <a
+                      href="portals.html#portal-00"
+                      class="ae-btn-secondary inline-flex min-h-[44px] items-center rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-[#00F0FF]"
+                    >
+                      Explore V1.0 Portals Route →
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inspector: Portal #06 -->
+              <div data-portal-inspector="portal-06" class="hidden ae-fade-up grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-5 space-y-3">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
+                    <span class="text-[#00F0FF] font-semibold">Portal #06</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Dec 16, 2026</span>
+                    <span aria-hidden="true">·</span>
+                    <span>V1.0 Genesis Launch</span>
+                  </div>
+                  <h3 class="font-display text-2xl font-bold text-white">
+                    Login-Free Contest Portal &amp; Live Arena
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-300">
+                    100% login-free schedule browsing, @handle contract entry, shuffled problems with hidden codes (P4A), 2-Minute Upload Grace, and Community Hacking.
+                  </p>
+                </div>
+                <div class="lg:col-span-7 space-y-4 lg:border-l lg:border-white/10 lg:pl-8">
+                  <div class="font-mono text-xs font-semibold text-slate-400">
+                    Key Technical Capabilities
+                  </div>
+                  <ul class="space-y-2.5 text-sm text-slate-300">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Browse contests with zero login; authenticate via @handle only to enter a round</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Hidden problem codes (P4A) during live &amp; virtual play + Unsolved Time Penalty on wrong attempts</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Chess-style 2-Minute Upload Grace Window + Community Hacking &amp; 2-Tier Appeals (Appeal / Re-Appeal)</span>
+                    </li>
+                  </ul>
+                  <div class="pt-2">
+                    <a
+                      href="portals.html#portal-06"
+                      class="ae-btn-secondary inline-flex min-h-[44px] items-center rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-[#00F0FF]"
+                    >
+                      Explore V1.0 Portals Route →
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inspector: Portal #07 -->
+              <div data-portal-inspector="portal-07" class="hidden ae-fade-up grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-5 space-y-3">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
+                    <span class="text-[#8B5CF6] font-semibold">Portal #07</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Dec 16, 2026</span>
+                    <span aria-hidden="true">·</span>
+                    <span>V1.0 Genesis Launch</span>
+                  </div>
+                  <h3 class="font-display text-2xl font-bold text-white">
+                    Public Championship Standings
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-300">
+                    100% public no-login leaderboard dedicated strictly to Championship ELO, calibrated via 500 backend expectation seed and All Papers Passed gate.
+                  </p>
+                </div>
+                <div class="lg:col-span-7 space-y-4 lg:border-l lg:border-white/10 lg:pl-8">
+                  <div class="font-mono text-xs font-semibold text-slate-400">
+                    Key Technical Capabilities
+                  </div>
+                  <ul class="space-y-2.5 text-sm text-slate-300">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Championship ELO starts visibly at 0, calibrated via a 500 System Expectation seed over contests #1–#6</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Official standings update strictly after All Papers Passed verification clears</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Zero-login smart filters by Category, Institution, @handle search, and Friends</span>
+                    </li>
+                  </ul>
+                  <div class="pt-2">
+                    <a
+                      href="portals.html#portal-07"
+                      class="ae-btn-secondary inline-flex min-h-[44px] items-center rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-[#00F0FF]"
+                    >
+                      Explore V1.0 Portals Route →
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inspector: Portal #10 -->
+              <div data-portal-inspector="portal-10" class="hidden ae-fade-up grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-5 space-y-3">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
+                    <span class="text-[#F59E0B] font-semibold">Portal #10</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Dec 20, 2026</span>
+                    <span aria-hidden="true">·</span>
+                    <span>V1.1 Creator Expansion</span>
+                  </div>
+                  <h3 class="font-display text-2xl font-bold text-white">
+                    Forge Studio Authoring Engine
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-300">
+                    Default 4-Segment &amp; Custom Contest builders with multi-select MCQ / Numeric / Proof hybrid auto-detection, difficulty points, and 3-stage Sovereign ratification.
+                  </p>
+                </div>
+                <div class="lg:col-span-7 space-y-4 lg:border-l lg:border-white/10 lg:pl-8">
+                  <div class="font-mono text-xs font-semibold text-slate-400">
+                    Key Technical Capabilities
+                  </div>
+                  <ul class="space-y-2.5 text-sm text-slate-300">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Default 4-Segment presets or Custom Contest builder with custom max submissions &amp; difficulty points</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Multi-select MCQ, Numeric &amp; Proof Upload toggles automatically configure Hybrid scoring</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>3-Stage Pipeline (Authoring Team → Test &amp; Audit Team → Prime Sovereign) + strict COI locks</span>
+                    </li>
+                  </ul>
+                  <div class="pt-2">
+                    <a
+                      href="portals.html#portal-10"
+                      class="ae-btn-secondary inline-flex min-h-[44px] items-center rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-[#00F0FF]"
+                    >
+                      Explore V1.0 Portals Route →
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inspector: BdMO Warm-Up -->
+              <div data-portal-inspector="bdmo-warmup" class="hidden ae-fade-up grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-5 space-y-3">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
+                    <span class="text-[#F59E0B] font-semibold">Inaugural Event</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Dec 21–22, 2026</span>
+                    <span aria-hidden="true">·</span>
+                    <span>2 Days · 4 Standalone Contests</span>
+                  </div>
+                  <h3 class="font-display text-2xl font-bold text-white">
+                    BdMO Warm-Up Championship
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-300">
+                    Human-authored 2-day national championship featuring 4 separate category contests on Dec 21 &amp; Dec 22—no dropdown selection required.
+                  </p>
+                </div>
+                <div class="lg:col-span-7 space-y-4 lg:border-l lg:border-white/10 lg:pl-8">
+                  <div class="font-mono text-xs font-semibold text-slate-400">
+                    Key Technical Capabilities
+                  </div>
+                  <ul class="space-y-2.5 text-sm text-slate-300">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Dec 21: Primary (60m, 8 Qs, Numeric only) &amp; Junior (75m, 8 Qs, Numeric 10 pts vs Unlock MCQ 5 pts)</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Dec 22: Secondary (100m, 6 Qs) &amp; Higher Secondary (120m, 6 Qs) Hybrid Checkpoints (5/3 pts) + Proof Upload + 2m Grace</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF]"></span>
+                      <span>Handwritten @handle watermark on paper, hidden problem codes (P4A), and Championship ELO seeding</span>
+                    </li>
+                  </ul>
+                  <div class="pt-2">
+                    <a
+                      href="bdmo.html"
+                      class="ae-btn-secondary inline-flex min-h-[44px] items-center rounded-xl px-4 py-2.5 font-mono text-xs font-semibold text-[#00F0FF]"
+                    >
+                      Explore BdMO Warm-Up Route →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. INTERACTIVE MINI-WIDGET (60s GUEST MATH PREVIEW) -->
+          <section id="guest-math-preview" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div class="space-y-2">
+                <div class="font-mono text-xs font-medium text-[#F59E0B]">
+                  04. 60s Guest Math Preview
+                </div>
+                <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  Interactive Olympiad Calculation &amp; ELO Simulator
+                </h2>
+              </div>
+              <div class="ae-glass flex items-center justify-between sm:justify-start gap-4 rounded-xl px-4 py-3">
+                <div class="text-xs text-slate-400">Simulated Guest ELO</div>
+                <div id="guest-elo-readout" class="font-mono text-lg font-bold text-[#00F0FF] tabular-nums">1420</div>
+              </div>
+            </div>
+
+            <div class="ae-glass rounded-2xl p-6 sm:p-8 space-y-6">
+              <div class="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 lg:flex-row lg:items-center">
+                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Sample Olympiad Problems">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    data-problem-tab="0"
+                    class="min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap bg-[#00F0FF] text-[#03050C] shadow-[0_0_20px_-6px_rgba(0,240,255,0.6)]"
+                  >
+                    Number Theory · 1480
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-problem-tab="1"
+                    class="min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap border border-white/10 bg-slate-950/70 text-slate-300 hover:border-cyan-400/40 hover:text-white"
+                  >
+                    Combinatorics · 1560
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-problem-tab="2"
+                    class="min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap border border-white/10 bg-slate-950/70 text-slate-300 hover:border-cyan-400/40 hover:text-white"
+                  >
+                    Algebra · 1640
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <div
+                    id="guest-sprint-clock-box"
+                    class="min-h-[40px] inline-flex items-center rounded-xl border border-white/10 bg-[#03050C] px-3.5 py-2 font-mono text-sm font-bold tabular-nums text-white"
+                  >
+                    <span class="text-slate-400 font-normal mr-1.5">Clock</span>
+                    <span id="guest-sprint-clock">00:60</span>
+                  </div>
+                  <button
+                    type="button"
+                    id="start-sprint-btn"
+                    class="ae-btn-secondary min-h-[40px] rounded-xl px-3.5 py-2 font-mono text-xs font-semibold text-[#00F0FF] cursor-pointer whitespace-nowrap"
+                  >
+                    Start 60s Clock
+                  </button>
+                  <button
+                    type="button"
+                    id="reset-sprint-btn"
+                    class="min-h-[40px] rounded-xl border border-white/10 bg-slate-900/70 px-3 py-2 font-mono text-xs text-slate-300 hover:text-white cursor-pointer whitespace-nowrap"
+                  >
+                    Reset
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+                <div class="lg:col-span-7 space-y-4">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
+                    <span id="problem-domain-label" class="text-[#8B5CF6] font-semibold">Number Theory</span>
+                    <span aria-hidden="true">·</span>
+                    <span id="problem-diff-label">Rated 1480 ELO</span>
+                    <span aria-hidden="true">·</span>
+                    <span id="problem-title-label">Modular Exponent Remainder</span>
+                  </div>
+
+                  <div class="rounded-xl border border-white/10 bg-[#03050C]/90 p-5 sm:p-6 space-y-3">
+                    <p id="problem-prefix" class="text-base leading-relaxed text-slate-200">
+                      Find the remainder when
+                    </p>
+                    <div
+                      id="problem-math-display"
+                      data-katex="7^{2026} + 3^{2026}"
+                      class="py-2 text-lg text-white"
+                    >
+                      7^2026 + 3^2026
+                    </div>
+                    <p id="problem-suffix" class="text-base leading-relaxed text-slate-200">
+                      is divided by 10.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    id="toggle-hint-btn"
+                    class="min-h-[36px] font-mono text-xs font-medium text-slate-400 hover:text-[#00F0FF] cursor-pointer"
+                  >
+                    Reveal Strategy Hint
+                  </button>
+
+                  <div
+                    id="problem-hint-box"
+                    class="hidden ae-fade-up rounded-xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 p-4 text-xs leading-relaxed text-slate-200"
+                  >
+                    <span class="font-mono font-semibold text-[#8B5CF6] block mb-1">Hint:</span>
+                    <span id="problem-hint-text">Observe the cyclic period of units digits modulo 10 (period 4 for powers of 7 and 3).</span>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col justify-between rounded-xl border border-white/10 bg-slate-950/60 p-5 sm:p-6 space-y-5">
+                  <div id="guest-form-wrap" class="space-y-5">
+                    <form id="guest-answer-form" class="space-y-4">
+                      <div class="space-y-1.5">
+                        <label for="guest-answer-input" class="font-display text-base font-semibold text-white block">
+                          Submit Integer Answer
+                        </label>
+                        <p class="text-xs text-slate-400">
+                          Clock begins automatically when you focus the answer field or start the timer.
+                        </p>
+                      </div>
+
+                      <input
+                        id="guest-answer-input"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="Enter exact value (e.g. 8)"
+                        class="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#03050C] px-4 py-3 font-mono text-base text-white placeholder-slate-500 focus:border-[#00F0FF] focus:outline-none"
+                      />
+
+                      <button
+                        type="submit"
+                        class="ae-btn-primary min-h-[44px] w-full rounded-xl px-5 py-3 text-sm font-bold cursor-pointer"
+                      >
+                        Verify &amp; Compute ELO Delta
+                      </button>
+                    </form>
+
+                    <div class="border-t border-white/10 pt-4 font-mono text-xs text-slate-400 space-y-1.5">
+                      <div class="flex justify-between">
+                        <span>Current Guest Rating</span>
+                        <span id="guest-current-elo-stat" class="text-slate-200">1420 ELO</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span>Target Problem Difficulty</span>
+                        <span id="guest-target-elo-stat" class="text-[#8B5CF6]">1480 ELO</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="guest-result-wrap" class="hidden ae-fade-up space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                      <span id="guest-result-status" class="font-mono text-xs font-semibold text-[#00F0FF]">
+                        Verified Solution
+                      </span>
+                      <span id="guest-result-delta" class="font-mono text-sm font-bold tabular-nums text-[#00F0FF]">
+                        +0 ELO → 1420
+                      </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                      <div class="rounded-xl border border-white/10 bg-[#03050C] p-3">
+                        <div class="text-slate-400">Your Input</div>
+                        <div id="guest-result-user" class="mt-1 text-base font-bold text-white">—</div>
+                      </div>
+                      <div class="rounded-xl border border-white/10 bg-[#03050C] p-3">
+                        <div class="text-slate-400">Exact Answer</div>
+                        <div id="guest-result-exact" class="mt-1 text-base font-bold text-[#00F0FF]">8</div>
+                      </div>
+                    </div>
+
+                    <div class="space-y-2">
+                      <div class="font-mono text-xs font-semibold text-slate-300">Formal Proof Sketch</div>
+                      <div id="problem-proof-display" class="rounded-xl border border-white/10 bg-[#03050C] p-3.5 text-xs text-slate-200 overflow-x-auto"></div>
+                    </div>
+
+                    <button
+                      type="button"
+                      id="next-problem-btn"
+                      class="ae-btn-primary min-h-[44px] w-full rounded-xl px-4 py-2.5 text-xs font-bold cursor-pointer"
+                    >
+                      Next Olympiad Problem →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. INTERACTIVE LAUNCH FAQ ACCORDION (All 4 answers rendered statically for crawlers) -->
+          <section class="space-y-8">
+            <div class="space-y-2">
+              <div class="font-mono text-xs font-medium text-[#00F0FF]">
+                05. Launch &amp; Architecture FAQ
+              </div>
+              <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Frequently Asked Questions
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+              <div data-faq-card class="ae-glass ae-glass-hover rounded-2xl overflow-hidden border-cyan-400/50 bg-slate-900/75">
+                <button
+                  type="button"
+                  data-faq-toggle="faq-three-portals"
+                  aria-expanded="true"
+                  class="w-full p-6 sm:p-8 text-left flex items-start justify-between gap-4 cursor-pointer"
+                >
+                  <span class="font-display text-base sm:text-lg font-bold text-white leading-snug">
+                    Why launch V1.0 with 3 core portals first?
+                  </span>
+                  <span data-faq-indicator class="font-mono text-xs font-semibold text-[#00F0FF] shrink-0 pt-1">
+                    Close −
+                  </span>
+                </button>
+                <div
+                  id="faq-body-faq-three-portals"
+                  class="ae-fade-up border-t border-white/10 px-6 pb-6 pt-4 sm:px-8 sm:pb-8 text-sm leading-relaxed text-slate-300"
+                >
+                  Shipping Portal #00 (Genesis Core), Portal #06 (Contest Portal), and Portal #07 (Public Standings) on December 16 guarantees zero-downtime authentication, deterministic @handle minting, and battle-tested contest infrastructure before Forge Studio (#10) unlocks on December 20 and the 4-contest BdMO Warm-Up begins on December 21–22.
+                </div>
+              </div>
+
+              <div data-faq-card class="ae-glass ae-glass-hover rounded-2xl overflow-hidden">
+                <button
+                  type="button"
+                  data-faq-toggle="faq-domain-transition"
+                  aria-expanded="false"
+                  class="w-full p-6 sm:p-8 text-left flex items-start justify-between gap-4 cursor-pointer"
+                >
+                  <span class="font-display text-base sm:text-lg font-bold text-white leading-snug">
+                    How does the .com domain transition work?
+                  </span>
+                  <span data-faq-indicator class="font-mono text-xs font-semibold text-[#00F0FF] shrink-0 pt-1">
+                    Read +
+                  </span>
+                </button>
+                <div
+                  id="faq-body-faq-domain-transition"
+                  class="hidden ae-fade-up border-t border-white/10 px-6 pb-6 pt-4 sm:px-8 sm:pb-8 text-sm leading-relaxed text-slate-300"
+                >
+                  This GitHub Pages showcase serves strictly as the pre-launch teaser and architecture preview. At 00:00:00 GMT+0600 (BST) on December 16, 2026, live competitor registration, Gmail verification, and subdomain routing go live exclusively on https://arithmoedge.com and its *.arithmoedge.com portals.
+                </div>
+              </div>
+
+              <div data-faq-card class="ae-glass ae-glass-hover rounded-2xl overflow-hidden">
+                <button
+                  type="button"
+                  data-faq-toggle="faq-bdmo-warmup"
+                  aria-expanded="false"
+                  class="w-full p-6 sm:p-8 text-left flex items-start justify-between gap-4 cursor-pointer"
+                >
+                  <span class="font-display text-base sm:text-lg font-bold text-white leading-snug">
+                    What happens during the Dec 21–22 BdMO Warm-Up?
+                  </span>
+                  <span data-faq-indicator class="font-mono text-xs font-semibold text-[#00F0FF] shrink-0 pt-1">
+                    Read +
+                  </span>
+                </button>
+                <div
+                  id="faq-body-faq-bdmo-warmup"
+                  class="hidden ae-fade-up border-t border-white/10 px-6 pb-6 pt-4 sm:px-8 sm:pb-8 text-sm leading-relaxed text-slate-300"
+                >
+                  Four standalone, human-authored contests run across two days (no dropdown selection needed): Dec 21 features Primary (60m, 8 Qs, Numeric only) and Junior (75m, 8 Qs, Dual-Mode 10 pt Numeric vs 5 pt MCQ); Dec 22 features Secondary (100m, 6 Qs) and Higher Secondary (120m, 6 Qs) using Hybrid Checkpoints (5/3 pts), handwritten @handle proof uploads, and a chess-style 2-Minute Upload Grace window.
+                </div>
+              </div>
+
+              <div data-faq-card class="ae-glass ae-glass-hover rounded-2xl overflow-hidden">
+                <button
+                  type="button"
+                  data-faq-toggle="faq-deferred-perks"
+                  aria-expanded="false"
+                  class="w-full p-6 sm:p-8 text-left flex items-start justify-between gap-4 cursor-pointer"
+                >
+                  <span class="font-display text-base sm:text-lg font-bold text-white leading-snug">
+                    When does the 3-month Founding Singularity / Pro timer actually start?
+                  </span>
+                  <span data-faq-indicator class="font-mono text-xs font-semibold text-[#00F0FF] shrink-0 pt-1">
+                    Read +
+                  </span>
+                </button>
+                <div
+                  id="faq-body-faq-deferred-perks"
+                  class="hidden ae-fade-up border-t border-white/10 px-6 pb-6 pt-4 sm:px-8 sm:pb-8 text-sm leading-relaxed text-slate-300"
+                >
+                  Early pioneers receive instant perks on Dec 16, 2026 (clean @handle, permanent Founding Singularity #01–#50 or Founding Pro #51–#150 badge, and priority Closed Beta Access). Because V1.0 launch portals are 100% free initially, the full 3-month (90-day) free Singularity / Pro clock starts ONLY on the day the Paid Tier &amp; 42-Engine AI Core officially launch (Feb 2027)—ensuring zero wasted days.
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Global Launch Call-to-Action Banner & Footer -->
+      <div class="relative z-10 mt-16 sm:mt-20 space-y-14">
+        <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="ae-glass ae-glass-hover rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div class="space-y-2.5 max-w-2xl">
+              <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#00F0FF]">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00F0FF] opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00F0FF]"></span>
+                </span>
+                <span>December 16, 2026 · Official V1.0 Genesis Launch on arithmoedge.com</span>
+              </div>
+              <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl ae-text-balance">
+                First 150 Founding Pioneer Slots Open Dec 16, 2026
+              </h2>
+              <p class="text-sm leading-relaxed text-slate-300">
+                Registrations are currently closed. First 150 verified signups on Dec 16, 2026 automatically unlock Genesis Pioneer status
+                (<span class="font-mono text-[#00F0FF]">Founding Singularity #01–#50</span> or
+                <span class="font-mono text-[#8B5CF6]">Founding Pro #51–#150</span> badges, Closed Beta access, and 3 months free starting Feb 2027).
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
+              <a
+                href="index.html#early-bird"
+                class="ae-btn-primary inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm font-bold whitespace-nowrap"
+              >
+                View Early-Bird Rules →
+              </a>
+              <a
+                href="roadmap.html"
+                class="ae-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold text-slate-200 whitespace-nowrap"
+              >
+                View Rollout Roadmap
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="border-t border-white/10 bg-[#03050C]/90 backdrop-blur-xl">
+          <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+              <div class="md:col-span-5 space-y-3">
+                <div class="font-display text-lg font-bold tracking-tight text-white">
+                  Arithmo-Edge
+                </div>
+                <p class="max-w-md text-sm leading-relaxed text-slate-400">
+                  The world's first real-time ELO-rated competitive mathematics and Olympiad ecosystem.
+                  Powered by Olympiad Edge and built for rigorous problem solvers worldwide.
+                </p>
+                <div class="pt-1 font-mono text-xs text-slate-400">
+                  Launch Domain: <span class="text-[#00F0FF]">arithmoedge.com</span> · Co-Founders: Rayaan Tasnim &amp; Jalees Habib
+                </div>
+              </div>
+
+              <div class="md:col-span-3 space-y-3">
+                <div class="font-mono text-xs font-semibold text-slate-300">
+                  Ecosystem Routes
+                </div>
+                <ul class="space-y-2 text-sm">
+                  <li>
+                    <a href="index.html" class="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#00F0FF]">Home</a>
+                  </li>
+                  <li>
+                    <a href="portals.html" class="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#00F0FF]">V1.0 Portals</a>
+                  </li>
+                  <li>
+                    <a href="bdmo.html" class="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#00F0FF]">BdMO Warm-Up</a>
+                  </li>
+                  <li>
+                    <a href="roadmap.html" class="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#00F0FF]">Roadmap</a>
+                  </li>
+                  <li>
+                    <a href="governance.html" class="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#00F0FF]">Governance</a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="md:col-span-4 space-y-3">
+                <div class="font-mono text-xs font-semibold text-slate-300">
+                  V1.0 Rollout Windows (GMT+0600)
+                </div>
+                <div class="space-y-2.5 text-xs text-slate-400">
+                  <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                    <span class="text-slate-200">Genesis Core &amp; Contests (#00, #06, #07)</span>
+                    <span class="font-mono text-[#00F0FF]">Dec 16, 2026</span>
+                  </div>
+                  <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                    <span class="text-slate-200">Forge Studio Authoring (#10)</span>
+                    <span class="font-mono text-[#8B5CF6]">Dec 20, 2026</span>
+                  </div>
+                  <div class="flex items-center justify-between pb-1">
+                    <span class="text-slate-200">BdMO Warm-Up Championship</span>
+                    <span class="font-mono text-[#F59E0B]">Dec 21–22, 2026</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+              <div>© 2026 Arithmo-Edge · Powered by Olympiad Edge. All rights reserved.</div>
+              <div class="font-mono text-slate-400">V1.0 Pre-Launch Showcase · GMT+0600</div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
     <script type="module" src="./js/app.js"></script>
   </body>
 </html>
