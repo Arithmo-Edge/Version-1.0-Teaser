@@ -28,7 +28,12 @@ export default defineConfig(() => {
           }
           if (fs.existsSync(distDir)) {
             for (const entry of fs.readdirSync(__dirname)) {
-              if (entry === 'favicon.jpg' || /^google.*\.html$/i.test(entry)) {
+              if (
+                entry === 'favicon.jpg' ||
+                entry === 'sitemap.xml' ||
+                entry === 'robots.txt' ||
+                /^google.*\.html$/i.test(entry)
+              ) {
                 fs.copyFileSync(path.resolve(__dirname, entry), path.resolve(distDir, entry));
               }
             }

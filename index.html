@@ -7,14 +7,14 @@
     <link rel="shortcut icon" href="./favicon.jpg" type="image/jpeg" />
     <meta
       name="description"
-      content="Official V1.0 pre-launch showcase for Arithmo-Edge, the real-time ELO-rated competitive mathematics and Olympiad ecosystem launching December 16, 2026."
+      content="Official V1.0 pre-launch showcase for Arithmo-Edge, the real-time ELO-rated competitive mathematics and Olympiad ecosystem launching December 16, 2026 on arithmoedge.com."
     />
     <meta
       name="keywords"
-      content="Arithmo-Edge, Olympiad Edge, competitive mathematics, math olympiad, ELO math rating, BdMO Warm-Up Championship, IMO preparation, math contests, Forge Studio, Rayaan Tasnim, Jalees Habib"
+      content="Arithmo-Edge, Olympiad Edge, competitive mathematics, math olympiad, ELO math rating, BdMO Warm-Up Championship, IMO preparation, math contests, Forge Studio, QPRT-4, Rayaan Tasnim, Jalees Habib"
     />
-    <meta name="author" content="Arithmo-Edge (Olympiad Edge) — Rayaan Tasnim & Jalees Habib" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Rayaan Tasnim, Jalees Habib" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="theme-color" content="#03050C" />
     <link rel="canonical" href="https://rayaantasnim.github.io/Arithmo-Edge-Teaser/" />
 
@@ -28,6 +28,11 @@
       content="The world's first real-time ELO-rated competitive mathematics and Olympiad ecosystem. V1.0 Genesis Launch on December 16, 2026 at arithmoedge.com."
     />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://rayaantasnim.github.io/Arithmo-Edge-Teaser/favicon.jpg" />
+    <meta
+      property="og:image:alt"
+      content="Arithmo-Edge V1.0 Teaser emblem — Real-time ELO competitive mathematics and Olympiad ecosystem launching December 16, 2026"
+    />
 
     <!-- Twitter / X Summary Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -36,6 +41,11 @@
     <meta
       name="twitter:description"
       content="Real-time ELO ratings, timed Olympiad contests, Forge Studio, and the BdMO Warm-Up Championship. V1.0 launches December 16, 2026 on arithmoedge.com."
+    />
+    <meta name="twitter:image" content="https://rayaantasnim.github.io/Arithmo-Edge-Teaser/favicon.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Arithmo-Edge V1.0 Teaser — Real-Time ELO Competitive Mathematics Ecosystem"
     />
 
     <!-- Typography: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
@@ -68,38 +78,88 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Person",
+            "@id": "https://arithmoedge.com/#rayaan-tasnim",
+            "name": "Rayaan Tasnim",
+            "alternateName": "@rayaantasnim",
+            "jobTitle": "Co-Founder & Core System Architect",
+            "affiliation": {
+              "@id": "https://arithmoedge.com/#organization"
+            },
+            "description": "Co-Founder & Core System Architect of Arithmo-Edge and Olympiad Edge; architect of the 14-Portal Federated Micro-Frontend Ecosystem, Arithmo-Core-SDK, QPRT-4 Integrity Stack, and Dynamic ELO Engines."
+          },
+          {
+            "@type": "Person",
+            "@id": "https://arithmoedge.com/#jalees-habib",
+            "name": "Jalees Habib",
+            "alternateName": "@jaleeshabib",
+            "jobTitle": "Co-Founder & Chief Mathematical Architect",
+            "affiliation": {
+              "@id": "https://arithmoedge.com/#organization"
+            },
+            "description": "Co-Founder & Chief Mathematical Architect of Arithmo-Edge and Olympiad Edge; architect of the Olympiad Curriculum, Problem Calibration Standards, Dual-Mode & Hybrid Proof Rubrics, and Academic Rigor."
+          },
+          {
             "@type": "Organization",
             "@id": "https://arithmoedge.com/#organization",
             "name": "Arithmo-Edge",
+            "alternateName": "Olympiad Edge",
             "url": "https://arithmoedge.com",
+            "logo": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/favicon.jpg",
             "parentOrganization": {
               "@type": "Organization",
               "name": "Olympiad Edge"
             },
-            "founders": [
-              {
-                "@type": "Person",
-                "name": "Rayaan Tasnim",
-                "jobTitle": "Co-Founder"
-              },
-              {
-                "@type": "Person",
-                "name": "Jalees Habib",
-                "jobTitle": "Co-Founder"
-              }
+            "founder": [
+              { "@id": "https://arithmoedge.com/#rayaan-tasnim" },
+              { "@id": "https://arithmoedge.com/#jalees-habib" }
             ],
-            "description": "Competitive mathematics and Olympiad ecosystem powered by Olympiad Edge, delivering real-time ELO rating telemetry, rated contest arenas, and collaborative problem authoring."
+            "founders": [
+              { "@id": "https://arithmoedge.com/#rayaan-tasnim" },
+              { "@id": "https://arithmoedge.com/#jalees-habib" }
+            ],
+            "description": "Competitive mathematics and Olympiad ecosystem powered by Olympiad Edge, delivering the 14-Portal Federated Micro-Frontend Ecosystem, 14 isolated ELO tracks, QPRT-4 anti-cheat integrity, and collaborative problem authoring."
           },
           {
             "@type": "WebSite",
             "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/#website",
             "url": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/",
-            "name": "Arithmo-Edge · V1.0 Teaser",
-            "description": "Official V1.0 Pre-Launch Teaser and Ecosystem Showcase for Arithmo-Edge (launching on arithmoedge.com).",
+            "name": "Arithmo-Edge V1.0 Teaser",
+            "alternateName": "Arithmo-Edge · V1.0 Teaser",
+            "description": "Official V1.0 Pre-Launch Teaser and Multi-Page Architecture Showcase for Arithmo-Edge (launching December 16, 2026 on arithmoedge.com).",
             "publisher": {
               "@id": "https://arithmoedge.com/#organization"
             },
             "inLanguage": "en-US"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/#webpage",
+            "url": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/",
+            "name": "Arithmo-Edge · V1.0 Teaser — Real-Time ELO Competitive Mathematics",
+            "description": "Official V1.0 pre-launch showcase for Arithmo-Edge, the real-time ELO-rated competitive mathematics and Olympiad ecosystem launching December 16, 2026 on arithmoedge.com.",
+            "isPartOf": {
+              "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/#website"
+            },
+            "about": {
+              "@id": "https://arithmoedge.com/#software"
+            },
+            "breadcrumb": {
+              "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/#breadcrumb"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/"
+              }
+            ]
           },
           {
             "@type": "SoftwareApplication",
@@ -108,17 +168,64 @@
             "applicationCategory": "EducationalApplication",
             "operatingSystem": "Web",
             "softwareVersion": "1.0",
+            "datePublished": "2026-12-16T00:00:00+06:00",
             "url": "https://arithmoedge.com",
             "creator": {
               "@id": "https://arithmoedge.com/#organization"
             },
-            "description": "Real-time ELO-rated competitive mathematics platform featuring Core Engine (Portal #00), Rated Contests (Portal #06), Championship Standings (Portal #07), and Forge Studio (Portal #10).",
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD",
-              "description": "Genesis Early-Bird Cohort: First 50 verified @handles receive Founding Singularity (#01–#50) and next 100 receive Founding Pro (#51–#150) rank badges + Closed Beta Access on Dec 16, 2026, with a full 3-month free subscription starting Feb 2027 when Paid Tier & 42-Engine AI Core launch."
-            }
+            "featureList": [
+              "14-Portal Federated Micro-Frontend Ecosystem (#00 to #13)",
+              "14 Isolated ELO Rating Tracks (5 Core General at 200, 5 Core Expert at 0, Overall All-Rounder at 100, Championship ELO at 0 with 500 expectation seed, Contribution ELO at 0, HQ ELO at 100)",
+              "QPRT-4 Anti-Cheat Engine (Deterministic @handle shuffling, hidden problem codes P4A, 3-Competitor Quorum Seal, Tab-Switch & Copy-Paste Lockdown, Handwritten @handle watermarks)",
+              "V1.0 Genesis Launch on 2026-12-16T00:00:00+06:00 unlocking Portal #00 Core, Portal #06 Contests, and Portal #07 Standings",
+              "Portal #10 Forge Studio Authoring Engine with 3-Stage Approval Pipeline and Conflict-of-Interest (COI) Isolation",
+              "Community Hacking & 2-Tier Proof Appeal / Re-Appeal Resolution"
+            ],
+            "description": "Real-time ELO-rated competitive mathematics platform powered by a 14-Portal Federated Micro-Frontend Ecosystem, 14 isolated ELO tracks, and the QPRT-4 Anti-Cheat Engine, launching V1.0 Genesis on December 16, 2026 at 00:00:00+06:00.",
+            "offers": [
+              {
+                "@id": "https://arithmoedge.com/#offer-singularity"
+              },
+              {
+                "@id": "https://arithmoedge.com/#offer-pro"
+              }
+            ]
+          },
+          {
+            "@type": "Offer",
+            "@id": "https://arithmoedge.com/#offer-singularity",
+            "name": "Genesis Early-Bird Cohort — Tier 01: Founding Singularity (#01–#50)",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/PreOrder",
+            "availabilityStarts": "2026-12-16T00:00:00+06:00",
+            "eligibleQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 50
+            },
+            "url": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/#early-bird",
+            "offeredBy": {
+              "@id": "https://arithmoedge.com/#organization"
+            },
+            "description": "First 50 verified @handles registered via Gmail on arithmoedge.com starting December 16, 2026 receive a clean permanent @handle, the Founding Singularity (#01–#50) rank badge, Closed Beta Access on Dec 16, and a full 3-month (90-day) free subscription deferred to start in Feb 2027 when the Paid Tier & 42-Engine AI Core launch."
+          },
+          {
+            "@type": "Offer",
+            "@id": "https://arithmoedge.com/#offer-pro",
+            "name": "Genesis Early-Bird Cohort — Tier 02: Founding Pro (#51–#150)",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/PreOrder",
+            "availabilityStarts": "2026-12-16T00:00:00+06:00",
+            "eligibleQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 100
+            },
+            "url": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/#early-bird",
+            "offeredBy": {
+              "@id": "https://arithmoedge.com/#organization"
+            },
+            "description": "Next 100 verified @handles (#51–#150) registered via Gmail on arithmoedge.com starting December 16, 2026 receive a clean permanent @handle, the Founding Pro (#51–#150) rank badge, Closed Beta Access on Dec 16, and a full 3-month (90-day) free subscription deferred to start in Feb 2027 when the Paid Tier & 42-Engine AI Core launch."
           },
           {
             "@type": "Event",
@@ -140,19 +247,57 @@
           {
             "@type": "Event",
             "@id": "https://arithmoedge.com/#bdmo-warmup",
-            "name": "BdMO Warm-Up Championship",
+            "name": "Bangladesh Mathematical Olympiad (BdMO) Warm-Up Championship",
             "startDate": "2026-12-21T00:00:00+06:00",
             "endDate": "2026-12-22T23:59:59+06:00",
             "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
             "eventStatus": "https://schema.org/EventScheduled",
             "location": {
               "@type": "VirtualLocation",
-              "url": "https://arithmoedge.com/bdmo.html"
+              "url": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/bdmo.html"
             },
             "organizer": {
               "@id": "https://arithmoedge.com/#organization"
             },
-            "description": "Two-day rated national pre-Olympiad championship hosted on Arithmo-Edge following the December 20 Forge Studio release."
+            "description": "Two-day rated national pre-Olympiad championship across 4 standalone categories hosted on Arithmo-Edge following the December 20 Forge Studio release."
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why launch V1.0 with 3 core portals first?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Shipping Portal #00 (Genesis Core), Portal #06 (Contest Portal), and Portal #07 (Public Standings) on December 16 guarantees zero-downtime authentication, deterministic @handle minting, and battle-tested contest infrastructure before Forge Studio (#10) unlocks on December 20 and the 4-contest BdMO Warm-Up begins on December 21–22."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the .com domain transition work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This GitHub Pages showcase serves strictly as the pre-launch teaser and architecture preview. At 00:00:00 GMT+0600 (BST) on December 16, 2026, live competitor registration, Gmail verification, and subdomain routing go live exclusively on https://arithmoedge.com and its *.arithmoedge.com portals."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens during the Dec 21–22 BdMO Warm-Up?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Four standalone, human-authored contests run across two days (no dropdown selection needed): Dec 21 features Primary (60m, 8 Qs, Numeric only) and Junior (75m, 8 Qs, Dual-Mode 10 pt Numeric vs 5 pt MCQ); Dec 22 features Secondary (100m, 6 Qs) and Higher Secondary (120m, 6 Qs) using Hybrid Checkpoints (5/3 pts), handwritten @handle proof uploads, and a chess-style 2-Minute Upload Grace window."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When does the 3-month Founding Singularity / Pro timer actually start?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Early pioneers receive instant perks on Dec 16, 2026 (clean @handle, permanent Founding Singularity #01–#50 or Founding Pro #51–#150 badge, and priority Closed Beta Access). Because V1.0 launch portals are 100% free initially, the full 3-month (90-day) free Singularity / Pro clock starts ONLY on the day the Paid Tier & 42-Engine AI Core officially launch (Feb 2027)—ensuring zero wasted days."
+                }
+              }
+            ]
           }
         ]
       }
