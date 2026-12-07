@@ -1,5 +1,6 @@
 <div align="center">
 
+
 # Arithmo-Edge · V1.0 Teaser & Ecosystem Showcase
 
 **The World's First Real-Time ELO-Rated Competitive Mathematics & Olympiad Ecosystem**
