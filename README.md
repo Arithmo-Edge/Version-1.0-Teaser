@@ -19,7 +19,7 @@
 
 **Arithmo-Edge** (`arithmoedge.com`) is a competitive mathematics and Olympiad platform engineered for real-time ELO rating telemetry, deterministic contest integrity, and collaborative problem authoring.
 
-This repository hosts the **V1.0 Pre-Launch Teaser & Ecosystem Showcase** (`https://rayaantasnim.github.io/Arithmo-Edge-Teaser/`), built as a modular, pure Vanilla ES6+ JavaScript SPA with Tailwind CSS, KaTeX notation rendering, and enterprise-grade Schema.org JSON-LD metadata.
+This repository hosts the **V1.0 Pre-Launch Teaser & Ecosystem Showcase** (`https://release.arithmoedge.com/1.0/`), built as a modular, pure Vanilla ES6+ JavaScript SPA with Tailwind CSS, KaTeX notation rendering, and enterprise-grade Schema.org JSON-LD metadata.
 
 ### Key December 2026 Rollout Milestones (GMT+0600)
 
@@ -107,7 +107,7 @@ Open `http://localhost:3000` in your browser.
 
 ### Production Build & GitHub Pages
 
-`vite.config.ts` is configured with `base: './'` for clean relative asset paths on GitHub Pages subpath hosting (`https://rayaantasnim.github.io/Arithmo-Edge-Teaser/`).
+`vite.config.ts` is configured with `base: './'` for clean relative asset paths on GitHub Pages subpath hosting (`https://release.arithmoedge.com/1.0/`).
 
 ```bash
 npm run build

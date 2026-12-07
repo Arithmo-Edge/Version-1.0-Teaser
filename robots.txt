@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rayaantasnim.github.io/Arithmo-Edge-Teaser/sitemap.xml
+Sitemap: https://release.arithmoedge.com/1.0/sitemap.xml

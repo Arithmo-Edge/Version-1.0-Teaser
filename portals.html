@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>V1.0 Portals Architecture (#00, #06, #07, #10) — Arithmo-Edge</title>
     <link rel="shortcut icon" href="./favicon.jpg" type="image/jpeg" />
+    <link rel="icon" href="./favicon.jpg" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="./favicon.jpg" />
     <meta
       name="description"
       content="Explore Arithmo-Edge Portal #00 Genesis Core, Portal #06 Login-Free Contest Arena, Portal #07 Public Standings, and Portal #10 Forge Studio."
@@ -14,21 +16,31 @@
       content="Arithmo-Edge Portals, Portal #00 Genesis Core, Portal #06 Contest Arena, Portal #07 Public Standings, Portal #10 Forge Studio, Dual-Stage Gmail SSO, Championship ELO"
     />
     <meta name="author" content="Rayaan Tasnim, Jalees Habib" />
+    <meta name="publisher" content="Olympiad Edge" />
+    <meta name="application-name" content="Arithmo-Edge" />
+    <meta name="copyright" content="© 2026 Arithmo-Edge · Olympiad Edge" />
+    <meta name="language" content="en-US" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#03050C" />
-    <link rel="canonical" href="https://rayaantasnim.github.io/Arithmo-Edge-Teaser/portals.html" />
+    <link rel="canonical" href="https://release.arithmoedge.com/1.0/portals.html" />
 
     <!-- Open Graph / Social Discovery -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arithmo-Edge" />
-    <meta property="og:url" content="https://rayaantasnim.github.io/Arithmo-Edge-Teaser/portals.html" />
+    <meta property="og:url" content="https://release.arithmoedge.com/1.0/portals.html" />
     <meta property="og:title" content="V1.0 Portals Architecture (#00, #06, #07, #10) — Arithmo-Edge" />
     <meta
       property="og:description"
       content="Inspect Portal #00 Core & Gmail SSO, Portal #06 Login-Free Contest Arena, Portal #07 Public Championship Standings, and Portal #10 Forge Studio Authoring Engine."
     />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:image" content="https://rayaantasnim.github.io/Arithmo-Edge-Teaser/favicon.jpg" />
+    <meta property="og:updated_time" content="2026-12-07T00:00:00+06:00" />
+    <meta property="og:image" content="https://release.arithmoedge.com/1.0/favicon.jpg" />
+    <meta property="og:image:secure_url" content="https://release.arithmoedge.com/1.0/favicon.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta
       property="og:image:alt"
       content="Arithmo-Edge V1.0 Portals Architecture showcasing Portal #00, Portal #06, Portal #07, and Portal #10"
@@ -36,13 +48,14 @@
 
     <!-- Twitter / X Summary Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://rayaantasnim.github.io/Arithmo-Edge-Teaser/portals.html" />
+    <meta name="twitter:domain" content="release.arithmoedge.com" />
+    <meta name="twitter:url" content="https://release.arithmoedge.com/1.0/portals.html" />
     <meta name="twitter:title" content="V1.0 Portals Architecture (#00, #06, #07, #10) — Arithmo-Edge" />
     <meta
       name="twitter:description"
       content="Inspect Portal #00 Core & Gmail SSO, Portal #06 Login-Free Contest Arena, Portal #07 Public Championship Standings, and Portal #10 Forge Studio Authoring Engine."
     />
-    <meta name="twitter:image" content="https://rayaantasnim.github.io/Arithmo-Edge-Teaser/favicon.jpg" />
+    <meta name="twitter:image" content="https://release.arithmoedge.com/1.0/favicon.jpg" />
     <meta
       name="twitter:image:alt"
       content="Arithmo-Edge V1.0 Portals Architecture (#00, #06, #07, #10)"
@@ -78,14 +91,72 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "ImageObject",
+            "@id": "https://release.arithmoedge.com/1.0/#logo",
+            "url": "https://release.arithmoedge.com/1.0/favicon.jpg",
+            "contentUrl": "https://release.arithmoedge.com/1.0/favicon.jpg",
+            "caption": "Arithmo-Edge V1.0 Portals Architecture emblem"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://arithmoedge.com/#rayaan-tasnim",
+            "name": "Rayaan Tasnim",
+            "alternateName": "@rayaantasnim",
+            "jobTitle": "Co-Founder & Core System Architect",
+            "affiliation": { "@id": "https://arithmoedge.com/#organization" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://arithmoedge.com/#jalees-habib",
+            "name": "Jalees Habib",
+            "alternateName": "@jaleeshabib",
+            "jobTitle": "Co-Founder & Chief Mathematical Architect",
+            "affiliation": { "@id": "https://arithmoedge.com/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://arithmoedge.com/#organization",
+            "name": "Arithmo-Edge",
+            "alternateName": "Olympiad Edge",
+            "url": "https://arithmoedge.com",
+            "logo": { "@id": "https://release.arithmoedge.com/1.0/#logo" },
+            "founder": [
+              { "@id": "https://arithmoedge.com/#rayaan-tasnim" },
+              { "@id": "https://arithmoedge.com/#jalees-habib" }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://release.arithmoedge.com/1.0/#website",
+            "url": "https://release.arithmoedge.com/1.0/",
+            "name": "Arithmo-Edge V1.0 Teaser",
+            "publisher": { "@id": "https://arithmoedge.com/#organization" },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://arithmoedge.com/#software",
+            "name": "Arithmo-Edge Competitive Mathematics & Olympiad Ecosystem",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "softwareVersion": "1.0",
+            "url": "https://arithmoedge.com",
+            "creator": { "@id": "https://arithmoedge.com/#organization" }
+          },
+          {
             "@type": "WebPage",
-            "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/portals.html#webpage",
-            "url": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/portals.html",
+            "@id": "https://release.arithmoedge.com/1.0/portals.html#webpage",
+            "url": "https://release.arithmoedge.com/1.0/portals.html",
             "name": "V1.0 Portals Architecture (#00, #06, #07, #10) — Arithmo-Edge",
             "description": "Explore Arithmo-Edge Portal #00 Genesis Core, Portal #06 Login-Free Contest Arena, Portal #07 Public Standings, and Portal #10 Forge Studio.",
             "isPartOf": {
-              "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/#website"
+              "@id": "https://release.arithmoedge.com/1.0/#website"
             },
+            "primaryImageOfPage": {
+              "@id": "https://release.arithmoedge.com/1.0/#logo"
+            },
+            "datePublished": "2026-12-03T00:00:00+06:00",
+            "dateModified": "2026-12-07T00:00:00+06:00",
             "about": {
               "@id": "https://arithmoedge.com/#software"
             },
@@ -93,34 +164,34 @@
               "@id": "https://arithmoedge.com/#organization"
             },
             "breadcrumb": {
-              "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/portals.html#breadcrumb"
+              "@id": "https://release.arithmoedge.com/1.0/portals.html#breadcrumb"
             },
             "mainEntity": {
-              "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/portals.html#portal-list"
+              "@id": "https://release.arithmoedge.com/1.0/portals.html#portal-list"
             },
             "inLanguage": "en-US"
           },
           {
             "@type": "BreadcrumbList",
-            "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/portals.html#breadcrumb",
+            "@id": "https://release.arithmoedge.com/1.0/portals.html#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/"
+                "item": "https://release.arithmoedge.com/1.0/"
               },
               {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "V1.0 Portals Architecture",
-                "item": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/portals.html"
+                "item": "https://release.arithmoedge.com/1.0/portals.html"
               }
             ]
           },
           {
             "@type": "ItemList",
-            "@id": "https://rayaantasnim.github.io/Arithmo-Edge-Teaser/portals.html#portal-list",
+            "@id": "https://release.arithmoedge.com/1.0/portals.html#portal-list",
             "name": "Arithmo-Edge V1.0 & V1.1 Federated Micro-Frontend Portals",
             "numberOfItems": 4,
             "itemListElement": [
@@ -134,8 +205,16 @@
                   "url": "https://arithmoedge.com",
                   "applicationCategory": "EducationalApplication",
                   "operatingSystem": "Web",
+                  "browserRequirements": "Requires JavaScript. Modern HTML5 browser.",
                   "softwareVersion": "1.0",
                   "datePublished": "2026-12-16T00:00:00+06:00",
+                  "image": { "@id": "https://release.arithmoedge.com/1.0/#logo" },
+                  "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/PreOrder"
+                  },
                   "creator": { "@id": "https://arithmoedge.com/#organization" },
                   "isPartOf": { "@id": "https://arithmoedge.com/#software" },
                   "description": "Central authentication ledger on arithmoedge.com for Gmail verification, permanent @handle minting, cross-subdomain SSO, Changelog tracking, and Dual-ELO profile telemetry (Championship ELO starting at 0; Overall All-Rounder starting at 100)."
@@ -151,8 +230,16 @@
                   "url": "https://contests.arithmoedge.com",
                   "applicationCategory": "EducationalApplication",
                   "operatingSystem": "Web",
+                  "browserRequirements": "Requires JavaScript. Modern HTML5 browser.",
                   "softwareVersion": "1.0",
                   "datePublished": "2026-12-16T00:00:00+06:00",
+                  "image": { "@id": "https://release.arithmoedge.com/1.0/#logo" },
+                  "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/PreOrder"
+                  },
                   "creator": { "@id": "https://arithmoedge.com/#organization" },
                   "isPartOf": { "@id": "https://arithmoedge.com/#software" },
                   "description": "100% login-free contest discovery and timed Olympiad arena supporting @handle + Password SSO, deterministic @handle problem shuffling, hidden codes (P4A), 2-Minute Upload Grace window, Community Hacking, and 2-Tier Proof Appeals."
@@ -168,8 +255,16 @@
                   "url": "https://standings.arithmoedge.com",
                   "applicationCategory": "EducationalApplication",
                   "operatingSystem": "Web",
+                  "browserRequirements": "Requires JavaScript. Modern HTML5 browser.",
                   "softwareVersion": "1.0",
                   "datePublished": "2026-12-16T00:00:00+06:00",
+                  "image": { "@id": "https://release.arithmoedge.com/1.0/#logo" },
+                  "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/PreOrder"
+                  },
                   "creator": { "@id": "https://arithmoedge.com/#organization" },
                   "isPartOf": { "@id": "https://arithmoedge.com/#software" },
                   "description": "100% no-login Championship ELO leaderboard displaying starting rating 0 calibrated via a 500 backend expectation seed, with Category, Institution, Query, and Friends filters updating only after All Papers Passed."
@@ -185,8 +280,16 @@
                   "url": "https://forge.arithmoedge.com",
                   "applicationCategory": "EducationalApplication",
                   "operatingSystem": "Web",
+                  "browserRequirements": "Requires JavaScript. Modern HTML5 browser.",
                   "softwareVersion": "1.1",
                   "datePublished": "2026-12-20T00:00:00+06:00",
+                  "image": { "@id": "https://release.arithmoedge.com/1.0/#logo" },
+                  "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/PreOrder"
+                  },
                   "creator": { "@id": "https://arithmoedge.com/#organization" },
                   "isPartOf": { "@id": "https://arithmoedge.com/#software" },
                   "description": "Collaborative Olympiad authoring studio featuring Default 4-Segment & Custom Contest Builders, automatic Hybrid contest detection, per-problem difficulty points, 3-Stage Approval Pipeline, and strict Conflict-of-Interest (COI) locks."
